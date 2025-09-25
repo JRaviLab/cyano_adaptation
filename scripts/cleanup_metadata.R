@@ -84,6 +84,7 @@ ggplot(metadata_forplot, aes(x=attribute_group, y=n, fill=group)) +
   theme_bw() +
   labs(x="Metadata attribute", y="No. of genomes with attribute info (n>20)") +
   scale_x_discrete(labels = function(x) sub("^[^:]+: ", "", x)) +
+  scale_fill_brewer(palette="Pastel1") +
   theme(axis.text=element_text(size=8),
         axis.title=element_text(size=10),
         legend.text=element_text(size=8),
