@@ -74,13 +74,16 @@ metadata_forplot <- metadata_summary |>
   filter(!is.na(group)) |>
   filter(!group %in% c("genome", "sequencing", "data_stats",
                        "project_contact", "project_info", "jgi")) |>
+  filter(!attribute=="relevance") |>
   filter(n > 20)
 
+# create a plot with select metadata attributes; cleanup attribute labels/order
 ggplot(metadata_forplot, aes(x=attribute_group, y=n, fill=group)) +
   geom_bar(stat="identity") +
   coord_flip() +
   theme_bw() +
   labs(x="Metadata attribute", y="No. of genomes with attribute info (n>20)") +
+  scale_x_discrete(labels = function(x) sub("^[^:]+: ", "", x)) +
   theme(axis.text=element_text(size=8),
         axis.title=element_text(size=10),
         legend.text=element_text(size=8),
