@@ -1,0 +1,74 @@
+* Genome Size (Number of total bases)
+* Gene Count (Number of total genes)
+* Scaffold Count (Number of scaffolds)
+* Bin Count (Number of Bins)
+* EukCC Bin Count (Number of EukCC Bins)
+* CRISPR Arrays (Number of CRISPR Arrays)
+* GC Count (Number of GC)
+* GC (GC % in fraction)
+* Coding Base Count (Total number of coding bases)
+* Coding Base Count % (Percentage of Total number of coding bases)
+* CDS Count (Number of CDS genes)
+* CDS % (Percentage of CDS genes)
+* RNA Count (Number of RNA genes)
+* RNA %
+* rRNA Count (Number of rRNA genes)
+* 5S rRNA Count (Number of 5S rRNAs)
+* 16S rRNA Count (Number of 16S rRNAs)
+* 18S rRNA Count (Number of 18S rRNAs)
+* 23S rRNA Count (Number of 23S rRNAs)
+* 28S rRNA Count (Number of 28S rRNAs)
+* tRNA Count (Number of tRNA genes)
+* Other RNA Count (Number of other unclassified RNA genes)
+Unchar Count (Number of uncharacerized genes)
+Unchar % (Percentage of uncharacterized genes)
+* w/ Func Pred Count (Number of genes with predicted protein product)
+* w/ Func Pred % (Percentage of genes with predicted protein product)
+* w/o function prediction
+* w/o function prediction %
+Paralogs Count
+Paralogs %
+* COG Count (Number of genes in COG)
+* COG % (Percentage of genes in COG)
+KOG Count (Number of genes in KOG)
+KOG % (Percentage of genes in KOG)
+* Pfam Count (Number of genes in Pfam)
+* Pfam % (Percentage of genes in Pfam)
+* TIGRfam Count (Number of genes in TIGRfam)
+* TIGRfam % (Percentage of genes in TIGRfam)
+* Enzyme Count (Number of genes assigned to enzymes)
+* Enzyme % (Percentage of genes assigned to enzymes)
+* KEGG Count (Number of genes in KEGG)
+* KEGG % (Percentage of genes in KEGG)
+* Not KEGG Count (Number of genes not in KEGG)
+* Not KEGG % (Percentage of genes not in KEGG)
+* KO Count (Number of genes in KEGG Orthology (KO))
+* KO % (Percentage of genes in KEGG Orthology (KO))
+* Not KO Count (Number of genes not in KEGG Orthology (KO))
+* Not KO % (Percentage of genes not in KEGG Orthology (KO))
+* MetaCyc Count (Number of genes in MetaCyc)
+* MetaCyc % (Percentage of genes in MetaCyc)
+* Not MetaCyc Count (Number of genes not in MetaCyc)
+* Not MetaCyc % (Percentage of genes not in MetaCyc
+Signal Peptide Count (Number of genes coding signal peptides)
+Signal Peptide % (Percentage of genes coding signal peptides)
+Transmembrane Count (Number of genes coding transmembrane proteins)
+Transmembrane % (Percentage of genes coding transmembrane proteins)
+Horizontally Transferred Count
+Horizontally Transferred %
+Paralog Group Count
+* COG Cluster Count (Number of COG clusters)
+KOG Cluster Count (Number of KOG clusters)
+* Pfam Cluster Count (Number of Pfam clusters)
+* TIGRfam Cluster Count (Number of TIGRfam clusters)
+* SMC Biosynthetic Gene Cluster Count
+Predicted Viruses
+Predicted Plasmids
+* Estimated Number of Genomes
+* Estimated Average Genome Size
+* Estimated number of genomes - Marker genes average
+* Estimated number of genomes - Marker genes median
+* Estimated number of genomes - Marker genes mode
+* Standard deviation of marker gene counts
+CheckM2 Completeness
+CheckM2 Contamination

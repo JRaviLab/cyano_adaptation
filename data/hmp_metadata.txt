@@ -1,0 +1,7 @@
+HMP ID
+Hospital Visits
+Host Gender
+Host Name
+Medical Record Number
+Sample Body Site
+Sample Body Subsite

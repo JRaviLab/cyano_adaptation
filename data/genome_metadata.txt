@@ -1,0 +1,38 @@
+NCBI Domain
+Sequencing Status
+Study Name
+Genome Name / Sample Name
+Sequencing Center
+IMG Genome ID (IMG Taxon ID)
+NCBI Phylum
+NCBI Class
+NCBI Order
+NCBI Family
+NCBI Genus
+NCBI Species
+GTDB Domain
+GTDB Phylum
+GTDB Class
+GTDB Order
+GTDB Family
+GTDB Genus
+GTDB Species
+ANI Cluster ID
+ANI Cluster Type
+IMG Release/Pipeline Version
+IMG Submission ID
+GOLD Analysis Project ID
+GOLD Analysis Project Type
+GOLD Sequencing Project ID
+GOLD Study ID
+Add Date
+Assembly Method
+Comments
+Funding Agency
+High Quality  
+Has Coverage
+Is Public
+NCBI Taxon ID
+Public Release Date
+NCBI Strain
+Submission Type

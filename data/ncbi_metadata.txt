@@ -1,0 +1,6 @@
+GenBank Anomalous Assembly
+Genbank Anomalous Reason
+NCBI Assembly Accession
+NCBI Bioproject Accession
+NCBI Biosample Accession
+NCBI GenBank ID
