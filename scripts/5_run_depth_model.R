@@ -14,7 +14,7 @@ library(vip)
 library(future)
 
 # Paths
-setwd("/pl/active/jravilab/BRaVE/manuscript/")
+setwd("/pl/active/jravilab/cyano/manuscript/")
 library(here)
 data_dir    <- here::here("data")
 results_dir <- here::here("results")
@@ -55,13 +55,16 @@ run_depth_model <- function(
 
   # Prepare data per feature space chosen
   if (feature_space == "full") {
-    train_data <- inner_join(metadata %>% filter(accession %in% train_ids), pang_full_t, by = "accession")
-    test_data  <- inner_join(metadata %>% filter(accession %in% test_ids),  pang_full_t, by = "accession")
+    train_data <- inner_join(metadata %>% filter(accession %in% train_ids),
+                             pang_full_t, by = "accession")
+    test_data  <- inner_join(metadata %>% filter(accession %in% test_ids),
+                             pang_full_t, by = "accession")
     gene_cols  <- setdiff(colnames(pang_full_t), "accession")
   } else {
     train_data <- readr::read_tsv(train_reduced_path)
     test_data  <- readr::read_tsv(test_reduced_path)
-    gene_cols  <- setdiff(colnames(train_data), c("accession", "ecotype", "depth_numeric", "depth_bin"))
+    gene_cols  <- setdiff(colnames(train_data),
+                          c("accession", "ecotype", "depth_numeric", "depth_bin"))
   }
 
   all_metrics <- vector("list", runs)
@@ -91,13 +94,15 @@ run_depth_model <- function(
 
     # Recipes
     if (feature_space == "pca") {
-      recipe_base <- recipe(depth_numeric ~ ., data = train_data %>% select(accession, depth_numeric, all_of(gene_cols))) %>%
+      recipe_base <- recipe(depth_numeric ~ ., data = train_data %>%
+                              select(accession, depth_numeric, all_of(gene_cols))) %>%
         update_role(accession, new_role = "ID") %>%
         step_zv(all_predictors()) %>%
         step_normalize(all_predictors()) %>%
         step_pca(all_predictors(), num_comp = 50)
     } else {
-      recipe_base <- recipe(depth_numeric ~ ., data = train_data %>% select(accession, depth_numeric, all_of(gene_cols))) %>%
+      recipe_base <- recipe(depth_numeric ~ ., data = train_data %>%
+                              select(accession, depth_numeric, all_of(gene_cols))) %>%
         update_role(accession, new_role = "ID") %>%
         step_zv(all_predictors())
     }
@@ -132,7 +137,8 @@ run_depth_model <- function(
 
     write_tsv(depth_preds, file.path(run_dir, "depth_predictions.tsv"))
 
-    depth_metrics <- metric_set(rmse, rsq)(depth_preds, truth = depth_numeric, estimate = predicted_depth)
+    depth_metrics <- metric_set(rmse, rsq)(depth_preds, truth = depth_numeric,
+                                           estimate = predicted_depth)
     write_tsv(depth_metrics, file.path(run_dir, "depth_metrics.tsv"))
     all_metrics[[i]] <- depth_metrics %>% mutate(run = i)
 
@@ -144,7 +150,8 @@ run_depth_model <- function(
 
     # Save VIP (PanTA gene clusters normally, or top PC if PCA)
     readr::write_tsv(vip_df, file.path(run_dir, "vip_features.tsv"))
-    ggsave(file.path(run_dir, "vip_plot.png"), plot = vip_obj, width = 8, height = 6, dpi = 300)
+    ggsave(file.path(run_dir, "vip_plot.png"), plot = vip_obj,
+           width = 8, height = 6, dpi = 300)
 
     # If you're doing PCA, find the best PC (VIP) and pull out the genes that make it up
     best_pc <- NA_character_
@@ -212,7 +219,8 @@ run_depth_model <- function(
   readr::write_tsv(rsq_stats, file.path(out_root, "rsq_summary.tsv"))
 
   # VIP recurring
-  vip_files <- list.files(out_root, pattern = "vip_features.tsv", recursive = TRUE, full.names = TRUE)
+  vip_files <- list.files(out_root, pattern = "vip_features.tsv",
+                          recursive = TRUE, full.names = TRUE)
   if (length(vip_files) > 0) {
     vip_all <- purrr::map_dfr(vip_files, readr::read_tsv, .id = "source")
     vip_summary <- vip_all %>%
@@ -224,7 +232,8 @@ run_depth_model <- function(
   # PCA aggregations
   if (feature_space == "pca") {
     # Best-PC genes across runs
-    best_files <- list.files(out_root, pattern = "best_pc_top_genes.tsv", recursive = TRUE, full.names = TRUE)
+    best_files <- list.files(out_root, pattern = "best_pc_top_genes.tsv",
+                             recursive = TRUE, full.names = TRUE)
     if (length(best_files) > 0) {
       best_all <- purrr::map_dfr(best_files, readr::read_tsv, .id = "source")
       best_freq <- best_all %>%
@@ -246,7 +255,8 @@ run_depth_model <- function(
     }
 
     # All-PCs genes across runs (not really used at the moment but just in case)
-    all_files <- list.files(out_root, pattern = "all_pcs_top_genes.tsv", recursive = TRUE, full.names = TRUE)
+    all_files <- list.files(out_root, pattern = "all_pcs_top_genes.tsv",
+                            recursive = TRUE, full.names = TRUE)
     if (length(all_files) > 0) {
       all_all <- purrr::map_dfr(all_files, readr::read_tsv, .id = "source")
       all_freq <- all_all %>%
@@ -258,7 +268,8 @@ run_depth_model <- function(
   }
 
   # Save all the run metadata across runs into one big file
-  run_meta_files <- list.files(out_root, pattern = "run_metadata.tsv", recursive = TRUE, full.names = TRUE)
+  run_meta_files <- list.files(out_root, pattern = "run_metadata.tsv",
+                               recursive = TRUE, full.names = TRUE)
   if (length(run_meta_files) > 0) {
     runs_meta <- purrr::map_dfr(run_meta_files, readr::read_tsv, .id = "source")
     readr::write_tsv(runs_meta, file.path(out_root, "runs_metadata.tsv"))
@@ -275,7 +286,8 @@ features <- c("full", "reduced", "pca")
 # Collect RMSE values with mean and SD
 rmse_df <- purrr::map_dfr(models, function(model) {
   purrr::map_dfr(features, function(feature) {
-    metrics_path <- file.path(results_dir, paste0("depth_", model, "_", feature), feature, "rmse_summary.tsv")
+    metrics_path <- file.path(results_dir, paste0("depth_", model, "_", feature),
+                              feature, "rmse_summary.tsv")
     if (file.exists(metrics_path)) {
       metrics <- readr::read_tsv(metrics_path, show_col_types = FALSE)
       tibble(
@@ -312,7 +324,7 @@ p_rmse <- ggplot(rmse_df, aes(x = Feature_Space, y = Mean_RMSE, fill = Model)) +
   geom_errorbar(aes(ymin = Mean_RMSE - SD_RMSE, ymax = Mean_RMSE + SD_RMSE),
                 position = position_dodge(width = 0.7), width = 0.2, na.rm = TRUE) +
   scale_fill_manual(values = c("Random forest" = "seagreen", "Elastic net (glmnet)" = "gray")) +
-  labs(x = "Feature Space", y = "Root mean square error (meters)") +
+  labs(x = "Feature space", y = "Root mean square error (meters)") +
   theme_minimal() +
   theme(legend.position = "bottom")
 

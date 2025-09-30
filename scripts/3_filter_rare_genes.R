@@ -65,7 +65,10 @@ train_input <- metadata %>%
   mutate(depth_bin = if_else(depth_numeric < 100, "<100m", "≥100m"))
 
 # Save training input
-gene_columns <- setdiff(colnames(train_input), c("accession", "gff_path", "ecotype", "depth", "depth_numeric", "depth_bin", "BUSCO_completeness"))
+gene_columns <- setdiff(colnames(train_input),
+                        c("accession", "gff_path", "ecotype",
+                          "depth", "depth_numeric", "depth_bin",
+                          "BUSCO_completeness"))
 model_input <- train_input %>%
   select(accession, ecotype, depth_numeric, all_of(gene_columns))
 write_tsv(model_input, "data/model_input_clean.tsv")
