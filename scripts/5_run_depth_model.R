@@ -102,7 +102,7 @@ run_depth_model <- function(
         step_zv(all_predictors())
     }
 
-    # Model parameters (adjust some of these up at the top of this script instead)
+    # Model parameters
     if (model_type == "rf") {
       model_spec <- rand_forest(mtry = tune(), trees = rf_trees, min_n = tune()) %>%
         set_engine("ranger", num.threads = n_threads, importance = "impurity") %>%
