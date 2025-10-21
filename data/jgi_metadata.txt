@@ -1,0 +1,11 @@
+JGI Project ID / ITS SP ID
+ITS AP ID
+ITS SP ID
+ITS Proposal ID
+ITS Proposal Name
+SRA ID
+SRA Run
+JGI Data Utilization Status
+GPTS Proposal ID
+* Bin Status
+* EukCC Bin Status
