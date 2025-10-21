@@ -1,0 +1,21 @@
+Altitude In Meters
+Chlorophyll Concentration
+Depth In Meters
+Elevation In Meters
+Geographic Location
+Habitat
+Isolation
+Isolation Country
+Latitude
+Longhurst Code
+Longhurst Description
+Longitude
+Nitrate Concentration
+Oxygen Concentration
+pH
+Pressure
+Salinity
+Salinity Concentration
+Sample Collection Date
+Sample Collection Temperature
+Subsurface In Meters
