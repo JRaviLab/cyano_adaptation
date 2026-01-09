@@ -16,6 +16,21 @@ metadata <- read_tsv(file.path(scripts_dir, "accession_IDs_and_metadata.tsv")) %
 
 # Function to extract BUSCO completeness
 extract_busco_completeness <- function(accession) {
+  potential_paths <- c(
+    file.path(busco_dir, accession, paste0("short_summary.specific.prochlorococcus_odb12.", accession, ".txt")),
+    file.path(busco_dir, paste0(accession, ".1"), paste0("short_summary.specific.prochlorococcus_odb12.", paste0(accession, ".1"), ".txt"))
+  )
+  for (path in potential_paths) {
+    if (file.exists(path)) {
+      lines <- readLines(path)
+      completeness_line <- lines[grepl("^\\s*C:", lines)]
+      completeness <- str_extract(completeness_line, "(?<=C:)\\d+\\.\\d+")
+      return(as.numeric(completeness))
+    }
+  }
+  warning("BUSCO summary file not found for ", accession)
+  return(NA)
+}
   summary_path <- file.path(busco_dir, accession,
     paste0("short_summary.specific.prochlorococcus_odb12.", accession, ".txt"))
   if (file.exists(summary_path)) {
