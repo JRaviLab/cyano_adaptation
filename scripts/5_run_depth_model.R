@@ -13,7 +13,7 @@ library(ranger)
 library(vip)
 library(future)
 
-# Paths
+# Paths on Alpine PL
 setwd("/pl/active/jravilab/cyano/manuscript/")
 library(here)
 data_dir    <- here::here("data")
