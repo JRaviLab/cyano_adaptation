@@ -19,10 +19,10 @@ mamba activate bakta
 # Bakta accepts user-provided trusted HMMs via --hmms in HMMER's text format. 
 
 # Define directories
-INPUT_DIR="/path/to/cyano/ncbi_dataset/data"
-BAKTA_DB="/path/to/cyano/Bakta_DB/db/db_v6/db"
-OUTPUT_DIR="/path/to/cyano/bakta_output"
-TEMP_DIR="/path/to/cyano/Temporary"
+INPUT_DIR="data/ncbi_dataset/data"
+BAKTA_DB="data/Bakta_DB/db/db_v6/db"
+OUTPUT_DIR="data/bakta_output"
+TEMP_DIR=$TMP
 
 # === Get list of assembly directories ===
 ASSEMBLY_DIRS=($(find "$INPUT_DIR" -mindepth 1 -maxdepth 1 -type d | sort))
