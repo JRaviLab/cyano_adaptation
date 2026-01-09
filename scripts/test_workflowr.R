@@ -6,7 +6,7 @@ wflow_git_config(user.name = "Janani Ravi",
                  overwrite = T)
 
 # Start a new workflowr project
-wflow_start("~/GitHub/new_project", existing=T)
+wflow_start("~/GitHub/cyano_adaptation", existing=T)
 
 # Build the site
 wflow_build()
