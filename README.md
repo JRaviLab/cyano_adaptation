@@ -7,7 +7,7 @@ Prochlorococcus is a cyanobacterial genus that exhibits photosynthetic capacity 
 ## License
 
 `Cyano_adaptation` is made freely available under the terms of Simplified BSD license.
-Copyright 2025 Battelle Memorial Institute and CU Anschutz (JRaviLab)
+Copyright 2026 Battelle Memorial Institute and CU Anschutz (JRaviLab)
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
