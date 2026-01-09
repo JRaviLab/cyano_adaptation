@@ -153,7 +153,7 @@ run_ecotype_model <- function(
   feature_space <- match.arg(feature_space)
   model_type    <- match.arg(model_type)
 
-  out_root <- file.path(results_dir, paste0(model_type, "_", feature_space), feature_space)
+  out_root <- file.path(results_dir, paste0(model_type, "_", feature_space))
   dir.create(out_root, recursive = TRUE, showWarnings = FALSE)
 
   future::plan(multisession, workers = n_threads)
