@@ -28,8 +28,8 @@
 library(dplyr)
 
 # Load the data
-contribution_df <- read.table("/pl/active/jravilab/BRaVE/manuscript/results/lr_pca/pca/best_pc_gene_contribution_summary.tsv", header = TRUE, sep = "\t")
-frequency_df <- read.table("/pl/active/jravilab/BRaVE/manuscript/results/lr_pca/pca/best_pc_gene_frequency.tsv", header = TRUE, sep = "\t")
+contribution_df <- read.table("/data/best_pc_gene_contribution_summary.tsv", header = TRUE, sep = "\t")
+frequency_df <- read.table("/data/best_pc_gene_frequency.tsv", header = TRUE, sep = "\t")
 
 # Merge the two data frames on the 'Gene' column
 merged_df <- merge(contribution_df, frequency_df, by = "Gene")
@@ -77,8 +77,8 @@ top_positive_features <- head(positive_features, n)
 top_negative_features <- head(negative_features, n)
 
 # Save the top features to files 
-write.table(top_positive_features, "/scratch/alpine/cvang@xsede.org/cyano/ecotype_LR-PCA_top_LL_features.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
-write.table(top_negative_features, "/scratch/alpine/cvang@xsede.org/cyano/ecotype_LR-PCA_top_HL_features.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
+write.table(top_positive_features, "/data/ecotype_LR-PCA_top_LL_features.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
+write.table(top_negative_features, "/data/ecotype_LR-PCA_top_HL_features.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
 
 # Print the top features for each phenotype/ecotype
 print("Top features for LL (positive contributions):")
