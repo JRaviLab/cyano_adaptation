@@ -93,9 +93,9 @@ print(top_negative_features)
 library(ggplot2)
 library(dplyr)
 
-# Load the data
-top_positive_features <- read.table("/scratch/alpine/cvang@xsede.org/cyano/ecotype_LR-PCA_top_LL_features.tsv", header = TRUE, sep = "\t")
-top_negative_features <- read.table("/scratch/alpine/cvang@xsede.org/cyano/ecotype_LR-PCA_top_HL_features.tsv", header = TRUE, sep = "\t")
+# Load the data if needed
+top_positive_features <- read.table("/data/ecotype_LR-PCA_top_LL_features.tsv", header = TRUE, sep = "\t")
+top_negative_features <- read.table("/data/ecotype_LR-PCA_top_HL_features.tsv", header = TRUE, sep = "\t")
 
 # Define a pastel color palette
 pastel_colors <- c("#FFB3BA", "#FFDFBA", "#FFFFBA", "#BAFFC9", "#BAE1FF")
@@ -144,9 +144,9 @@ plot_combined <- ggplot(combined_features, aes(x = reorder(Gene, combined_score)
   theme(axis.text.y = element_text(size = 10))
 
 # Save the plots
-ggsave("/scratch/alpine/cvang@xsede.org/cyano/top_positive_features_plot.png", plot = plot_positive, width = 8, height = 10, dpi = 300)
-ggsave("/scratch/alpine/cvang@xsede.org/cyano/top_negative_features_plot.png", plot = plot_negative, width = 8, height = 10, dpi = 300)
-ggsave("/scratch/alpine/cvang@xsede.org/cyano/top_combined_features_plot.png", plot = plot_combined, width = 10, height = 12, dpi = 300)
+ggsave("/results/top_positive_features_plot.png", plot = plot_positive, width = 8, height = 10, dpi = 300)
+ggsave("/results/top_negative_features_plot.png", plot = plot_negative, width = 8, height = 10, dpi = 300)
+ggsave("/results/top_combined_features_plot.png", plot = plot_combined, width = 10, height = 12, dpi = 300)
 
 # Print the plots
 print(plot_positive)
@@ -161,11 +161,8 @@ library(jsonlite)
 library(dplyr)
 library(tidyverse)
 
-top_positive_features <- read.table("/Users/jravilab/Documents/cyano/ecotype_LR-PCA_top_LL_features.tsv", header = TRUE, sep = "\t")
-top_negative_features <- read.table("/Users/jravilab/Documents/cyano/ecotype_LR-PCA_top_HL_features.tsv", header = TRUE, sep = "\t")
-
 # Step 1: Parse the JSON file
-annotated_clusters <- fromJSON("/Users/jravilab/Documents/cyano/annotated_clusters.json")
+annotated_clusters <- fromJSON(gzfile(("/data/annotated_clusters.json.gz"))
 
 # Step 2: Create a mapping table
 # Flatten the JSON structure to create a data frame with Gene and gene_id
@@ -175,8 +172,6 @@ mapping_df <- annotated_clusters %>%
   unnest(gene_id) %>%
   select(Gene, gene_id)
 
-write.table(mapping_df, "/Users/jravilab/Documents/cyano/mapping_df.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
-
 # Step 3: Join the mapping with top_negative_features and top_positive_features
 top_negative_features <- top_negative_features %>%
   left_join(mapping_df, by = "Gene")
@@ -185,7 +180,7 @@ top_positive_features <- top_positive_features %>%
   left_join(mapping_df, by = "Gene")
 
 # Step 4: Join with gene_annotation to enrich the data
-gene_annotation <- read.csv("/Users/jravilab/Documents/cyano/gene_annotation.csv", header = TRUE)
+gene_annotation <- read.csv(gzfile("/data/gene_annotation.csv.gz", header = TRUE))
 
 top_negative_features <- top_negative_features %>%
   left_join(gene_annotation, by = "gene_id")
@@ -193,11 +188,7 @@ top_negative_features <- top_negative_features %>%
 top_positive_features <- top_positive_features %>%
   left_join(gene_annotation, by = "gene_id")
 
-# Save updated top features with mapped names for plotting
-write.table(top_positive_features, "/Users/jravilab/Documents/cyano/top_positive_features_with_names.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
-write.table(top_negative_features, "/Users/jravilab/Documents/cyano/top_negative_features_with_names.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
 ```
-
 
 ```{r}
 # Need to map features to their sequences so that I can submit to MolEvolvR
@@ -206,7 +197,7 @@ library(Biostrings)
 library(dplyr)
 
 # Load the FASTA file
-fasta_sequences <- readAAStringSet("/Users/jravilab/Documents/cyano/representative_clusters_prot.fasta")
+fasta_sequences <- readAAStringSet(gzfile("/data/representative_clusters_prot.fasta.gz"))
 
 # Step 1: Extract and clean gene_id from FASTA headers
 fasta_headers <- names(fasta_sequences)
@@ -231,7 +222,7 @@ matching_positive_indices <- which(fasta_mapping$gene_id %in% positive_gene_ids)
 positive_fasta <- fasta_sequences[matching_positive_indices]
 
 # Write the sequences to a FASTA file
-writeXStringSet(positive_fasta, filepath = "/Users/jravilab/Documents/cyano/top_positive_features.fasta")
+writeXStringSet(positive_fasta, filepath = "/data/top_positive_features.fasta")
 
 # Step 3: Repeat for top negative features
 negative_gene_ids <- top_negative_features$gene_id
@@ -239,7 +230,7 @@ matching_negative_indices <- which(fasta_mapping$gene_id %in% negative_gene_ids)
 negative_fasta <- fasta_sequences[matching_negative_indices]
 
 # Write the sequences to a FASTA file
-writeXStringSet(negative_fasta, filepath = "/Users/jravilab/Documents/cyano/top_negative_features.fasta")
+writeXStringSet(negative_fasta, filepath = "/data/top_negative_features.fasta")
 
 # Print a message
 cat("FASTA files for top positive and negative features have been created.\n")
