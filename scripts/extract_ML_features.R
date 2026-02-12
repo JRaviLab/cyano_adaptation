@@ -24,10 +24,14 @@
 
 # This is for ecotype LR PCA which was the best performing model by MCC for ecotype prediction
 # Since this is LR, take into account the signs of the features
-# Load necessary library
+# Load necessary libraries
 library(dplyr)
+library(ggplot2)
+library(jsonlite)
+library(tidyverse)
+library(Biostrings)
 
-# Load the data
+# Load the ML data
 contribution_df <- read.table("/data/best_pc_gene_contribution_summary.tsv", header = TRUE, sep = "\t")
 frequency_df <- read.table("/data/best_pc_gene_frequency.tsv", header = TRUE, sep = "\t")
 
@@ -86,16 +90,10 @@ print(top_positive_features)
 
 print("Top features for HL (negative contributions):")
 print(top_negative_features)
-```
-
-```{r}
-# Load necessary libraries
-library(ggplot2)
-library(dplyr)
 
 # Load the data if needed
-top_positive_features <- read.table("/data/ecotype_LR-PCA_top_LL_features.tsv", header = TRUE, sep = "\t")
-top_negative_features <- read.table("/data/ecotype_LR-PCA_top_HL_features.tsv", header = TRUE, sep = "\t")
+# top_positive_features <- read.table("/data/ecotype_LR-PCA_top_LL_features.tsv", header = TRUE, sep = "\t")
+# top_negative_features <- read.table("/data/ecotype_LR-PCA_top_HL_features.tsv", header = TRUE, sep = "\t")
 
 # Define a pastel color palette
 pastel_colors <- c("#FFB3BA", "#FFDFBA", "#FFFFBA", "#BAFFC9", "#BAE1FF")
@@ -152,15 +150,8 @@ ggsave("/results/top_combined_features_plot.png", plot = plot_combined, width = 
 print(plot_positive)
 print(plot_negative)
 print(plot_combined)
-```
 
-```{r}
 # Instead of group names, use the annotated names from the gene_annotation.csv in the pangenome folder 
-# Load necessary libraries
-library(jsonlite)
-library(dplyr)
-library(tidyverse)
-
 # Step 1: Parse the JSON file
 annotated_clusters <- fromJSON(gzfile(("/data/annotated_clusters.json.gz"))
 
@@ -188,14 +179,7 @@ top_negative_features <- top_negative_features %>%
 top_positive_features <- top_positive_features %>%
   left_join(gene_annotation, by = "gene_id")
 
-```
-
-```{r}
 # Need to map features to their sequences so that I can submit to MolEvolvR
-# Load necessary libraries
-library(Biostrings)
-library(dplyr)
-
 # Load the FASTA file
 fasta_sequences <- readAAStringSet(gzfile("/data/representative_clusters_prot.fasta.gz"))
 
@@ -236,5 +220,4 @@ writeXStringSet(negative_fasta, filepath = "/data/top_negative_features.fasta")
 cat("FASTA files for top positive and negative features have been created.\n")
 
 # Submit the fasta files to MolEvolvR
-```
 
