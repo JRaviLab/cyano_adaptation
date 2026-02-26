@@ -17,11 +17,21 @@ results <- data.frame(
   Odds_Ratio = numeric(),
   stringsAsFactors = FALSE
 )
+# Ensure columns exist before we index them
+if (!("Ecotype" %in% colnames(ml_tbl))) stop("ML-ready data must include 'Ecotype' as the last column.")
+if (!("accession" %in% colnames(ml_tbl))) stop("ML-ready data must include 'accession' column.")
 
+# Set positions for gene columns (after accession, and excluding final ecotype col)
+gene_start_idx <- 2L
+gene_end_idx   <- ncol(ml_tbl) - 1L
+if (gene_end_idx < gene_start_idx) stop("No gene columns found between 'accession' and 'Ecotype'. Check your feature merge!"
 # Loop through each gene column (excluding Genome and Ecotype)
-for (gene in colnames(ml_data)[2:(ncol(ml_data) - 1)]) {
+for (gene in colnames(ml_tbl)[gene_start_idx:gene_end_idx]) {
   # Create a contingency table for the gene and Ecotype
-  contingency_table <- table(ml_data[[gene]], ml_data$Ecotype)
+  contingency_table <- table(ml_tbl[[gene]], ml_tbl$Ecotype)
+  
+  # If there are non-2x2 contingency tables, skip 'em 
+  if (!all(dim(contingency_table) == c(2, 2))) next
   
   # Perform Fisher's exact test
   fisher_test <- fisher.test(contingency_table)
@@ -41,7 +51,7 @@ results$Adjusted_P_Value <- p.adjust(results$P_Value, method = "BH")
 significant_results <- results %>% filter(Adjusted_P_Value < 0.05)
 
 # View the significant results
-print(significant_results)
+print(head(significant_results, 25))
 
 # Since it looks like the rownames are messed up, fix it with Gene column
 # Set the Gene column as row names
@@ -51,7 +61,8 @@ rownames(results) <- results$Gene
 results <- results[, -1]
 
 # View the updated results table
-print(results)
+print(head(results, 25))
 
-# Save the updated results table to a CSV file
-write.csv(results, "/pl/active/jravilab/BRaVE/cyano_fishers/fisher_test_results.csv", row.names = TRUE)
+# Save the updated results tables
+readr::write_tsv(results, file.path(results_dir, "fishers_all_results.tsv"))
+readr::write_tsv(significant_results, file.path(results_dir, "fishers_significant_results.tsv"))
