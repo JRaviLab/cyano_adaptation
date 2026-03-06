@@ -14,6 +14,7 @@
 
 suppressPackageStartupMessages({
   library(jsonlite)
+  library(here)
 })
 
 # User-configurable settings
@@ -24,15 +25,9 @@ accessions  <- "data/processed/prochloro_light_accessions.txt"
 outdir      <- "data/genomes"
 organize    <- TRUE                            # Organize FASTA directories per accession
 
-# Define paths
-args <- commandArgs(trailingOnly = FALSE)
-file_arg <- "--file="
-script_path <- sub(file_arg, "", args[grep(file_arg, args)])
-script_dir <- normalizePath(dirname(script_path), winslash = "/", mustWork = TRUE)
-repo_root  <- normalizePath(file.path(script_dir, ".."), winslash = "/", mustWork = TRUE)
-setwd(repo_root)
+# Set repo paths via here()
+p <- function(...) here::here(...)
 
-p <- function(...) file.path(...)
 dir_exists <- function(path) {
   out <- dir.exists(path)
   out[is.na(out)] <- FALSE
@@ -60,11 +55,9 @@ stamp  <- format(Sys.time(), "%Y%m%d_%H%M%S")
 outzip <- p(pkgdir, "ncbi_datasets_latest.zip")
 logf   <- p(logdir, "datasets_download.log")
 
-
 # Basic file checks
-if (!file_exists(accessions)) stop("Accessions file not found: ", accessions, ". Please run `01_fetch_and_filter_metadata.R`")
-if (length(readLines(accessions, warn = FALSE)) == 0) stop("Accessions file is empty: ", accessions, "Did `01_fetch_and_filter_metadata.R` complete successfully?")
-
+if (!file_exists(p(accessions))) stop("Accessions file not found: ", accessions, ". Please run `01_fetch_and_filter_metadata.R`")
+if (length(readLines(p(accessions), warn = FALSE)) == 0) stop("Accessions file is empty: ", accessions, " Did `01_fetch_and_filter_metadata.R` complete successfully?")
 
 # Which OS are we running? If Linux, flag
 `%||%` <- function(x, y) if (is.null(x) || is.na(x) || length(x) == 0) y else x
@@ -94,16 +87,12 @@ detect_engine <- function(choice = c("auto","docker","apptainer")) {
   stop("No container engine found on PATH (Docker or Apptainer).")
 }
 
-
 # Engine detection
 engine <- detect_engine(engine)
 
 # Helper to map host path into container-visible path
 containerize_path <- function(path, engine) {
-  # When using Apptainer, we mounted the repo at /work
-  # So refer to files with /work/<relative> to avoid CWD ambiguity
   if (engine == "apptainer") {
-    # If already absolute under /work, keep; else prefix with /work/
     if (grepl("^/work(/|$)", path)) return(path)
     return(file.path("/work", path))
   }
@@ -118,7 +107,6 @@ build_cmd <- function(engine, image, repo_root, accessions, include_set, outzip)
               "-v", paste0(repo_root, ":/work"),
               "-w", "/work")
     if (!is.null(docker_platform)) base <- c(base, "--platform", docker_platform)
-    # Add -u only when meaningful (Linux platforms)
     if (!is.null(uidgid)) base <- c(base, "-u", uidgid)
     
     c(base,
@@ -149,7 +137,8 @@ run_cmd <- function(cmd_vec, log_file) {
   status
 }
 
-cmd <- build_cmd(engine, image, repo_root, accessions, include_set, outzip)
+repo_root <- here::here()
+cmd <- build_cmd(engine, image, repo_root, p(accessions), include_set, outzip)
 
 # If we already downloaded stuff, no need to do it again
 if (file_exists(outzip)) {
@@ -190,10 +179,10 @@ if (isTRUE(organize)) {
   } else {
     acc_dirs <- list_immediate_dirs(data_root)
     acc_dirs <- acc_dirs[grepl("^GCA_|^GCF_", basename(acc_dirs))]
-
+    
     copied_counts <- list()
     missing_counts <- list()
-
+    
     safe_copy <- function(files, dest) {
       n <- 0L
       for (f in files) {
@@ -205,32 +194,32 @@ if (isTRUE(organize)) {
       }
       n
     }
-
+    
     for (accdir in acc_dirs) {
       acc  <- basename(accdir)
       dest <- p(fastadir, acc)
       ensure_dir(dest)
-
+      
       fna  <- list.files(accdir, pattern = "\\.fna(\\.gz)?$", full.names = TRUE, ignore.case = TRUE)
       faa  <- list.files(accdir, pattern = "\\.faa(\\.gz)?$", full.names = TRUE, ignore.case = TRUE)
       rep  <- list.files(accdir, pattern = "assembly_report\\.txt$", full.names = TRUE, ignore.case = TRUE)
       gbff <- list.files(accdir, pattern = "\\.gbff(\\.gz)?$", full.names = TRUE, ignore.case = TRUE)
       gff3 <- list.files(accdir, pattern = "\\.gff3(\\.gz)?$", full.names = TRUE, ignore.case = TRUE)
-
+      
       n_fna  <- safe_copy(fna,  dest)
       n_faa  <- safe_copy(faa,  dest)
       n_rep  <- safe_copy(rep,  dest)
       n_gbff <- safe_copy(gbff, dest)
       n_gff3 <- safe_copy(gff3, dest)
-
+      
       copied_counts[[acc]] <- list(fna = n_fna, faa = n_faa, assembly_report = n_rep, gbff = n_gbff, gff3 = n_gff3)
-
+      
       missing <- c()
       if (length(fna) == 0) missing <- c(missing, "fna")
       if (length(rep) == 0) missing <- c(missing, "assembly_report")
       if (length(missing) > 0) missing_counts[[acc]] <- missing
     }
-
+    
     organize_summary <- list(
       n_accessions_found = length(acc_dirs),
       copied_counts = copied_counts,

@@ -13,17 +13,12 @@
 
 suppressPackageStartupMessages({
   library(tools)
+  library(here)
 })
 
 # Paths/utilities
-args <- commandArgs(trailingOnly = FALSE)
-file_arg <- "--file="
-script_path <- sub(file_arg, "", args[grep(file_arg, args)])
-script_dir <- normalizePath(dirname(script_path), winslash = "/", mustWork = TRUE)
-repo_root  <- normalizePath(file.path(script_dir, ".."), winslash = "/", mustWork = TRUE)
-setwd(repo_root)
-
-p <- function(...) file.path(...)
+# Set repo paths via here()
+p <- function(...) here::here(...)
 
 dir_exists <- function(path) {
   out <- dir.exists(path)
@@ -88,13 +83,13 @@ copy_text_file <- function(src, out_con, chunk_n = 10000L) {
 find_bakta_fna <- function(gff_path) {
   d <- dirname(gff_path)
   genome_base <- basename(d)
-
+  
   fna_path <- p(d, paste0(genome_base, ".fna"))
-
+  
   if (file_exists(fna_path) && file.info(fna_path)$size > 0) {
     return(list(ok = TRUE, path = fna_path, reason = NA_character_))
   }
-
+  
   list(ok = FALSE, path = NA_character_, reason = "MISSING_FNA")
 }
 
@@ -104,7 +99,7 @@ stitch_one <- function(gff_path) {
   genome_base <- basename(dirname(gff_path))
   acc <- basename(dirname(dirname(gff_path)))
   bakta_subdir <- dirname(gff_path)
-
+  
   # Find FASTA in the same Bakta directory (Bakta-used input)
   fna_res <- find_bakta_fna(gff_path)
   if (!isTRUE(fna_res$ok)) {
@@ -114,12 +109,12 @@ stitch_one <- function(gff_path) {
                 bakta_dir = normalizePath(bakta_subdir, winslash = "/", mustWork = TRUE)))
   }
   fna_path <- fna_res$path
-
+  
   # Output uses accession__genome_base to avoid collisions
   out_name <- paste0(acc, "__", genome_base, ".", out_ext)
   out <- p(out_dir, out_name)
   tmp <- paste0(out, ".tmp.", Sys.getpid())
-
+  
   if (!file.exists(gff_path) || file.info(gff_path)$size == 0) {
     return(list(ok = FALSE, acc = acc, genome_base = genome_base, reason = "MISSING_GFF3",
                 gff3 = basename(gff_path), fna = basename(fna_path), out = basename(out),
@@ -130,22 +125,22 @@ stitch_one <- function(gff_path) {
                 gff3 = basename(gff_path), fna = basename(fna_path), out = basename(out),
                 bakta_dir = normalizePath(bakta_subdir, winslash = "/", mustWork = TRUE)))
   }
-
+  
   out_con <- file(tmp, open = "w")
   on.exit({
     try(close(out_con), silent = TRUE)
     if (file.exists(tmp)) unlink(tmp)
   }, add = TRUE)
-
+  
   # Copy GFF lines up to (but not including) any existing ##FASTA block
-  ### This failsafe is really just if you're using genomes annotated by another process
+  ## This failsafe is really just if you're using genomes annotated by another process
   gff_con <- open_text_con(gff_path, mode = "r")
   on.exit(close(gff_con), add = TRUE)
-
+  
   repeat {
     lines <- readLines(gff_con, n = 10000L, warn = FALSE)
     if (length(lines) == 0) break
-
+    
     fasta_idx <- which(lines == "##FASTA")
     if (length(fasta_idx) > 0) {
       cut <- fasta_idx[1] - 1
@@ -155,39 +150,38 @@ stitch_one <- function(gff_path) {
       writeLines(lines, out_con, sep = "\n")
     }
   }
-
+  
   # Ensure FASTA boundary
   writeLines("##FASTA", out_con)
-
+  
   # Append FASTA (exact file used alongside Bakta output)
   copy_text_file(fna_path, out_con)
-
+  
   close(out_con)
   out_con <- NULL
-
+  
   # Move into place atomically
   ok_move <- file.rename(tmp, out)
   if (!isTRUE(ok_move) || !file.exists(out) || file.info(out)$size == 0) {
     return(list(ok = FALSE, acc = acc, genome_base = genome_base, reason = "RENAME_FAILED",
-          gff3 = basename(gff_path), fna = basename(fna_path), out = basename(out),
-          bakta_dir = normalizePath(bakta_subdir, winslash = "/", mustWork = TRUE)))
+                gff3 = basename(gff_path), fna = basename(fna_path), out = basename(out),
+                bakta_dir = normalizePath(bakta_subdir, winslash = "/", mustWork = TRUE)))
   }
-
-    list(
-        ok = TRUE,
-        acc = acc,
-        genome_base = genome_base,
-        reason = NA_character_,
-        gff3 = basename(gff_path),
-        fna  = basename(fna_path),
-        out  = basename(out),
-        gff3_path = gff_path,
-        fna_path  = fna_path,
-        out_path  = out,
-        bakta_dir = bakta_subdir
-      )
+  
+  list(
+    ok = TRUE,
+    acc = acc,
+    genome_base = genome_base,
+    reason = NA_character_,
+    gff3 = basename(gff_path),
+    fna  = basename(fna_path),
+    out  = basename(out),
+    gff3_path = gff_path,
+    fna_path  = fna_path,
+    out_path  = out,
+    bakta_dir = bakta_subdir
+  )
 }
-
 
 # Find Bakta gff3 files recursively under data/bakta
 gff_files <- list.files(bakta_dir, pattern = "_genomic\\.gff3$", full.names = TRUE, recursive = TRUE)

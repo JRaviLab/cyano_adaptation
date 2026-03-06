@@ -26,36 +26,36 @@
 # Notes:
 #   - Train set made of more complete genomes: BUSCO >= 75
 #   - Test set made of more fragmented genomes: 25 <= BUSCO < 75
-#   - This script assumes one genome (one FASTA) per accession.
-
-setwd(".")
 
 suppressPackageStartupMessages({
   library(dplyr)
   library(readr)
   library(stringr)
   library(jsonlite)
+  library(here)
 })
 
 # Paths (and helpers to handle vectors of filepaths being checked)
-p <- function(...) file.path(...)
+# Set repo paths via here()
+p <- function(...) here::here(...)
+
 dir_exists <- function(path) {
-  # returns logical vector; NA -> FALSE
+  # returns logical vector; NA = FALSE
   out <- file.info(path)$isdir
   out[is.na(out)] <- FALSE
   out
 }
 file_exists <- function(path) {
-  # returns logical vector; NA -> FALSE
+  # returns logical vector; NA = FALSE
   out <- file.exists(path)
   out[is.na(out)] <- FALSE
   out
 }
 ensure_dir  <- function(path) if (!dir_exists(path)) dir.create(path, recursive = TRUE, showWarnings = FALSE)
 
-processed_dir <- "data/processed"
-busco_root    <- "data/busco"
-stitched_dir  <- "data/Stitched_GFFs"
+processed_dir <- p("data", "processed")
+busco_root    <- p("data", "busco")
+stitched_dir  <- p("data", "Stitched_GFFs")
 ensure_dir(processed_dir)
 
 meta_in <- p(processed_dir, "prochloro_light_with_depth.tsv")
@@ -169,7 +169,7 @@ missing_paths <- manifest %>%
     gff_ok = !is.na(stitched_gff_path) & stitched_gff_path != "" & file.exists(stitched_gff_path)
   ) %>%
   filter(!gff_ok)
-  
+
 if (nrow(missing_paths) > 0) {
   write_tsv(missing_paths, p(processed_dir, "stitched_manifest_missing_paths.tsv"))
   stop("Some stitched_gff_path entries are missing on disk. ",

@@ -19,6 +19,7 @@
 
 suppressPackageStartupMessages({
   library(tools)
+  library(here)
 })
 
 # User-configurable settings
@@ -33,15 +34,8 @@ force      <- FALSE                               # Force run and overwrite if T
 extra_args <- c("--compliant", "--verbose")       # Add "--debug" if you want very verbose logs
 
 # Paths/utilities
-# Wherever the script is invoked from, set repo root as wd
-args <- commandArgs(trailingOnly = FALSE)
-file_arg <- "--file="
-script_path <- sub(file_arg, "", args[grep(file_arg, args)])
-script_dir <- normalizePath(dirname(script_path), winslash = "/", mustWork = TRUE)
-repo_root  <- normalizePath(file.path(script_dir, ".."), winslash = "/", mustWork = TRUE)
-setwd(repo_root)
-
-p <- function(...) file.path(...)
+# Set repo paths via here()
+p <- function(...) here::here(...)
 
 dir_exists <- function(path) {
   out <- dir.exists(path)
@@ -99,7 +93,7 @@ if (array_mode && !is.na(slurm_cpus) && slurm_cpus > 0) {
 
 # Logs
 logdir <- p(outroot, "logs")
-ensure_dir(outroot); ensure_dir(logdir)
+ensure_dir(p(outroot)); ensure_dir(logdir)
 if (array_mode) {
   logf <- p(logdir, sprintf("bakta_run_%s_%s.log", slurm_job_id, slurm_task_id))
 } else {
@@ -107,7 +101,7 @@ if (array_mode) {
 }
 
 # Bakta database setup
-bakta_db_dir <- file.path("inst", "extdata", "bakta_db")
+bakta_db_dir <- p("inst", "extdata", "bakta_db")
 ensure_dir(bakta_db_dir)
 
 db_type       <- "full"  # or "light"
@@ -200,14 +194,14 @@ bakta_db <- normalizePath(expected_db_path, winslash = "/", mustWork = TRUE)
 if (!dir_exists(bakta_db)) stop("Bakta DB path not found: ", bakta_db)
 
 # Input check
-if (!dir_exists(indir)) stop("Input FASTA directory not found: ", indir, " (Run 02_download_genomes.R first.)")
+if (!dir_exists(p(indir))) stop("Input FASTA directory not found: ", indir, " (Run 02_download_genomes.R first.)")
 
 fa_patterns <- c("\\.fna(\\.gz)?$", "\\.fa(\\.gz)?$", "\\.fasta(\\.gz)?$")
 list_fastas <- function(d) unique(unlist(lapply(fa_patterns, function(pt)
   list.files(d, pattern = pt, full.names = TRUE, ignore.case = TRUE)
 ), use.names = FALSE))
 
-acc_dirs <- list.dirs(indir, recursive = FALSE, full.names = TRUE)
+acc_dirs <- list.dirs(p(indir), recursive = FALSE, full.names = TRUE)
 acc_dirs <- acc_dirs[dir.exists(acc_dirs) & grepl("^GCA_|^GCF_", basename(acc_dirs))]
 if (length(acc_dirs) == 0) stop("No accession directories found in: ", indir)
 
@@ -346,6 +340,7 @@ cat(sprintf("[%s] Engine: %s - Image: %s - DB: %s - Threads: %d - Genus: %s - Sp
 
 # Main Bakta annotation loop
 n_planned <- 0L; n_skipped <- 0L; n_done <- 0L
+repo_root <- here::here()
 
 for (fa in fas_to_process) {
   acc <- basename(dirname(fa))
@@ -353,25 +348,23 @@ for (fa in fas_to_process) {
   genome_base <- file_path_sans_ext(basename(fa))
   genome_base <- sub("\\.gz$", "", genome_base, ignore.case = TRUE)
   
+  out_dir <- p(outroot, acc, genome_base)
   
-out_dir <- p(outroot, acc, genome_base)
-
-expected_gff3 <- p(out_dir, paste0(genome_base, ".gff3"))
-if (!force && file_exists(expected_gff3)) {
-  n_skipped <- n_skipped + 1L
-  cat(sprintf("Skipping existing Bakta: %s\n", expected_gff3), file = logf, append = TRUE)
-  next
-}
-
-# For clean reruns, delete any stale output directory.
-if (dir_exists(out_dir)) {
-  cat(sprintf("Removing existing Bakta out_dir prior to run: %s\n", out_dir), file = logf, append = TRUE)
-  unlink(out_dir, recursive = TRUE, force = TRUE)
-}
-
-# Create only the parent dir
-ensure_dir(dirname(out_dir))
-
+  expected_gff3 <- p(out_dir, paste0(genome_base, ".gff3"))
+  if (!force && file_exists(expected_gff3)) {
+    n_skipped <- n_skipped + 1L
+    cat(sprintf("Skipping existing Bakta: %s\n", expected_gff3), file = logf, append = TRUE)
+    next
+  }
+  
+  # For clean reruns, delete any stale output directory.
+  if (dir_exists(out_dir)) {
+    cat(sprintf("Removing existing Bakta out_dir prior to run: %s\n", out_dir), file = logf, append = TRUE)
+    unlink(out_dir, recursive = TRUE, force = TRUE)
+  }
+  
+  # Create only the parent dir
+  ensure_dir(dirname(out_dir))
   
   n_planned <- n_planned + 1L
   

@@ -17,19 +17,13 @@ suppressPackageStartupMessages({
   library(readr)
   library(stringr)
   library(tibble)
+  library(here)
 })
 
-# Wherever the script is invoked from, set repo root as wd
-args <- commandArgs(trailingOnly = FALSE)
-file_arg <- "--file="
-script_path <- sub(file_arg, "", args[grep(file_arg, args)])
-script_dir <- normalizePath(dirname(script_path), winslash = "/", mustWork = TRUE)
-repo_root  <- normalizePath(file.path(script_dir, ".."), winslash = "/", mustWork = TRUE)
-setwd(repo_root)
+# Set repo paths via here()
+p <- function(...) here::here(...)
 
 # Paths/utilities
-p <- function(...) file.path(...)
-
 dir_exists <- function(path) {
   out <- dir.exists(path)
   out[is.na(out)] <- FALSE
@@ -47,8 +41,8 @@ ensure_dir <- function(path) {
   invisible(path)
 }
 
-processed_dir <- "data/processed"
-panta_dir     <- "data/PanTA"
+processed_dir <- p("data", "processed")
+panta_dir     <- p("data", "PanTA")
 ensure_dir(processed_dir)
 
 # Inputs
@@ -63,15 +57,15 @@ if (!file_exists(test_in))  stop("Missing input: ", test_in,  " (Run `06_pangeno
 if (!file_exists(panta_in)) stop("Missing input: ", panta_in, " (Run `07_run_panta.R` first.)")
 
 # Outputs
-out_pang_t   <- p(processed_dir, "pangenome_transposed.tsv")
-out_pang_red <- p(processed_dir, "reduced_pangenome_matrix.tsv")
+out_pang_t    <- p(processed_dir, "pangenome_transposed.tsv")
+out_pang_red  <- p(processed_dir, "reduced_pangenome_matrix.tsv")
 
 out_rare_full <- p(processed_dir, "rare_genes_full.txt")
 out_rare_hl   <- p(processed_dir, "rare_genes_HL.txt")
 out_rare_ll   <- p(processed_dir, "rare_genes_LL.txt")
 
-out_train <- p(processed_dir, "model_input_train.tsv")
-out_test  <- p(processed_dir, "model_input_test.tsv")
+out_train     <- p(processed_dir, "model_input_train.tsv")
+out_test      <- p(processed_dir, "model_input_test.tsv")
 
 out_train_depth <- p(processed_dir, "model_input_train_depth_only.tsv")
 out_test_depth  <- p(processed_dir, "model_input_test_depth_only.tsv")
@@ -119,12 +113,11 @@ if (nrow(bad_eco) > 0) {
        "Wrote details to data/processed/bad_ecotype_rows.tsv")
 }
 
-# Depth handling: keep numeric and bins
+# Depth handling
 metadata <- metadata %>%
   mutate(
-    depth_m       = suppressWarnings(as.numeric(depth_m)),
-    depth_numeric = depth_m,
-    depth_bin     = case_when(
+    depth_m   = suppressWarnings(as.numeric(depth_m)),
+    depth_bin = case_when(
       is.na(depth_m)  ~ NA_character_,
       depth_m <= 200  ~ "epipelagic",
       depth_m <= 1000 ~ "mesopelagic",
@@ -260,7 +253,6 @@ drop_cols <- c(
   "ecotype_raw",
   "ecotype",
   "depth_m",
-  "depth_numeric",
   "depth_bin"
 )
 
@@ -269,10 +261,10 @@ if (length(gene_columns) == 0) stop("No gene columns found in training input aft
 
 # All-rows modeling inputs (depth may be NA)
 model_input_train <- train_input %>%
-  select(accession, ecotype, depth_m, depth_numeric, depth_bin, all_of(gene_columns))
+  select(accession, ecotype, depth_m, depth_bin, all_of(gene_columns))
 
 model_input_test <- test_input %>%
-  select(accession, ecotype, depth_m, depth_numeric, depth_bin, all_of(gene_columns))
+  select(accession, ecotype, depth_m, depth_bin, all_of(gene_columns))
 
 write_tsv(model_input_train, out_train)
 write_tsv(model_input_test, out_test)
@@ -282,10 +274,10 @@ train_input_depth <- train_input %>% filter(!is.na(depth_m))
 test_input_depth  <- test_input  %>% filter(!is.na(depth_m))
 
 model_input_train_depth <- train_input_depth %>%
-  select(accession, ecotype, depth_m, depth_numeric, depth_bin, all_of(gene_columns))
+  select(accession, ecotype, depth_m, depth_bin, all_of(gene_columns))
 
 model_input_test_depth <- test_input_depth %>%
-  select(accession, ecotype, depth_m, depth_numeric, depth_bin, all_of(gene_columns))
+  select(accession, ecotype, depth_m, depth_bin, all_of(gene_columns))
 
 write_tsv(model_input_train_depth, out_train_depth)
 write_tsv(model_input_test_depth, out_test_depth)

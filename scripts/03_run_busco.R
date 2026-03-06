@@ -23,6 +23,7 @@
 
 suppressPackageStartupMessages({
   library(tools)
+  library(here)
 })
 
 # User-configurable settings
@@ -36,17 +37,10 @@ outroot   <- "data/busco"
 force     <- TRUE                   # Force run and overwrite if TRUE
 offline   <- TRUE                   # Prefetch dataset, then run offline for arrays
 
-# Wherever the script is invoked from, set repo root as wd
-args <- commandArgs(trailingOnly = FALSE)
-file_arg <- "--file="
-script_path <- sub(file_arg, "", args[grep(file_arg, args)])
-script_dir <- normalizePath(dirname(script_path), winslash = "/", mustWork = TRUE)
-repo_root  <- normalizePath(file.path(script_dir, ".."), winslash = "/", mustWork = TRUE)
-setwd(repo_root)
+# Set repo paths via here()
+p <- function(...) here::here(...)
 
 # Paths/utilities
-p <- function(...) file.path(...)
-
 dir_exists <- function(path) {
   out <- dir.exists(path)
   out[is.na(out)] <- FALSE
@@ -115,7 +109,7 @@ if (array_mode && !is.na(slurm_cpus) && slurm_cpus > 0) {
 
 # Logs
 logdir <- p(outroot, "logs")
-ensure_dir(outroot); ensure_dir(logdir)
+ensure_dir(p(outroot)); ensure_dir(logdir)
 
 logf <- if (array_mode) {
   p(logdir, sprintf("busco_run_%s_%s.log", slurm_job_id, slurm_task_id))
@@ -153,52 +147,52 @@ wait_for_dir <- function(path, seconds = 7200L, poll = 30L, what = "dir") {
 # Build container command
 build_cmd <- function(engine, image, repo_root, input_fa, lineage, mode, threads, out_dir) {
   uidgid <- safe_uid_gid()
-
+  
   if (engine == "docker") {
     base <- c("docker", "run", "--rm",
               "-v", paste0(repo_root, ":/work"),
               "-w", "/work")
     if (!is.null(docker_platform)) base <- c(base, "--platform", docker_platform)
     if (!is.null(uidgid)) base <- c(base, "-u", uidgid)
-
+    
     cmd <- c(base,
-      image,
-      "busco",
-      "-i", input_fa,
-      "-l", lineage,
-      "-m", mode,
-      "-o", basename(out_dir),
-      "--out_path", dirname(out_dir),
-      "--cpu", as.character(threads),
-      "--download_path", "/work/.busco_downloads"
+             image,
+             "busco",
+             "-i", input_fa,
+             "-l", lineage,
+             "-m", mode,
+             "-o", basename(out_dir),
+             "--out_path", dirname(out_dir),
+             "--cpu", as.character(threads),
+             "--download_path", "/work/.busco_downloads"
     )
-
+    
     if (isTRUE(offline)) {
       cmd <- c(cmd, "--offline")
     }
-
+    
     return(cmd)
   } else {
     if (is.na(apptainer_exe)) stop("Apptainer/Singularity not found on PATH.")
-
+    
     cmd <- c(apptainer_exe, "exec",
-      "--bind", paste0(repo_root, ":/work"),
-      "--pwd", "/work",
-      apptainer_image,
-      "busco",
-      "-i", input_fa,
-      "-l", lineage,
-      "-m", mode,
-      "-o", basename(out_dir),
-      "--out_path", dirname(out_dir),
-      "--cpu", as.character(threads),
-      "--download_path", "/work/.busco_downloads"
+             "--bind", paste0(repo_root, ":/work"),
+             "--pwd", "/work",
+             apptainer_image,
+             "busco",
+             "-i", input_fa,
+             "-l", lineage,
+             "-m", mode,
+             "-o", basename(out_dir),
+             "--out_path", dirname(out_dir),
+             "--cpu", as.character(threads),
+             "--download_path", "/work/.busco_downloads"
     )
-
+    
     if (isTRUE(offline)) {
       cmd <- c(cmd, "--offline")
     }
-
+    
     return(cmd)
   }
 }
@@ -213,10 +207,10 @@ run_cmd <- function(cmd_vec, log_file) {
 }
 
 # Input check
-if (!dir_exists(indir)) stop("Input FASTA directory not found: ", indir, " (Run 02_download_genomes.R first.)")
+if (!dir_exists(p(indir))) stop("Input FASTA directory not found: ", indir, " (Run 02_download_genomes.R first.)")
 
-acc_dirs <- list.dirs(indir, recursive = FALSE, full.names = TRUE)
-acc_dirs <- acc_dirs[dir.exists(acc_dirs) & grepl("^GCA_|^GCF_", basename(acc_dirs))]
+acc_dirs <- list.dirs(p(indir), recursive = FALSE, full.names = TRUE)
+acc_dirs <- acc_dirs[dir.exists(acc_dirs) && grepl("^GCA_|^GCF_", basename(acc_dirs))]
 if (length(acc_dirs) == 0) stop("No accession directories found in: ", indir)
 
 fa_patterns <- c("\\.fna(\\.gz)?$", "\\.fa(\\.gz)?$", "\\.fasta(\\.gz)?$")
@@ -226,7 +220,7 @@ list_fastas <- function(d) {
   unique(files)
 }
 
-# Log header
+# Initializing our pretty log header
 stamp <- format(Sys.time(), "%Y%m%d_%H%M%S")
 cat(sprintf("[%s] Engine: %s | Image: %s | Lineage: %s | Mode: %s | Threads: %d\n",
             stamp, engine, image, lineage, mode, threads),
@@ -235,11 +229,12 @@ cat(sprintf("[%s] Engine: %s | Image: %s | Lineage: %s | Mode: %s | Threads: %d\
 download_cache <- p(".busco_downloads")
 ensure_dir(download_cache)
 
-# Dataset gating in array mode: let task 1 populate the dataset; others wait
+# Dataset gating in array mode: let task 1 populate the dataset, others wait
 lineage_dir <- p(download_cache, "lineages", lineage)
 
-# In array mode, have task 1 prefetch the lineage dataset once; others wait
+# In array mode, have task 1 prefetch the lineage dataset once, others wait
 prefetch_lineage <- function() {
+  repo_root <- here::here()
   cmd <- if (engine == "docker") {
     base <- c("docker", "run", "--rm",
               "-v", paste0(repo_root, ":/work"),
@@ -247,7 +242,7 @@ prefetch_lineage <- function() {
     if (!is.null(docker_platform)) base <- c(base, "--platform", docker_platform)
     uidgid <- safe_uid_gid()
     if (!is.null(uidgid)) base <- c(base, "-u", uidgid)
-
+    
     c(base,
       image,
       "busco",
@@ -263,7 +258,7 @@ prefetch_lineage <- function() {
       "--download", lineage,
       "--download_path", "/work/.busco_downloads")
   }
-
+  
   cat(sprintf("Prefetching BUSCO dataset '%s' into %s\n", lineage, download_cache),
       file = logf, append = TRUE)
   st <- run_cmd(cmd, logf)
@@ -275,11 +270,11 @@ prefetch_lineage <- function() {
 if (isTRUE(offline)) {
   if (array_mode) {
     idx <- suppressWarnings(as.integer(slurm_task_id))
-
+    
     if (!dir.exists(lineage_dir) && !is.na(idx) && idx == 1) {
       prefetch_lineage()
     }
-
+    
     if (!dir.exists(lineage_dir) && !is.na(idx) && idx != 1) {
       cat(sprintf("Waiting for BUSCO lineage dataset to appear at: %s\n", lineage_dir),
           file = logf, append = TRUE)
@@ -290,7 +285,7 @@ if (isTRUE(offline)) {
     # Non-array mode: prefetch once if missing, then proceed offline
     if (!dir.exists(lineage_dir)) prefetch_lineage()
   }
-
+  
   if (!dir.exists(lineage_dir)) {
     stop("Offline mode requested but lineage dataset directory not found: ", lineage_dir)
   }
@@ -314,7 +309,7 @@ write_manifest <- function(acc_dirs, manifest_path) {
   fas_all
 }
 
-# Manifest gating for array mode: let task 1 create it; others wait (with timeout)
+# Manifest gating for array mode: let task 1 create it, others wait
 if (!file.exists(manifest) && array_mode) {
   idx <- suppressWarnings(as.integer(slurm_task_id))
   if (!is.na(idx) && idx != 1) {
@@ -347,40 +342,41 @@ if (array_mode) {
 }
 
 # Simple loop to chew through all the genomes to be BUSCO analyzed
+repo_root <- here::here()
 for (fa in fas_to_process) {
-
+  
   acc <- basename(dirname(fa))  # data/genomes/fasta/<ACC>/<file>
   genome_base <- file_path_sans_ext(basename(fa))
   genome_base <- sub("\\.gz$", "", genome_base, ignore.case = TRUE)
-
+  
   out_dir  <- p(outroot, acc, genome_base)
   run_name <- basename(out_dir)
-
+  
   expected_txt  <- p(out_dir, paste0("short_summary.specific.", lineage, ".", run_name, ".txt"))
   expected_json <- p(out_dir, paste0("short_summary.specific.", lineage, ".", run_name, ".json"))
-
+  
   if (!force && (file_exists(expected_txt) || file_exists(expected_json))) {
     n_skipped <- n_skipped + 1L
     cat(sprintf("Skipping existing BUSCO: %s (summary detected)\n", expected_txt),
         file = logf, append = TRUE)
     next
   }
-
+  
   if (isTRUE(force) && dir_exists(out_dir)) {
     cat(sprintf("Force overwrite: removing existing out_dir: %s\n", out_dir),
         file = logf, append = TRUE)
     unlink(out_dir, recursive = TRUE, force = TRUE)
   }
-
+  
   ensure_dir(dirname(out_dir))
   n_planned <- n_planned + 1L
-
+  
   cmd <- build_cmd(engine, image, repo_root, fa, lineage, mode, threads, out_dir)
-
+  
   if (isTRUE(force)) cmd <- c(cmd, "--force")
-
+  
   status <- run_cmd(cmd, logf)
-
+  
   if (!is.numeric(status) || status != 0) {
     cat(sprintf("BUSCO failed for %s (status %s)\n", fa, as.character(status)),
         file = logf, append = TRUE)

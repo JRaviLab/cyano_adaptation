@@ -28,18 +28,14 @@
 # To enable fresh downloading of NCBI metadata, set `refresh_ncbi <- TRUE`.
 # Docker OR Apptainer must be available on system PATH for refresh and subsequent steps.
 
-# Wherever the script is invoked from, this will set 1 level higher (repo root) as wd
-args <- commandArgs(trailingOnly = FALSE)
-file_arg <- "--file="
-script_path <- sub(file_arg, "", args[grep(file_arg, args)])
-script_dir <- normalizePath(dirname(script_path), winslash = "/", mustWork = TRUE)
-repo_root  <- normalizePath(file.path(script_dir, ".."), winslash = "/", mustWork = TRUE)
-setwd(repo_root)
-
 suppressPackageStartupMessages({
   library(dplyr)
   library(readr)
   library(jsonlite)
+  library(stringr)
+  library(purrr)
+  library(tidyr)
+  library(here)
 })
 
 # Helper functions to ensure directories and files properly exist
@@ -60,17 +56,22 @@ ensure_dir <- function(path) {
   invisible(path)
 }
 
+`%||%` <- function(x, y) if (is.null(x) || is.na(x) || length(x) == 0) y else x
+
+# Set repo paths via here()
+p <- function(...) here::here(...)
+
 # Paths
-infile  <- "inst/extdata/metadata.tsv"  # Default location for bundled metadata
-out_dir <- "data/processed"             # Default outpath for rest of workflow
+infile  <- p("inst", "extdata", "metadata.tsv")   # Default location for bundled metadata
+out_dir <- p("data", "processed")                 # Default outpath for rest of workflow
 
 # Create the output directory
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 # Create the output file paths in that new directory
-out_meta <- file.path(out_dir, "prochloro_light.tsv")
-out_acc  <- file.path(out_dir, "prochloro_light_accessions.txt")
-out_sum  <- file.path(out_dir, "prochloro_metadata_summary.json")
+out_meta <- p(out_dir, "prochloro_light.tsv")
+out_acc  <- p(out_dir, "prochloro_light_accessions.txt")
+out_sum  <- p(out_dir, "prochloro_metadata_summary.json")
 
 # Making sure the input metadata is actually in its specified home
 if (!file_exists(infile)) {
@@ -153,30 +154,21 @@ message("Wrote accessions to ", out_acc)
 ## This part utilizes Docker or Apptainer containers, so ensure they are available
 ## on your system! Downstream scripts will also heavily rely on these software
 
-suppressPackageStartupMessages({
-  library(dplyr)
-  library(readr)
-  library(stringr)
-  library(purrr)
-  library(tidyr)
-})
-
 # User-configurable settings
 refresh_ncbi <- TRUE                      # TRUE = re-download NCBI metadata
 engine       <- "auto"                     # "auto", "docker", "apptainer"
 image        <- "staphb/ncbi-datasets:latest"
 
 # Inputs/outputs
-ncbi_out_tsv <- "inst/extdata/ncbi_metadata.tsv"     # bundled in repo, can refresh
-ncbi_log     <- file.path(out_dir, "ncbi_metadata_download.log")
+ncbi_out_tsv <- p("inst", "extdata", "ncbi_metadata.tsv")     # bundled in repo, can refresh
+ncbi_log     <- p(out_dir, "ncbi_metadata_download.log")
 
-depth_raw_out    <- file.path(out_dir, "ncbi_depth_raw_values.tsv")
-depth_by_acc_out <- file.path(out_dir, "ncbi_depth_by_accession.tsv")
-merged_out       <- file.path(out_dir, "prochloro_light_with_depth.tsv")
+depth_raw_out    <- p(out_dir, "ncbi_depth_raw_values.tsv")
+depth_by_acc_out <- p(out_dir, "ncbi_depth_by_accession.tsv")
+merged_out       <- p(out_dir, "prochloro_light_with_depth.tsv")
 
 # Container helpers
-`%||%` <- function(x, y) if (is.null(x) || is.na(x) || length(x) == 0) y else x
-repo_root <- getwd()
+repo_root <- here::here()
 
 detect_engine <- function(choice = c("auto","docker","apptainer")) {
   choice <- match.arg(choice)
@@ -194,14 +186,12 @@ docker_platform <- if (grepl("arm64|aarch64", host_arch)) "linux/amd64" else NUL
 run_cmd <- function(cmd_vec, log_file, stdout_file = NULL) {
   exe <- cmd_vec[1]
   args <- cmd_vec[-1]
-  
   cat(sprintf("==> %s %s\n", exe, paste(shQuote(args), collapse = " ")),
-      file = log_file, append = TRUE)
-  
+      file = ncbi_log, append = TRUE)
   if (!is.null(stdout_file)) {
-    status <- system2(exe, args = args, stdout = stdout_file, stderr = log_file, wait = TRUE)
+    status <- system2(exe, args = args, stdout = stdout_file, stderr = ncbi_log, wait = TRUE)
   } else {
-    status <- system2(exe, args = args, stdout = log_file, stderr = log_file, wait = TRUE)
+    status <- system2(exe, args = args, stdout = ncbi_log, stderr = ncbi_log, wait = TRUE)
   }
   status
 }
@@ -330,7 +320,7 @@ parse_depth <- function(x) {
     return(tibble(depth_raw = x0, depth_m = NA_real_, depth_note = "inc_ambiguous"))
   }
   
-  # Determine unit (meters desired)
+  # Determine unit (we want meters)
   unit <- "m"
   if (str_detect(s, "\\b(ft|feet|foot)\\b")) unit <- "ft"
   if (str_detect(s, "\\b(cm|centimeter|centimetre)\\b")) unit <- "cm"
@@ -405,7 +395,7 @@ depth_conflicts <- depth_parsed %>%
   filter(n_unique_depth > 1)
 
 if (nrow(depth_conflicts) > 0) {
-  write_tsv(depth_conflicts, file.path(out_dir, "ncbi_depth_conflicts.tsv"))
+  write_tsv(depth_conflicts, p(out_dir, "ncbi_depth_conflicts.tsv"))
   stop(
     "Found assemblies with conflicting depth values (n_unique_depth > 1). ",
     "Wrote details to data/processed/ncbi_depth_conflicts.tsv"

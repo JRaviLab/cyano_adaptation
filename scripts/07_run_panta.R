@@ -17,6 +17,7 @@
 
 suppressPackageStartupMessages({
   library(jsonlite)
+  library(here)
 })
 
 # User-configurable settings
@@ -26,25 +27,17 @@ threads    <- 16                      # threads passed to PanTA (-t)
 gff_list   <- "data/processed/combined_gff_paths.txt"
 out_dir    <- "data/PanTA"
 
-# PanTA parameters (match prior sbatch defaults)
+# PanTA parameters
 blast_method <- "diamond"            # "diamond" or "blast"
 identity     <- 0.7
 ld_cutoff    <- 0.7
 al_cutoff    <- 0.0
 as_cutoff    <- 0.0
 evalue       <- 1e-06
-dont_split   <- TRUE                 # -s
+dont_split   <- TRUE
 
-# Paths/utilities
-# Robust repo root (match scripts 01–06)
-args <- commandArgs(trailingOnly = FALSE)
-file_arg <- "--file="
-script_path <- sub(file_arg, "", args[grep(file_arg, args)])
-script_dir <- normalizePath(dirname(script_path), winslash = "/", mustWork = TRUE)
-repo_root  <- normalizePath(file.path(script_dir, ".."), winslash = "/", mustWork = TRUE)
-setwd(repo_root)
-
-p <- function(...) file.path(...)
+# Set repo paths via here()
+p <- function(...) here::here(...)
 
 dir_exists <- function(path) {
   out <- dir.exists(path)
@@ -67,14 +60,15 @@ ensure_dir <- function(path) {
 
 # Logs
 logdir <- p(out_dir, "logs")
-ensure_dir(out_dir); ensure_dir(logdir)
+ensure_dir(p(out_dir)); ensure_dir(logdir)
 logf   <- p(logdir, "panta_run.log")
 sumf   <- p(logdir, "panta_run_summary.json")
 
 # Basic checks
-if (!file_exists(gff_list)) stop("GFF list not found: ", gff_list, " (Run `06_pangenome_data_prep.R` first.)")
+gff_list_path <- p(gff_list)
+if (!file_exists(gff_list_path)) stop("GFF list not found: ", gff_list, " (Run `06_pangenome_data_prep.R` first.)")
 
-gffs <- readLines(gff_list, warn = FALSE)
+gffs <- readLines(gff_list_path, warn = FALSE)
 gffs <- gffs[nzchar(gffs)]
 
 if (length(gffs) == 0) stop("GFF list is empty: ", gff_list)
@@ -110,7 +104,8 @@ panta_sif <- Sys.getenv("PANTA_SIF", unset = "")
 apptainer_image <- if (nzchar(panta_sif)) panta_sif else paste0("docker://", image)
 
 # Define apptainer executable (apptainer vs. singularity naming)
-apptainer_exe <- if (nzchar(Sys.which("apptainer"))) "apptainer" else if (nzchar(Sys.which("singularity"))) "singularity" else ""
+apptainer_exe <- if (nzchar(Sys.which("apptainer"))) "apptainer" else
+  if (nzchar(Sys.which("singularity"))) "singularity" else ""
 if (engine == "apptainer" && !nzchar(apptainer_exe)) stop("Apptainer/Singularity not found on PATH.")
 
 # Handle Mac Silicon through emulation
@@ -135,10 +130,10 @@ panta_args <- c(
 
 if (isTRUE(dont_split)) panta_args <- c(panta_args, "-s")
 
-# Build container command
 build_cmd <- function(engine, image, repo_root, args_vec) {
   uidgid <- safe_uid_gid()
-
+  repo_root <- here::here()
+  
   if (engine == "docker") {
     base <- c("docker", "run", "--rm",
               "-v", paste0(repo_root, ":/work"),
@@ -163,7 +158,7 @@ run_cmd <- function(cmd_vec, log_file) {
   system2(exe, args = args, stdout = log_file, stderr = log_file, wait = TRUE)
 }
 
-cmd <- build_cmd(engine, image, repo_root, panta_args)
+cmd <- build_cmd(engine, image, here::here(), panta_args)
 
 stamp <- format(Sys.time(), "%Y%m%d_%H%M%S")
 cat(sprintf("[%s] Engine: %s | Image: %s | Threads: %d | GFFs: %d | Out: %s\n",
@@ -191,11 +186,10 @@ summary_list <- list(
   log_file = logf
 )
 
-# Write out a wee JSON summary
 writeLines(jsonlite::toJSON(summary_list, pretty = TRUE, auto_unbox = TRUE), con = sumf)
 
 if (!is.numeric(status) || status != 0) {
-  stop("PanTA failed (status ", as.character(status), "). Check log: ", logf)
+  stop("PanTA failed (status ", as.character(status), "). Check the log: ", logf)
 }
 
 cat("PanTA complete. Proceed to downstream pangenome parsing.\n")
