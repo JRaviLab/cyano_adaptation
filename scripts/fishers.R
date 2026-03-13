@@ -53,13 +53,6 @@ significant_results <- results %>% filter(Adjusted_P_Value < 0.05)
 # View the significant results
 print(head(significant_results, 25))
 
-# Since it looks like the rownames are messed up, fix it with Gene column
-# Set the Gene column as row names
-rownames(results) <- results$Gene
-
-# Remove the Gene column from the data frame
-results <- results[, -1]
-
 # View the updated results table
 print(head(results, 25))
 
