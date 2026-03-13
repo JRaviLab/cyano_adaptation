@@ -1,0 +1,2467 @@
+variable	key	n
+cultured	No	679
+cultured	Yes	75
+depth_in_meters	5	3
+depth_in_meters	10	1
+depth_in_meters	15	1
+depth_in_meters	25	3
+depth_in_meters	30	2
+depth_in_meters	40	1
+depth_in_meters	50	1
+depth_in_meters	53	43
+depth_in_meters	60	67
+depth_in_meters	65	1
+depth_in_meters	79	1
+depth_in_meters	83	1
+depth_in_meters	90	1
+depth_in_meters	100	96
+depth_in_meters	110	1
+depth_in_meters	120	1
+depth_in_meters	124	1
+depth_in_meters	125	4
+depth_in_meters	135	2
+depth_in_meters	150	21
+depth_in_meters	175	8
+depth_in_meters	200	2
+depth_in_meters	300	2
+ecosystem_subtype	Epipelagic	39
+ecosystem_subtype	Marginal Sea	1
+ecosystem_subtype	Oceanic	110
+ecosystem_subtype	Pelagic zone	489
+ecosystem_subtype	Unclassified	115
+genbank_anomalous_assembly	No	583
+genbank_anomalous_assembly	Yes	1
+geographic_location	Arabian Sea	1
+geographic_location	Atlantic Ocean: Bermuda Atlantic Time Series (BATS) station site	47
+geographic_location	Atlantic Ocean: Sargasso Sea	5
+geographic_location	Bermuda Atlantic time series station, Atlantic Ocean	2
+geographic_location	Chile: South Pacific Ocean	42
+geographic_location	Equatorial Pacific Ocean	5
+geographic_location	Gulf Stream, North Atlantic Ocean	2
+geographic_location	Mediterranean Sea	1
+geographic_location	Mexico: Manzanillo	93
+geographic_location	North Atlantic Ocean	124
+geographic_location	North Atlantic Ocean: Sargasso Sea	71
+geographic_location	North Pacific	2
+geographic_location	North Pacific Ocean	171
+geographic_location	North Pacific subtropical gyre	3
+geographic_location	Pacific Ocean	18
+geographic_location	Pacific Ocean: North Pacific Subtropical Gyre	4
+geographic_location	Sargasso Sea, North Atlantic Ocean	4
+geographic_location	South Atlantic	3
+geographic_location	South Atlantic Ocean	6
+geographic_location	South Pacific Ocean	138
+geographic_location	Tropical Pacific Ocean	2
+habitat	Aquatic, Marine	5
+habitat	Marine	27
+habitat	Marine, Surface water	1
+isolation	Arabian Sea	1
+isolation	Bermuda Atlantic	2
+isolation	Eastern Tropical South Pacific Ocean, Chile	43
+isolation	Equatorial Pacific	4
+isolation	Equatorial Pacific, Surface waters	1
+isolation	Gulf Stream of North Atlantic Ocean	1
+isolation	Gulf Stream, North Atlantic Ocean	1
+isolation	Mediterranean Sea	1
+isolation	North Atlantic Ocean	2
+isolation	Ocean Water	17
+isolation	Ocean water	53
+isolation	Pacific Ocean, off Hawaii	1
+isolation	Sargasso Sea	2
+isolation	Sargasso sea	1
+isolation	Sea water	2
+isolation	Seawater	19
+isolation	South Atlantic Ocean	1
+isolation	South Pacific Ocean	1
+isolation	Station ALOHA, North Pacific subtropical gyre	3
+isolation	Station ALOHA/ North Pacific	1
+isolation	Tropical Pacific	1
+isolation	deep euphotic zone in sea	1
+isolation	ocean	7
+isolation	oceanic epipelagic zone biome	1
+isolation	raw seawater	59
+isolation	seawater	2
+isolation	seawater from Eastern South Pacific Subtropical Gyre; xenic Prochlorococcus culture with heterotroph Winogradskyella	1
+isolation	seawater from Eastern South Pacific Subtropical Gyre; xenic Prochlorococcus culture with heterotrophs Hyphomonas, Maricaulis, Balneola.	1
+isolation	seawater from South Atlantic; xenic Prochlorococcus culture with heterotrophs Alteromonas, Shimia, Henriciella.	1
+isolation	seawater from South Atlantic; xenic Prochlorococcus culture with heterotrophs Alteromonas, Thalassospira, Henriciella, Shimia	1
+isolation	seawater from South Atlantic; xenic Prochlorococcus culture with heterotrophs Marinobacter, Hyphomonas, Sulfitobacter.	1
+isolation	seawater from Station ALOHA; xenic Prochlorococcus culture with a heterotroph Marinobacter.	1
+isolation	seawater from Station ALOHA; xenic Prochlorococcus culture with heterotrophs Alteromonas, Henriciella.	1
+isolation_country	8692	158
+isolation_country	8705	71
+isolation_country	8718	42
+isolation_country	8791	93
+isolation_country	8807	272
+isolation_country	8827	2
+isolation_country	8855	68
+ncbi_assembly_accession	GCA_000007925	1
+ncbi_assembly_accession	GCA_000011465.1	1
+ncbi_assembly_accession	GCA_000011485.1	1
+ncbi_assembly_accession	GCA_000012465.1	1
+ncbi_assembly_accession	GCA_000012645.1	1
+ncbi_assembly_accession	GCA_000015645	1
+ncbi_assembly_accession	GCA_000015665	1
+ncbi_assembly_accession	GCA_000015685	1
+ncbi_assembly_accession	GCA_000015705.1	1
+ncbi_assembly_accession	GCA_000015965	1
+ncbi_assembly_accession	GCA_000018065.1	2
+ncbi_assembly_accession	GCA_000018585	1
+ncbi_assembly_accession	GCA_000158595	1
+ncbi_assembly_accession	GCA_000633975.1	1
+ncbi_assembly_accession	GCA_000634135.1	1
+ncbi_assembly_accession	GCA_000634315.1	1
+ncbi_assembly_accession	GCA_000634355.1	1
+ncbi_assembly_accession	GCA_000634375.1	1
+ncbi_assembly_accession	GCA_000634395.1	1
+ncbi_assembly_accession	GCA_000634415.1	1
+ncbi_assembly_accession	GCA_000634435.1	1
+ncbi_assembly_accession	GCA_000634455.1	1
+ncbi_assembly_accession	GCA_000634475.1	1
+ncbi_assembly_accession	GCA_000634495.1	1
+ncbi_assembly_accession	GCA_000634515.1	1
+ncbi_assembly_accession	GCA_000634535.1	1
+ncbi_assembly_accession	GCA_000634555.2	1
+ncbi_assembly_accession	GCA_000634575.1	1
+ncbi_assembly_accession	GCA_000634595.1	1
+ncbi_assembly_accession	GCA_000634635.1	1
+ncbi_assembly_accession	GCA_000634655.1	1
+ncbi_assembly_accession	GCA_000634715.1	1
+ncbi_assembly_accession	GCA_000634835.1	1
+ncbi_assembly_accession	GCA_000634875.1	1
+ncbi_assembly_accession	GCA_000634895.1	1
+ncbi_assembly_accession	GCA_000635035.1	1
+ncbi_assembly_accession	GCA_000635055.1	1
+ncbi_assembly_accession	GCA_000635075.1	1
+ncbi_assembly_accession	GCA_000635095.1	1
+ncbi_assembly_accession	GCA_000635115.1	1
+ncbi_assembly_accession	GCA_000635135.1	1
+ncbi_assembly_accession	GCA_000635155.1	1
+ncbi_assembly_accession	GCA_000635175.1	1
+ncbi_assembly_accession	GCA_000635195.1	1
+ncbi_assembly_accession	GCA_000635215.1	1
+ncbi_assembly_accession	GCA_000635235.1	1
+ncbi_assembly_accession	GCA_000635255.1	1
+ncbi_assembly_accession	GCA_000635295.1	1
+ncbi_assembly_accession	GCA_000635455.1	1
+ncbi_assembly_accession	GCA_000635515.1	1
+ncbi_assembly_accession	GCA_000635535.1	1
+ncbi_assembly_accession	GCA_000635595.1	1
+ncbi_assembly_accession	GCA_000635615.1	1
+ncbi_assembly_accession	GCA_000635635.1	1
+ncbi_assembly_accession	GCA_000635675.1	1
+ncbi_assembly_accession	GCA_000635695.1	1
+ncbi_assembly_accession	GCA_000635715.1	1
+ncbi_assembly_accession	GCA_000635735.1	1
+ncbi_assembly_accession	GCA_000635755.1	1
+ncbi_assembly_accession	GCA_000635775.1	1
+ncbi_assembly_accession	GCA_000635795.1	1
+ncbi_assembly_accession	GCA_000635815.1	1
+ncbi_assembly_accession	GCA_000635835.1	1
+ncbi_assembly_accession	GCA_000635855.1	1
+ncbi_assembly_accession	GCA_000635875.1	1
+ncbi_assembly_accession	GCA_000757845.1	1
+ncbi_assembly_accession	GCA_000757865.1	1
+ncbi_assembly_accession	GCA_000759855.1	1
+ncbi_assembly_accession	GCA_000759875.1	1
+ncbi_assembly_accession	GCA_000760215.1	1
+ncbi_assembly_accession	GCA_000760315.1	1
+ncbi_assembly_accession	GCA_001631965.1	1
+ncbi_assembly_accession	GCA_001632075.1	1
+ncbi_assembly_accession	GCA_002025865.1	1
+ncbi_assembly_accession	GCA_002025905.1	1
+ncbi_assembly_accession	GCA_002025945.1	1
+ncbi_assembly_accession	GCA_002025975.1	1
+ncbi_assembly_accession	GCA_002026005.1	1
+ncbi_assembly_accession	GCA_002026015.1	1
+ncbi_assembly_accession	GCA_002026045.1	1
+ncbi_assembly_accession	GCA_002026065.1	1
+ncbi_assembly_accession	GCA_002026105.1	1
+ncbi_assembly_accession	GCA_002026145.1	1
+ncbi_assembly_accession	GCA_002026165.1	1
+ncbi_assembly_accession	GCA_002026175.1	1
+ncbi_assembly_accession	GCA_002026185.1	1
+ncbi_assembly_accession	GCA_002026205.1	1
+ncbi_assembly_accession	GCA_002026245.1	1
+ncbi_assembly_accession	GCA_002812945.1	1
+ncbi_assembly_accession	GCA_003208695.1	1
+ncbi_assembly_accession	GCA_003208715.1	1
+ncbi_assembly_accession	GCA_003208735.1	1
+ncbi_assembly_accession	GCA_003208795.1	1
+ncbi_assembly_accession	GCA_003208845.1	1
+ncbi_assembly_accession	GCA_003208875.1	1
+ncbi_assembly_accession	GCA_003208885.1	1
+ncbi_assembly_accession	GCA_003208935.1	1
+ncbi_assembly_accession	GCA_003208955.1	1
+ncbi_assembly_accession	GCA_003208995.1	1
+ncbi_assembly_accession	GCA_003209055.1	1
+ncbi_assembly_accession	GCA_003209065.1	1
+ncbi_assembly_accession	GCA_003209095.1	1
+ncbi_assembly_accession	GCA_003209115.1	1
+ncbi_assembly_accession	GCA_003209235.1	1
+ncbi_assembly_accession	GCA_003209275.1	1
+ncbi_assembly_accession	GCA_003209295.1	1
+ncbi_assembly_accession	GCA_003209305.1	1
+ncbi_assembly_accession	GCA_003209355.1	1
+ncbi_assembly_accession	GCA_003209375.1	1
+ncbi_assembly_accession	GCA_003209415.1	1
+ncbi_assembly_accession	GCA_003209425.1	1
+ncbi_assembly_accession	GCA_003209455.1	1
+ncbi_assembly_accession	GCA_003209475.1	1
+ncbi_assembly_accession	GCA_003209495.1	1
+ncbi_assembly_accession	GCA_003209505.1	1
+ncbi_assembly_accession	GCA_003209535.1	1
+ncbi_assembly_accession	GCA_003209565.1	1
+ncbi_assembly_accession	GCA_003209585.1	1
+ncbi_assembly_accession	GCA_003209615.1	1
+ncbi_assembly_accession	GCA_003209655.1	1
+ncbi_assembly_accession	GCA_003209675.1	1
+ncbi_assembly_accession	GCA_003209715.1	1
+ncbi_assembly_accession	GCA_003209735.1	1
+ncbi_assembly_accession	GCA_003209755.1	1
+ncbi_assembly_accession	GCA_003209775.1	1
+ncbi_assembly_accession	GCA_003209795.1	1
+ncbi_assembly_accession	GCA_003209815.1	1
+ncbi_assembly_accession	GCA_003209835.1	1
+ncbi_assembly_accession	GCA_003209855.1	1
+ncbi_assembly_accession	GCA_003209975.1	1
+ncbi_assembly_accession	GCA_003209995.1	1
+ncbi_assembly_accession	GCA_003210135.1	1
+ncbi_assembly_accession	GCA_003210155.1	1
+ncbi_assembly_accession	GCA_003210175.1	1
+ncbi_assembly_accession	GCA_003210195.1	1
+ncbi_assembly_accession	GCA_003210215.1	1
+ncbi_assembly_accession	GCA_003210235.1	1
+ncbi_assembly_accession	GCA_003210255.1	1
+ncbi_assembly_accession	GCA_003210275.1	1
+ncbi_assembly_accession	GCA_003210285.1	1
+ncbi_assembly_accession	GCA_003210415.1	1
+ncbi_assembly_accession	GCA_003210435.1	1
+ncbi_assembly_accession	GCA_003210455.1	1
+ncbi_assembly_accession	GCA_003210595.1	1
+ncbi_assembly_accession	GCA_003210615.1	1
+ncbi_assembly_accession	GCA_003210625.1	1
+ncbi_assembly_accession	GCA_003210655.1	1
+ncbi_assembly_accession	GCA_003210675.1	1
+ncbi_assembly_accession	GCA_003210695.1	1
+ncbi_assembly_accession	GCA_003210825.1	1
+ncbi_assembly_accession	GCA_003210835.1	1
+ncbi_assembly_accession	GCA_003210875.1	1
+ncbi_assembly_accession	GCA_003210895.1	1
+ncbi_assembly_accession	GCA_003210915.1	1
+ncbi_assembly_accession	GCA_003210945.1	1
+ncbi_assembly_accession	GCA_003211055.1	1
+ncbi_assembly_accession	GCA_003211075.1	1
+ncbi_assembly_accession	GCA_003211095.1	1
+ncbi_assembly_accession	GCA_003211115.1	1
+ncbi_assembly_accession	GCA_003211135.1	1
+ncbi_assembly_accession	GCA_003211155.1	1
+ncbi_assembly_accession	GCA_003211165.1	1
+ncbi_assembly_accession	GCA_003211195.1	1
+ncbi_assembly_accession	GCA_003211285.1	1
+ncbi_assembly_accession	GCA_003211315.1	1
+ncbi_assembly_accession	GCA_003211335.1	1
+ncbi_assembly_accession	GCA_003211345.1	1
+ncbi_assembly_accession	GCA_003211375.1	1
+ncbi_assembly_accession	GCA_003211395.1	1
+ncbi_assembly_accession	GCA_003211415.1	1
+ncbi_assembly_accession	GCA_003211435.1	1
+ncbi_assembly_accession	GCA_003211475.1	1
+ncbi_assembly_accession	GCA_003211485.1	1
+ncbi_assembly_accession	GCA_003211615.1	1
+ncbi_assembly_accession	GCA_003211635.1	1
+ncbi_assembly_accession	GCA_003211655.1	1
+ncbi_assembly_accession	GCA_003211675.1	1
+ncbi_assembly_accession	GCA_003211715.1	1
+ncbi_assembly_accession	GCA_003211725.1	1
+ncbi_assembly_accession	GCA_003211755.1	1
+ncbi_assembly_accession	GCA_003211775.1	1
+ncbi_assembly_accession	GCA_003211795.1	1
+ncbi_assembly_accession	GCA_003211815.1	1
+ncbi_assembly_accession	GCA_003211855.1	1
+ncbi_assembly_accession	GCA_003211875.1	1
+ncbi_assembly_accession	GCA_003211895.1	1
+ncbi_assembly_accession	GCA_003211915.1	1
+ncbi_assembly_accession	GCA_003211925.1	1
+ncbi_assembly_accession	GCA_003211955.1	1
+ncbi_assembly_accession	GCA_003211975.1	1
+ncbi_assembly_accession	GCA_003211995.1	1
+ncbi_assembly_accession	GCA_003212005.1	1
+ncbi_assembly_accession	GCA_003212035.1	1
+ncbi_assembly_accession	GCA_003212055.1	1
+ncbi_assembly_accession	GCA_003212065.1	1
+ncbi_assembly_accession	GCA_003212095.1	1
+ncbi_assembly_accession	GCA_003212115.1	1
+ncbi_assembly_accession	GCA_003212125.1	1
+ncbi_assembly_accession	GCA_003212175.1	1
+ncbi_assembly_accession	GCA_003212195.1	1
+ncbi_assembly_accession	GCA_003212215.1	1
+ncbi_assembly_accession	GCA_003212235.1	1
+ncbi_assembly_accession	GCA_003212245.1	1
+ncbi_assembly_accession	GCA_003212375.1	1
+ncbi_assembly_accession	GCA_003212395.1	1
+ncbi_assembly_accession	GCA_003212455.1	1
+ncbi_assembly_accession	GCA_003212475.1	1
+ncbi_assembly_accession	GCA_003212495.1	1
+ncbi_assembly_accession	GCA_003212515.1	1
+ncbi_assembly_accession	GCA_003212535.1	1
+ncbi_assembly_accession	GCA_003212555.1	1
+ncbi_assembly_accession	GCA_003212575.1	1
+ncbi_assembly_accession	GCA_003212595.1	1
+ncbi_assembly_accession	GCA_003212615.1	1
+ncbi_assembly_accession	GCA_003212625.1	1
+ncbi_assembly_accession	GCA_003212655.1	1
+ncbi_assembly_accession	GCA_003212675.1	1
+ncbi_assembly_accession	GCA_003212695.1	1
+ncbi_assembly_accession	GCA_003212715.1	1
+ncbi_assembly_accession	GCA_003212725.1	1
+ncbi_assembly_accession	GCA_003212755.1	1
+ncbi_assembly_accession	GCA_003212835.1	1
+ncbi_assembly_accession	GCA_003212855.1	1
+ncbi_assembly_accession	GCA_003212875.1	1
+ncbi_assembly_accession	GCA_003212885.1	1
+ncbi_assembly_accession	GCA_003212915.1	1
+ncbi_assembly_accession	GCA_003212955.1	1
+ncbi_assembly_accession	GCA_003213035.1	1
+ncbi_assembly_accession	GCA_003213045.1	1
+ncbi_assembly_accession	GCA_003213055.1	1
+ncbi_assembly_accession	GCA_003213235.1	1
+ncbi_assembly_accession	GCA_003213255.1	1
+ncbi_assembly_accession	GCA_003213275.1	1
+ncbi_assembly_accession	GCA_003213295.1	1
+ncbi_assembly_accession	GCA_003213315.1	1
+ncbi_assembly_accession	GCA_003213335.1	1
+ncbi_assembly_accession	GCA_003213355.1	1
+ncbi_assembly_accession	GCA_003213375.1	1
+ncbi_assembly_accession	GCA_003213795.1	1
+ncbi_assembly_accession	GCA_003213815.1	1
+ncbi_assembly_accession	GCA_003213855.1	1
+ncbi_assembly_accession	GCA_003213875.1	1
+ncbi_assembly_accession	GCA_003213935.1	1
+ncbi_assembly_accession	GCA_003213955.1	1
+ncbi_assembly_accession	GCA_003213975.1	1
+ncbi_assembly_accession	GCA_003213995.1	1
+ncbi_assembly_accession	GCA_003214055.1	1
+ncbi_assembly_accession	GCA_003214075.1	1
+ncbi_assembly_accession	GCA_003214085.1	1
+ncbi_assembly_accession	GCA_003214115.1	1
+ncbi_assembly_accession	GCA_003214175.1	1
+ncbi_assembly_accession	GCA_003214195.1	1
+ncbi_assembly_accession	GCA_003214215.1	1
+ncbi_assembly_accession	GCA_003214235.1	1
+ncbi_assembly_accession	GCA_003214295.1	1
+ncbi_assembly_accession	GCA_003214315.1	1
+ncbi_assembly_accession	GCA_003214335.1	1
+ncbi_assembly_accession	GCA_003214355.1	1
+ncbi_assembly_accession	GCA_003214415.1	1
+ncbi_assembly_accession	GCA_003214695.1	1
+ncbi_assembly_accession	GCA_003214715.1	1
+ncbi_assembly_accession	GCA_003214735.1	1
+ncbi_assembly_accession	GCA_003214755.1	1
+ncbi_assembly_accession	GCA_003214815.1	1
+ncbi_assembly_accession	GCA_003214835.1	1
+ncbi_assembly_accession	GCA_003214855.1	1
+ncbi_assembly_accession	GCA_003214875.1	1
+ncbi_assembly_accession	GCA_003214935.1	1
+ncbi_assembly_accession	GCA_003214955.1	1
+ncbi_assembly_accession	GCA_003214975.1	1
+ncbi_assembly_accession	GCA_003215295.1	1
+ncbi_assembly_accession	GCA_003215315.1	1
+ncbi_assembly_accession	GCA_003215335.1	1
+ncbi_assembly_accession	GCA_003215355.1	1
+ncbi_assembly_accession	GCA_003215415.1	1
+ncbi_assembly_accession	GCA_003215435.1	1
+ncbi_assembly_accession	GCA_003215455.1	1
+ncbi_assembly_accession	GCA_003215475.1	1
+ncbi_assembly_accession	GCA_003215535.1	1
+ncbi_assembly_accession	GCA_003215545.1	1
+ncbi_assembly_accession	GCA_003215555.1	1
+ncbi_assembly_accession	GCA_003215595.1	1
+ncbi_assembly_accession	GCA_003215635.1	1
+ncbi_assembly_accession	GCA_003215655.1	1
+ncbi_assembly_accession	GCA_003215675.1	1
+ncbi_assembly_accession	GCA_003215695.1	1
+ncbi_assembly_accession	GCA_003215715.1	1
+ncbi_assembly_accession	GCA_003215725.1	1
+ncbi_assembly_accession	GCA_003215775.1	1
+ncbi_assembly_accession	GCA_003215795.1	1
+ncbi_assembly_accession	GCA_003215815.1	1
+ncbi_assembly_accession	GCA_003215855.1	1
+ncbi_assembly_accession	GCA_003215865.1	1
+ncbi_assembly_accession	GCA_003215895.1	1
+ncbi_assembly_accession	GCA_003215935.1	1
+ncbi_assembly_accession	GCA_003215955.1	1
+ncbi_assembly_accession	GCA_003215975.1	1
+ncbi_assembly_accession	GCA_003215985.1	1
+ncbi_assembly_accession	GCA_003216035.1	1
+ncbi_assembly_accession	GCA_003216055.1	1
+ncbi_assembly_accession	GCA_003216075.1	1
+ncbi_assembly_accession	GCA_003216095.1	1
+ncbi_assembly_accession	GCA_003216135.1	1
+ncbi_assembly_accession	GCA_003216155.1	1
+ncbi_assembly_accession	GCA_003216175.1	1
+ncbi_assembly_accession	GCA_003216275.1	1
+ncbi_assembly_accession	GCA_003216295.1	1
+ncbi_assembly_accession	GCA_003216335.1	1
+ncbi_assembly_accession	GCA_003216355.1	1
+ncbi_assembly_accession	GCA_003216375.1	1
+ncbi_assembly_accession	GCA_003216415.1	1
+ncbi_assembly_accession	GCA_003216435.1	1
+ncbi_assembly_accession	GCA_003216455.1	1
+ncbi_assembly_accession	GCA_003216465.1	1
+ncbi_assembly_accession	GCA_003216515.1	1
+ncbi_assembly_accession	GCA_003216535.1	1
+ncbi_assembly_accession	GCA_003216575.1	1
+ncbi_assembly_accession	GCA_003216595.1	1
+ncbi_assembly_accession	GCA_003216615.1	1
+ncbi_assembly_accession	GCA_003216635.1	1
+ncbi_assembly_accession	GCA_003216675.1	1
+ncbi_assembly_accession	GCA_003216695.1	1
+ncbi_assembly_accession	GCA_003216715.1	1
+ncbi_assembly_accession	GCA_003216725.1	1
+ncbi_assembly_accession	GCA_003216755.1	1
+ncbi_assembly_accession	GCA_003216775.1	1
+ncbi_assembly_accession	GCA_003216795.1	1
+ncbi_assembly_accession	GCA_003216815.1	1
+ncbi_assembly_accession	GCA_003216835.1	1
+ncbi_assembly_accession	GCA_003216855.1	1
+ncbi_assembly_accession	GCA_003216875.1	1
+ncbi_assembly_accession	GCA_003216895.1	1
+ncbi_assembly_accession	GCA_003216915.1	1
+ncbi_assembly_accession	GCA_003216935.1	1
+ncbi_assembly_accession	GCA_003216955.1	1
+ncbi_assembly_accession	GCA_003216975.1	1
+ncbi_assembly_accession	GCA_003216995.1	1
+ncbi_assembly_accession	GCA_003217005.1	1
+ncbi_assembly_accession	GCA_003217035.1	1
+ncbi_assembly_accession	GCA_003226275.1	1
+ncbi_assembly_accession	GCA_003277985.1	1
+ncbi_assembly_accession	GCA_003278005.1	1
+ncbi_assembly_accession	GCA_003278015.1	1
+ncbi_assembly_accession	GCA_003278045.1	1
+ncbi_assembly_accession	GCA_003278175.1	1
+ncbi_assembly_accession	GCA_003278195.1	1
+ncbi_assembly_accession	GCA_003278225.1	1
+ncbi_assembly_accession	GCA_003278245.1	1
+ncbi_assembly_accession	GCA_003278255.1	1
+ncbi_assembly_accession	GCA_003278285.1	1
+ncbi_assembly_accession	GCA_003278305.1	1
+ncbi_assembly_accession	GCA_003278325.1	1
+ncbi_assembly_accession	GCA_003278345.1	1
+ncbi_assembly_accession	GCA_003278365.1	1
+ncbi_assembly_accession	GCA_003278375.1	1
+ncbi_assembly_accession	GCA_003278385.1	1
+ncbi_assembly_accession	GCA_003278425.1	1
+ncbi_assembly_accession	GCA_003278445.1	1
+ncbi_assembly_accession	GCA_003278455.1	1
+ncbi_assembly_accession	GCA_003278465.1	1
+ncbi_assembly_accession	GCA_003278505.1	1
+ncbi_assembly_accession	GCA_003278525.1	1
+ncbi_assembly_accession	GCA_003278535.1	1
+ncbi_assembly_accession	GCA_003278545.1	1
+ncbi_assembly_accession	GCA_003278585.1	1
+ncbi_assembly_accession	GCA_003278605.1	1
+ncbi_assembly_accession	GCA_003278625.1	1
+ncbi_assembly_accession	GCA_003278635.1	1
+ncbi_assembly_accession	GCA_003278665.1	1
+ncbi_assembly_accession	GCA_003278685.1	1
+ncbi_assembly_accession	GCA_003278705.1	1
+ncbi_assembly_accession	GCA_003278725.1	1
+ncbi_assembly_accession	GCA_003278735.1	1
+ncbi_assembly_accession	GCA_003278765.1	1
+ncbi_assembly_accession	GCA_003278775.1	1
+ncbi_assembly_accession	GCA_003278845.1	1
+ncbi_assembly_accession	GCA_003278855.1	1
+ncbi_assembly_accession	GCA_003278875.1	1
+ncbi_assembly_accession	GCA_003278895.1	1
+ncbi_assembly_accession	GCA_003278925.1	1
+ncbi_assembly_accession	GCA_003278945.1	1
+ncbi_assembly_accession	GCA_003278955.1	1
+ncbi_assembly_accession	GCA_003278965.1	1
+ncbi_assembly_accession	GCA_003279005.1	1
+ncbi_assembly_accession	GCA_003279015.1	1
+ncbi_assembly_accession	GCA_003279045.1	1
+ncbi_assembly_accession	GCA_003279055.1	1
+ncbi_assembly_accession	GCA_003279085.1	1
+ncbi_assembly_accession	GCA_003279105.1	1
+ncbi_assembly_accession	GCA_003279115.1	1
+ncbi_assembly_accession	GCA_003279125.1	1
+ncbi_assembly_accession	GCA_003279215.1	1
+ncbi_assembly_accession	GCA_003279265.1	1
+ncbi_assembly_accession	GCA_003279285.1	1
+ncbi_assembly_accession	GCA_003279325.1	1
+ncbi_assembly_accession	GCA_003279335.1	1
+ncbi_assembly_accession	GCA_003279365.1	1
+ncbi_assembly_accession	GCA_003279405.1	1
+ncbi_assembly_accession	GCA_003279415.1	1
+ncbi_assembly_accession	GCA_003279445.1	1
+ncbi_assembly_accession	GCA_003279455.1	1
+ncbi_assembly_accession	GCA_003279485.1	1
+ncbi_assembly_accession	GCA_003279495.1	1
+ncbi_assembly_accession	GCA_003279505.1	1
+ncbi_assembly_accession	GCA_003279535.1	1
+ncbi_assembly_accession	GCA_003279565.1	1
+ncbi_assembly_accession	GCA_003279585.1	1
+ncbi_assembly_accession	GCA_003279615.1	1
+ncbi_assembly_accession	GCA_003279635.1	1
+ncbi_assembly_accession	GCA_003279655.1	1
+ncbi_assembly_accession	GCA_003279745.1	1
+ncbi_assembly_accession	GCA_003279785.1	1
+ncbi_assembly_accession	GCA_003279795.1	1
+ncbi_assembly_accession	GCA_003279845.1	1
+ncbi_assembly_accession	GCA_003279855.1	1
+ncbi_assembly_accession	GCA_003279865.1	1
+ncbi_assembly_accession	GCA_003279875.1	1
+ncbi_assembly_accession	GCA_003279925.1	1
+ncbi_assembly_accession	GCA_003279935.1	1
+ncbi_assembly_accession	GCA_003279945.1	1
+ncbi_assembly_accession	GCA_003280025.1	1
+ncbi_assembly_accession	GCA_003280055.1	1
+ncbi_assembly_accession	GCA_003280085.1	1
+ncbi_assembly_accession	GCA_003280095.1	1
+ncbi_assembly_accession	GCA_003280105.1	1
+ncbi_assembly_accession	GCA_003280135.1	1
+ncbi_assembly_accession	GCA_003280165.1	1
+ncbi_assembly_accession	GCA_003280175.1	1
+ncbi_assembly_accession	GCA_003280185.1	1
+ncbi_assembly_accession	GCA_003280225.1	1
+ncbi_assembly_accession	GCA_003280245.1	1
+ncbi_assembly_accession	GCA_003280255.1	1
+ncbi_assembly_accession	GCA_003280265.1	1
+ncbi_assembly_accession	GCA_003280295.1	1
+ncbi_assembly_accession	GCA_003280325.1	1
+ncbi_assembly_accession	GCA_003280335.1	1
+ncbi_assembly_accession	GCA_003280345.1	1
+ncbi_assembly_accession	GCA_003280375.1	1
+ncbi_assembly_accession	GCA_003280405.1	1
+ncbi_assembly_accession	GCA_003280415.1	1
+ncbi_assembly_accession	GCA_003280445.1	1
+ncbi_assembly_accession	GCA_003280515.1	1
+ncbi_assembly_accession	GCA_003280545.1	1
+ncbi_assembly_accession	GCA_003280565.1	1
+ncbi_assembly_accession	GCA_003280575.1	1
+ncbi_assembly_accession	GCA_003280615.1	1
+ncbi_assembly_accession	GCA_003280645.1	1
+ncbi_assembly_accession	GCA_003280655.1	1
+ncbi_assembly_accession	GCA_003280685.1	1
+ncbi_assembly_accession	GCA_003280695.1	1
+ncbi_assembly_accession	GCA_003280725.1	1
+ncbi_assembly_accession	GCA_003280735.1	1
+ncbi_assembly_accession	GCA_003280765.1	1
+ncbi_assembly_accession	GCA_003280775.1	1
+ncbi_assembly_accession	GCA_003280805.1	1
+ncbi_assembly_accession	GCA_003280815.1	1
+ncbi_assembly_accession	GCA_003280835.1	1
+ncbi_assembly_accession	GCA_003280855.1	1
+ncbi_assembly_accession	GCA_003280885.1	1
+ncbi_assembly_accession	GCA_003280895.1	1
+ncbi_assembly_accession	GCA_003280915.1	1
+ncbi_assembly_accession	GCA_003280935.1	1
+ncbi_assembly_accession	GCA_003280965.1	1
+ncbi_assembly_accession	GCA_003280985.1	1
+ncbi_assembly_accession	GCA_003280995.1	1
+ncbi_assembly_accession	GCA_003281125.1	1
+ncbi_assembly_accession	GCA_003281145.1	1
+ncbi_assembly_accession	GCA_003281165.1	1
+ncbi_assembly_accession	GCA_003281185.1	1
+ncbi_assembly_accession	GCA_003281205.1	1
+ncbi_assembly_accession	GCA_003281225.1	1
+ncbi_assembly_accession	GCA_003281235.1	1
+ncbi_assembly_accession	GCA_003281255.1	1
+ncbi_assembly_accession	GCA_003281285.1	1
+ncbi_assembly_accession	GCA_003281305.1	1
+ncbi_assembly_accession	GCA_003281315.1	1
+ncbi_assembly_accession	GCA_003281335.1	1
+ncbi_assembly_accession	GCA_003281365.1	1
+ncbi_assembly_accession	GCA_003281385.1	1
+ncbi_assembly_accession	GCA_003281405.1	1
+ncbi_assembly_accession	GCA_003281415.1	1
+ncbi_assembly_accession	GCA_003281445.1	1
+ncbi_assembly_accession	GCA_003281455.1	1
+ncbi_assembly_accession	GCA_003281485.1	1
+ncbi_assembly_accession	GCA_003281505.1	1
+ncbi_assembly_accession	GCA_003281525.1	1
+ncbi_assembly_accession	GCA_003281545.1	1
+ncbi_assembly_accession	GCA_003281565.1	1
+ncbi_assembly_accession	GCA_003281585.1	1
+ncbi_assembly_accession	GCA_003281605.1	1
+ncbi_assembly_accession	GCA_003281625.1	1
+ncbi_assembly_accession	GCA_003281635.1	1
+ncbi_assembly_accession	GCA_003281645.1	1
+ncbi_assembly_accession	GCA_003281685.1	1
+ncbi_assembly_accession	GCA_003281705.1	1
+ncbi_assembly_accession	GCA_003281715.1	1
+ncbi_assembly_accession	GCA_003281925.1	1
+ncbi_assembly_accession	GCA_003281955.1	1
+ncbi_assembly_accession	GCA_003281965.1	1
+ncbi_assembly_accession	GCA_003282005.1	1
+ncbi_assembly_accession	GCA_003282025.1	1
+ncbi_assembly_accession	GCA_003282045.1	1
+ncbi_assembly_accession	GCA_003282225.1	1
+ncbi_assembly_accession	GCA_003282235.1	1
+ncbi_assembly_accession	GCA_003282265.1	1
+ncbi_assembly_accession	GCA_003282285.1	1
+ncbi_assembly_accession	GCA_003282305.1	1
+ncbi_assembly_accession	GCA_003282325.1	1
+ncbi_assembly_accession	GCA_003282345.1	1
+ncbi_assembly_accession	GCA_003282355.1	1
+ncbi_assembly_accession	GCA_003282385.1	1
+ncbi_assembly_accession	GCA_003282405.1	1
+ncbi_assembly_accession	GCA_003282425.1	1
+ncbi_assembly_accession	GCA_003282515.1	1
+ncbi_assembly_accession	GCA_003282535.1	1
+ncbi_assembly_accession	GCA_003282565.1	1
+ncbi_assembly_accession	GCA_003282585.1	1
+ncbi_assembly_accession	GCA_003282595.1	1
+ncbi_assembly_accession	GCA_003282615.1	1
+ncbi_assembly_accession	GCA_003282645.1	1
+ncbi_assembly_accession	GCA_003282665.1	1
+ncbi_assembly_accession	GCA_003282695.1	1
+ncbi_assembly_accession	GCA_003282725.1	1
+ncbi_assembly_accession	GCA_003282745.1	1
+ncbi_assembly_accession	GCA_003282755.1	1
+ncbi_assembly_accession	GCA_003282785.1	1
+ncbi_assembly_accession	GCA_003283225.1	1
+ncbi_assembly_accession	GCA_003283235.1	1
+ncbi_assembly_accession	GCA_003283285.1	1
+ncbi_assembly_accession	GCA_003283305.1	1
+ncbi_assembly_accession	GCA_003283315.1	1
+ncbi_assembly_accession	GCA_003283345.1	1
+ncbi_assembly_accession	GCA_003283365.1	1
+ncbi_assembly_accession	GCA_003283385.1	1
+ncbi_assembly_accession	GCA_003283395.1	1
+ncbi_assembly_accession	GCA_003283415.1	1
+ncbi_assembly_accession	GCA_003283445.1	1
+ncbi_assembly_accession	GCA_003283465.1	1
+ncbi_assembly_accession	GCA_003283475.1	1
+ncbi_assembly_accession	GCA_003283525.1	1
+ncbi_assembly_accession	GCA_003283545.1	1
+ncbi_assembly_accession	GCA_003283595.1	1
+ncbi_assembly_accession	GCA_003283615.1	1
+ncbi_assembly_accession	GCA_003283635.1	1
+ncbi_assembly_accession	GCA_003283665.1	1
+ncbi_assembly_accession	GCA_003283675.1	1
+ncbi_assembly_accession	GCA_003283685.1	1
+ncbi_assembly_accession	GCA_003283695.1	1
+ncbi_assembly_accession	GCA_003283745.1	1
+ncbi_assembly_accession	GCA_003283775.1	1
+ncbi_assembly_accession	GCA_003283785.1	1
+ncbi_assembly_accession	GCA_003283825.1	1
+ncbi_assembly_accession	GCA_003283835.1	1
+ncbi_assembly_accession	GCA_003283945.1	1
+ncbi_assembly_accession	GCA_003283955.1	1
+ncbi_assembly_accession	GCA_003283965.1	1
+ncbi_assembly_accession	GCA_003284035.1	1
+ncbi_assembly_accession	GCA_003284055.1	1
+ncbi_assembly_accession	GCA_003284105.1	1
+ncbi_assembly_accession	GCA_003284115.1	1
+ncbi_assembly_accession	GCA_003284125.1	1
+ncbi_assembly_accession	GCA_003284145.1	1
+ncbi_assembly_accession	GCA_003284185.1	1
+ncbi_assembly_accession	GCA_003284205.1	1
+ncbi_assembly_accession	GCA_003284285.1	1
+ncbi_assembly_accession	GCA_003284315.1	1
+ncbi_assembly_accession	GCA_003284345.1	1
+ncbi_assembly_accession	GCA_003284355.1	1
+ncbi_assembly_accession	GCA_003284365.1	1
+ncbi_assembly_accession	GCA_003284375.1	1
+ncbi_assembly_accession	GCA_003284425.1	1
+ncbi_assembly_accession	GCA_003284435.1	1
+ncbi_assembly_accession	GCA_003284445.1	1
+ncbi_assembly_accession	GCA_012933585.1	1
+ncbi_assembly_accession	GCA_012933595.1	1
+ncbi_assembly_accession	GCA_012933605.1	1
+ncbi_assembly_accession	GCA_017695955.1	1
+ncbi_assembly_accession	GCA_017695975.1	1
+ncbi_assembly_accession	GCA_017696015.1	1
+ncbi_assembly_accession	GCA_017696055.1	1
+ncbi_assembly_accession	GCA_017696075.1	1
+ncbi_assembly_accession	GCA_017696175.1	1
+ncbi_assembly_accession	GCA_017696205.1	1
+ncbi_bioproject_accession	PRJNA13496	1
+ncbi_bioproject_accession	PRJNA13548	1
+ncbi_bioproject_accession	PRJNA13551	1
+ncbi_bioproject_accession	PRJNA13617	1
+ncbi_bioproject_accession	PRJNA13910	1
+ncbi_bioproject_accession	PRJNA13911	1
+ncbi_bioproject_accession	PRJNA15660	1
+ncbi_bioproject_accession	PRJNA15746	1
+ncbi_bioproject_accession	PRJNA18633	2
+ncbi_bioproject_accession	PRJNA19343	1
+ncbi_bioproject_accession	PRJNA213	1
+ncbi_bioproject_accession	PRJNA220	1
+ncbi_bioproject_accession	PRJNA239833	7
+ncbi_bioproject_accession	PRJNA239872	13
+ncbi_bioproject_accession	PRJNA239873	32
+ncbi_bioproject_accession	PRJNA246696	5
+ncbi_bioproject_accession	PRJNA296588	2
+ncbi_bioproject_accession	PRJNA311922	2
+ncbi_bioproject_accession	PRJNA375759	11
+ncbi_bioproject_accession	PRJNA375761	4
+ncbi_bioproject_accession	PRJNA402242	1
+ncbi_bioproject_accession	PRJNA403486	1
+ncbi_bioproject_accession	PRJNA417169	1
+ncbi_bioproject_accession	PRJNA419	1
+ncbi_bioproject_accession	PRJNA445865	489
+ncbi_bioproject_accession	PRJNA585969	1
+ncbi_bioproject_accession	PRJNA586357	1
+ncbi_bioproject_accession	PRJNA611498	7
+ncbi_bioproject_accession	PRJNA623403	3
+ncbi_bioproject_accession	PRJNA912210	1
+ncbi_biosample_accession	SAMEA3138209	1
+ncbi_biosample_accession	SAMEA3138210	1
+ncbi_biosample_accession	SAMN00622972	1
+ncbi_biosample_accession	SAMN00623057	1
+ncbi_biosample_accession	SAMN02436267	1
+ncbi_biosample_accession	SAMN02598321	1
+ncbi_biosample_accession	SAMN02598410	2
+ncbi_biosample_accession	SAMN02603142	1
+ncbi_biosample_accession	SAMN02603287	1
+ncbi_biosample_accession	SAMN02603288	1
+ncbi_biosample_accession	SAMN02603917	1
+ncbi_biosample_accession	SAMN02603921	1
+ncbi_biosample_accession	SAMN02603924	1
+ncbi_biosample_accession	SAMN02647043	1
+ncbi_biosample_accession	SAMN02647112	1
+ncbi_biosample_accession	SAMN02671313	1
+ncbi_biosample_accession	SAMN02671317	1
+ncbi_biosample_accession	SAMN02671326	1
+ncbi_biosample_accession	SAMN02671331	1
+ncbi_biosample_accession	SAMN02671338	1
+ncbi_biosample_accession	SAMN02671342	1
+ncbi_biosample_accession	SAMN02671346	1
+ncbi_biosample_accession	SAMN02671348	1
+ncbi_biosample_accession	SAMN02671350	1
+ncbi_biosample_accession	SAMN02671352	1
+ncbi_biosample_accession	SAMN02671360	1
+ncbi_biosample_accession	SAMN02671362	1
+ncbi_biosample_accession	SAMN02671363	1
+ncbi_biosample_accession	SAMN02671365	1
+ncbi_biosample_accession	SAMN02671366	1
+ncbi_biosample_accession	SAMN02671369	1
+ncbi_biosample_accession	SAMN02671370	1
+ncbi_biosample_accession	SAMN02671371	1
+ncbi_biosample_accession	SAMN02671372	1
+ncbi_biosample_accession	SAMN02671373	1
+ncbi_biosample_accession	SAMN02671374	1
+ncbi_biosample_accession	SAMN02671375	1
+ncbi_biosample_accession	SAMN02671376	1
+ncbi_biosample_accession	SAMN02671377	1
+ncbi_biosample_accession	SAMN02671378	1
+ncbi_biosample_accession	SAMN02671379	1
+ncbi_biosample_accession	SAMN02671380	1
+ncbi_biosample_accession	SAMN02671381	1
+ncbi_biosample_accession	SAMN02671382	1
+ncbi_biosample_accession	SAMN02671383	1
+ncbi_biosample_accession	SAMN02671384	1
+ncbi_biosample_accession	SAMN02671385	1
+ncbi_biosample_accession	SAMN02671386	1
+ncbi_biosample_accession	SAMN02671387	1
+ncbi_biosample_accession	SAMN02671388	1
+ncbi_biosample_accession	SAMN02671389	1
+ncbi_biosample_accession	SAMN02671390	1
+ncbi_biosample_accession	SAMN02671391	1
+ncbi_biosample_accession	SAMN02671392	1
+ncbi_biosample_accession	SAMN02671393	1
+ncbi_biosample_accession	SAMN02671394	1
+ncbi_biosample_accession	SAMN02671395	1
+ncbi_biosample_accession	SAMN02671396	1
+ncbi_biosample_accession	SAMN02671397	1
+ncbi_biosample_accession	SAMN02671398	1
+ncbi_biosample_accession	SAMN02671399	1
+ncbi_biosample_accession	SAMN02671400	1
+ncbi_biosample_accession	SAMN02671401	1
+ncbi_biosample_accession	SAMN02671402	1
+ncbi_biosample_accession	SAMN02671403	1
+ncbi_biosample_accession	SAMN02769549	1
+ncbi_biosample_accession	SAMN02769551	1
+ncbi_biosample_accession	SAMN02769552	1
+ncbi_biosample_accession	SAMN02769568	1
+ncbi_biosample_accession	SAMN02769574	1
+ncbi_biosample_accession	SAMN04100954	2
+ncbi_biosample_accession	SAMN04490362	2
+ncbi_biosample_accession	SAMN06345441	1
+ncbi_biosample_accession	SAMN06345444	1
+ncbi_biosample_accession	SAMN06345445	1
+ncbi_biosample_accession	SAMN06345446	1
+ncbi_biosample_accession	SAMN06345447	1
+ncbi_biosample_accession	SAMN06345448	1
+ncbi_biosample_accession	SAMN06345449	1
+ncbi_biosample_accession	SAMN06345450	1
+ncbi_biosample_accession	SAMN06345451	1
+ncbi_biosample_accession	SAMN06345452	1
+ncbi_biosample_accession	SAMN06345454	1
+ncbi_biosample_accession	SAMN06345455	1
+ncbi_biosample_accession	SAMN06345456	1
+ncbi_biosample_accession	SAMN06345457	1
+ncbi_biosample_accession	SAMN06345459	1
+ncbi_biosample_accession	SAMN07626393	1
+ncbi_biosample_accession	SAMN07626394	1
+ncbi_biosample_accession	SAMN07978064	1
+ncbi_biosample_accession	SAMN08885946	1
+ncbi_biosample_accession	SAMN08885947	1
+ncbi_biosample_accession	SAMN08885948	1
+ncbi_biosample_accession	SAMN08885949	1
+ncbi_biosample_accession	SAMN08885950	1
+ncbi_biosample_accession	SAMN08885951	1
+ncbi_biosample_accession	SAMN08885954	1
+ncbi_biosample_accession	SAMN08885955	1
+ncbi_biosample_accession	SAMN08885956	1
+ncbi_biosample_accession	SAMN08885957	1
+ncbi_biosample_accession	SAMN08885958	1
+ncbi_biosample_accession	SAMN08885959	1
+ncbi_biosample_accession	SAMN08885961	1
+ncbi_biosample_accession	SAMN08885967	1
+ncbi_biosample_accession	SAMN08885968	1
+ncbi_biosample_accession	SAMN08885969	1
+ncbi_biosample_accession	SAMN08885970	1
+ncbi_biosample_accession	SAMN08885971	1
+ncbi_biosample_accession	SAMN08885973	1
+ncbi_biosample_accession	SAMN08885974	1
+ncbi_biosample_accession	SAMN08885975	1
+ncbi_biosample_accession	SAMN08885976	1
+ncbi_biosample_accession	SAMN08885977	1
+ncbi_biosample_accession	SAMN08885978	1
+ncbi_biosample_accession	SAMN08885979	1
+ncbi_biosample_accession	SAMN08885980	1
+ncbi_biosample_accession	SAMN08885981	1
+ncbi_biosample_accession	SAMN08885982	1
+ncbi_biosample_accession	SAMN08885988	1
+ncbi_biosample_accession	SAMN08885992	1
+ncbi_biosample_accession	SAMN08885993	1
+ncbi_biosample_accession	SAMN08885995	1
+ncbi_biosample_accession	SAMN08885996	1
+ncbi_biosample_accession	SAMN08885999	1
+ncbi_biosample_accession	SAMN08886005	1
+ncbi_biosample_accession	SAMN08886006	1
+ncbi_biosample_accession	SAMN08886007	1
+ncbi_biosample_accession	SAMN08886008	1
+ncbi_biosample_accession	SAMN08886009	1
+ncbi_biosample_accession	SAMN08886010	1
+ncbi_biosample_accession	SAMN08886011	1
+ncbi_biosample_accession	SAMN08886012	1
+ncbi_biosample_accession	SAMN08886013	1
+ncbi_biosample_accession	SAMN08886014	1
+ncbi_biosample_accession	SAMN08886016	1
+ncbi_biosample_accession	SAMN08886017	1
+ncbi_biosample_accession	SAMN08886018	1
+ncbi_biosample_accession	SAMN08886019	1
+ncbi_biosample_accession	SAMN08886047	1
+ncbi_biosample_accession	SAMN08886048	1
+ncbi_biosample_accession	SAMN08886049	1
+ncbi_biosample_accession	SAMN08886050	1
+ncbi_biosample_accession	SAMN08886051	1
+ncbi_biosample_accession	SAMN08886052	1
+ncbi_biosample_accession	SAMN08886053	1
+ncbi_biosample_accession	SAMN08886054	1
+ncbi_biosample_accession	SAMN08886055	1
+ncbi_biosample_accession	SAMN08886056	1
+ncbi_biosample_accession	SAMN08886057	1
+ncbi_biosample_accession	SAMN08886058	1
+ncbi_biosample_accession	SAMN08886059	1
+ncbi_biosample_accession	SAMN08886060	1
+ncbi_biosample_accession	SAMN08886064	1
+ncbi_biosample_accession	SAMN08886066	1
+ncbi_biosample_accession	SAMN08886067	1
+ncbi_biosample_accession	SAMN08886068	1
+ncbi_biosample_accession	SAMN08886069	1
+ncbi_biosample_accession	SAMN08886070	1
+ncbi_biosample_accession	SAMN08886071	1
+ncbi_biosample_accession	SAMN08886072	1
+ncbi_biosample_accession	SAMN08886073	1
+ncbi_biosample_accession	SAMN08886074	1
+ncbi_biosample_accession	SAMN08886075	1
+ncbi_biosample_accession	SAMN08886076	1
+ncbi_biosample_accession	SAMN08886078	1
+ncbi_biosample_accession	SAMN08886079	1
+ncbi_biosample_accession	SAMN08886080	1
+ncbi_biosample_accession	SAMN08886093	1
+ncbi_biosample_accession	SAMN08886094	1
+ncbi_biosample_accession	SAMN08886095	1
+ncbi_biosample_accession	SAMN08886096	1
+ncbi_biosample_accession	SAMN08886097	1
+ncbi_biosample_accession	SAMN08886098	1
+ncbi_biosample_accession	SAMN08886099	1
+ncbi_biosample_accession	SAMN08886101	1
+ncbi_biosample_accession	SAMN08886103	1
+ncbi_biosample_accession	SAMN08886104	1
+ncbi_biosample_accession	SAMN08886122	1
+ncbi_biosample_accession	SAMN08886125	1
+ncbi_biosample_accession	SAMN08886129	1
+ncbi_biosample_accession	SAMN08886132	1
+ncbi_biosample_accession	SAMN08886133	1
+ncbi_biosample_accession	SAMN08886134	1
+ncbi_biosample_accession	SAMN08886135	1
+ncbi_biosample_accession	SAMN08886136	1
+ncbi_biosample_accession	SAMN08886137	1
+ncbi_biosample_accession	SAMN08886138	1
+ncbi_biosample_accession	SAMN08886139	1
+ncbi_biosample_accession	SAMN08886140	1
+ncbi_biosample_accession	SAMN08886141	1
+ncbi_biosample_accession	SAMN08886142	1
+ncbi_biosample_accession	SAMN08886143	1
+ncbi_biosample_accession	SAMN08886144	1
+ncbi_biosample_accession	SAMN08886145	1
+ncbi_biosample_accession	SAMN08886146	1
+ncbi_biosample_accession	SAMN08886147	1
+ncbi_biosample_accession	SAMN08886148	1
+ncbi_biosample_accession	SAMN08886149	1
+ncbi_biosample_accession	SAMN08886150	1
+ncbi_biosample_accession	SAMN08886151	1
+ncbi_biosample_accession	SAMN08886152	1
+ncbi_biosample_accession	SAMN08886153	1
+ncbi_biosample_accession	SAMN08886154	1
+ncbi_biosample_accession	SAMN08886155	1
+ncbi_biosample_accession	SAMN08886156	1
+ncbi_biosample_accession	SAMN08886157	1
+ncbi_biosample_accession	SAMN08886158	1
+ncbi_biosample_accession	SAMN08886159	1
+ncbi_biosample_accession	SAMN08886160	1
+ncbi_biosample_accession	SAMN08886161	1
+ncbi_biosample_accession	SAMN08886162	1
+ncbi_biosample_accession	SAMN08886163	1
+ncbi_biosample_accession	SAMN08886164	1
+ncbi_biosample_accession	SAMN08886165	1
+ncbi_biosample_accession	SAMN08886166	1
+ncbi_biosample_accession	SAMN08886167	1
+ncbi_biosample_accession	SAMN08886168	1
+ncbi_biosample_accession	SAMN08886169	1
+ncbi_biosample_accession	SAMN08886170	1
+ncbi_biosample_accession	SAMN08886171	1
+ncbi_biosample_accession	SAMN08886172	1
+ncbi_biosample_accession	SAMN08886173	1
+ncbi_biosample_accession	SAMN08886174	1
+ncbi_biosample_accession	SAMN08886175	1
+ncbi_biosample_accession	SAMN08886176	1
+ncbi_biosample_accession	SAMN08886177	1
+ncbi_biosample_accession	SAMN08886178	1
+ncbi_biosample_accession	SAMN08886186	1
+ncbi_biosample_accession	SAMN08886187	1
+ncbi_biosample_accession	SAMN08886188	1
+ncbi_biosample_accession	SAMN08886189	1
+ncbi_biosample_accession	SAMN08886190	1
+ncbi_biosample_accession	SAMN08886191	1
+ncbi_biosample_accession	SAMN08886192	1
+ncbi_biosample_accession	SAMN08886193	1
+ncbi_biosample_accession	SAMN08886194	1
+ncbi_biosample_accession	SAMN08886195	1
+ncbi_biosample_accession	SAMN08886196	1
+ncbi_biosample_accession	SAMN08886197	1
+ncbi_biosample_accession	SAMN08886198	1
+ncbi_biosample_accession	SAMN08886199	1
+ncbi_biosample_accession	SAMN08886200	1
+ncbi_biosample_accession	SAMN08886201	1
+ncbi_biosample_accession	SAMN08886202	1
+ncbi_biosample_accession	SAMN08886203	1
+ncbi_biosample_accession	SAMN08886204	1
+ncbi_biosample_accession	SAMN08886205	1
+ncbi_biosample_accession	SAMN08886206	1
+ncbi_biosample_accession	SAMN08886207	1
+ncbi_biosample_accession	SAMN08886208	1
+ncbi_biosample_accession	SAMN08886209	1
+ncbi_biosample_accession	SAMN08886210	1
+ncbi_biosample_accession	SAMN08886211	1
+ncbi_biosample_accession	SAMN08886212	1
+ncbi_biosample_accession	SAMN08886213	1
+ncbi_biosample_accession	SAMN08886214	1
+ncbi_biosample_accession	SAMN08886215	1
+ncbi_biosample_accession	SAMN08886216	1
+ncbi_biosample_accession	SAMN08886217	1
+ncbi_biosample_accession	SAMN08886218	1
+ncbi_biosample_accession	SAMN08886220	1
+ncbi_biosample_accession	SAMN08886221	1
+ncbi_biosample_accession	SAMN08886222	1
+ncbi_biosample_accession	SAMN08886223	1
+ncbi_biosample_accession	SAMN08886224	1
+ncbi_biosample_accession	SAMN08886225	1
+ncbi_biosample_accession	SAMN08886229	1
+ncbi_biosample_accession	SAMN08886230	1
+ncbi_biosample_accession	SAMN08886231	1
+ncbi_biosample_accession	SAMN08886232	1
+ncbi_biosample_accession	SAMN08886233	1
+ncbi_biosample_accession	SAMN08886234	1
+ncbi_biosample_accession	SAMN08886235	1
+ncbi_biosample_accession	SAMN08886236	1
+ncbi_biosample_accession	SAMN08886237	1
+ncbi_biosample_accession	SAMN08886238	1
+ncbi_biosample_accession	SAMN08886239	1
+ncbi_biosample_accession	SAMN08886240	1
+ncbi_biosample_accession	SAMN08886241	1
+ncbi_biosample_accession	SAMN08886242	1
+ncbi_biosample_accession	SAMN08886243	1
+ncbi_biosample_accession	SAMN08886244	1
+ncbi_biosample_accession	SAMN08886245	1
+ncbi_biosample_accession	SAMN08886246	1
+ncbi_biosample_accession	SAMN08886247	1
+ncbi_biosample_accession	SAMN08886248	1
+ncbi_biosample_accession	SAMN08886249	1
+ncbi_biosample_accession	SAMN08886250	1
+ncbi_biosample_accession	SAMN08886251	1
+ncbi_biosample_accession	SAMN08886252	1
+ncbi_biosample_accession	SAMN08886253	1
+ncbi_biosample_accession	SAMN08886254	1
+ncbi_biosample_accession	SAMN08886255	1
+ncbi_biosample_accession	SAMN08886256	1
+ncbi_biosample_accession	SAMN08886257	1
+ncbi_biosample_accession	SAMN08886258	1
+ncbi_biosample_accession	SAMN08886259	1
+ncbi_biosample_accession	SAMN08886260	1
+ncbi_biosample_accession	SAMN08886261	1
+ncbi_biosample_accession	SAMN08886262	1
+ncbi_biosample_accession	SAMN08886263	1
+ncbi_biosample_accession	SAMN08886264	1
+ncbi_biosample_accession	SAMN08886265	1
+ncbi_biosample_accession	SAMN08886269	1
+ncbi_biosample_accession	SAMN08886270	1
+ncbi_biosample_accession	SAMN08886271	1
+ncbi_biosample_accession	SAMN08886272	1
+ncbi_biosample_accession	SAMN08886273	1
+ncbi_biosample_accession	SAMN08886274	1
+ncbi_biosample_accession	SAMN08886275	1
+ncbi_biosample_accession	SAMN08886276	1
+ncbi_biosample_accession	SAMN08886277	1
+ncbi_biosample_accession	SAMN08886278	1
+ncbi_biosample_accession	SAMN08886291	1
+ncbi_biosample_accession	SAMN08886292	1
+ncbi_biosample_accession	SAMN08886293	1
+ncbi_biosample_accession	SAMN08886294	1
+ncbi_biosample_accession	SAMN08886295	1
+ncbi_biosample_accession	SAMN08886296	1
+ncbi_biosample_accession	SAMN08886297	1
+ncbi_biosample_accession	SAMN08886298	1
+ncbi_biosample_accession	SAMN08886299	1
+ncbi_biosample_accession	SAMN08886300	1
+ncbi_biosample_accession	SAMN08886301	1
+ncbi_biosample_accession	SAMN08886302	1
+ncbi_biosample_accession	SAMN08886303	1
+ncbi_biosample_accession	SAMN08886304	1
+ncbi_biosample_accession	SAMN08886305	1
+ncbi_biosample_accession	SAMN08886306	1
+ncbi_biosample_accession	SAMN08886307	1
+ncbi_biosample_accession	SAMN08886308	1
+ncbi_biosample_accession	SAMN08886309	1
+ncbi_biosample_accession	SAMN08886310	1
+ncbi_biosample_accession	SAMN08886311	1
+ncbi_biosample_accession	SAMN08886312	1
+ncbi_biosample_accession	SAMN08886313	1
+ncbi_biosample_accession	SAMN08886314	1
+ncbi_biosample_accession	SAMN08886315	1
+ncbi_biosample_accession	SAMN08886316	1
+ncbi_biosample_accession	SAMN08886317	1
+ncbi_biosample_accession	SAMN08886318	1
+ncbi_biosample_accession	SAMN08886319	1
+ncbi_biosample_accession	SAMN08886320	1
+ncbi_biosample_accession	SAMN08886321	1
+ncbi_biosample_accession	SAMN08886322	1
+ncbi_biosample_accession	SAMN08886323	1
+ncbi_biosample_accession	SAMN08886324	1
+ncbi_biosample_accession	SAMN08886325	1
+ncbi_biosample_accession	SAMN08886326	1
+ncbi_biosample_accession	SAMN08886327	1
+ncbi_biosample_accession	SAMN08886328	1
+ncbi_biosample_accession	SAMN08886329	1
+ncbi_biosample_accession	SAMN08886330	1
+ncbi_biosample_accession	SAMN08886331	1
+ncbi_biosample_accession	SAMN08886332	1
+ncbi_biosample_accession	SAMN08886333	1
+ncbi_biosample_accession	SAMN08886334	1
+ncbi_biosample_accession	SAMN08886335	1
+ncbi_biosample_accession	SAMN08886336	1
+ncbi_biosample_accession	SAMN08886337	1
+ncbi_biosample_accession	SAMN08886338	1
+ncbi_biosample_accession	SAMN08886339	1
+ncbi_biosample_accession	SAMN08886343	1
+ncbi_biosample_accession	SAMN08886344	1
+ncbi_biosample_accession	SAMN08886345	1
+ncbi_biosample_accession	SAMN08886346	1
+ncbi_biosample_accession	SAMN08886347	1
+ncbi_biosample_accession	SAMN08886348	1
+ncbi_biosample_accession	SAMN08886349	1
+ncbi_biosample_accession	SAMN08886350	1
+ncbi_biosample_accession	SAMN08886351	1
+ncbi_biosample_accession	SAMN08886352	1
+ncbi_biosample_accession	SAMN08886353	1
+ncbi_biosample_accession	SAMN08886354	1
+ncbi_biosample_accession	SAMN08886355	1
+ncbi_biosample_accession	SAMN08886356	1
+ncbi_biosample_accession	SAMN08886357	1
+ncbi_biosample_accession	SAMN08886358	1
+ncbi_biosample_accession	SAMN08886359	1
+ncbi_biosample_accession	SAMN08886360	1
+ncbi_biosample_accession	SAMN08886361	1
+ncbi_biosample_accession	SAMN08886362	1
+ncbi_biosample_accession	SAMN08886363	1
+ncbi_biosample_accession	SAMN08886364	1
+ncbi_biosample_accession	SAMN08886365	1
+ncbi_biosample_accession	SAMN08886366	1
+ncbi_biosample_accession	SAMN08886367	1
+ncbi_biosample_accession	SAMN08886368	1
+ncbi_biosample_accession	SAMN08886369	1
+ncbi_biosample_accession	SAMN08886370	1
+ncbi_biosample_accession	SAMN08886371	1
+ncbi_biosample_accession	SAMN08886372	1
+ncbi_biosample_accession	SAMN08886373	1
+ncbi_biosample_accession	SAMN08886374	1
+ncbi_biosample_accession	SAMN08886375	1
+ncbi_biosample_accession	SAMN08886376	1
+ncbi_biosample_accession	SAMN08886377	1
+ncbi_biosample_accession	SAMN08886387	1
+ncbi_biosample_accession	SAMN08886388	1
+ncbi_biosample_accession	SAMN08886389	1
+ncbi_biosample_accession	SAMN08886390	1
+ncbi_biosample_accession	SAMN08886391	1
+ncbi_biosample_accession	SAMN08886392	1
+ncbi_biosample_accession	SAMN08886393	1
+ncbi_biosample_accession	SAMN08886394	1
+ncbi_biosample_accession	SAMN08886395	1
+ncbi_biosample_accession	SAMN08886396	1
+ncbi_biosample_accession	SAMN08886397	1
+ncbi_biosample_accession	SAMN08886406	1
+ncbi_biosample_accession	SAMN08886407	1
+ncbi_biosample_accession	SAMN08886408	1
+ncbi_biosample_accession	SAMN08886409	1
+ncbi_biosample_accession	SAMN08886410	1
+ncbi_biosample_accession	SAMN08886411	1
+ncbi_biosample_accession	SAMN08886412	1
+ncbi_biosample_accession	SAMN08886413	1
+ncbi_biosample_accession	SAMN08886414	1
+ncbi_biosample_accession	SAMN08886415	1
+ncbi_biosample_accession	SAMN08886416	1
+ncbi_biosample_accession	SAMN08886417	1
+ncbi_biosample_accession	SAMN08886418	1
+ncbi_biosample_accession	SAMN08886419	1
+ncbi_biosample_accession	SAMN08886420	1
+ncbi_biosample_accession	SAMN08886421	1
+ncbi_biosample_accession	SAMN08886422	1
+ncbi_biosample_accession	SAMN08886423	1
+ncbi_biosample_accession	SAMN08886424	1
+ncbi_biosample_accession	SAMN08886425	1
+ncbi_biosample_accession	SAMN08886426	1
+ncbi_biosample_accession	SAMN08886441	1
+ncbi_biosample_accession	SAMN08886442	1
+ncbi_biosample_accession	SAMN08886443	1
+ncbi_biosample_accession	SAMN08886444	1
+ncbi_biosample_accession	SAMN08886445	1
+ncbi_biosample_accession	SAMN08886446	1
+ncbi_biosample_accession	SAMN08886447	1
+ncbi_biosample_accession	SAMN08886448	1
+ncbi_biosample_accession	SAMN08886449	1
+ncbi_biosample_accession	SAMN08886450	1
+ncbi_biosample_accession	SAMN08886451	1
+ncbi_biosample_accession	SAMN08886465	1
+ncbi_biosample_accession	SAMN08886466	1
+ncbi_biosample_accession	SAMN08886467	1
+ncbi_biosample_accession	SAMN08886468	1
+ncbi_biosample_accession	SAMN08886469	1
+ncbi_biosample_accession	SAMN08886479	1
+ncbi_biosample_accession	SAMN08886480	1
+ncbi_biosample_accession	SAMN08886481	1
+ncbi_biosample_accession	SAMN08886482	1
+ncbi_biosample_accession	SAMN08886483	1
+ncbi_biosample_accession	SAMN08886484	1
+ncbi_biosample_accession	SAMN08886485	1
+ncbi_biosample_accession	SAMN08886486	1
+ncbi_biosample_accession	SAMN08886487	1
+ncbi_biosample_accession	SAMN08886491	1
+ncbi_biosample_accession	SAMN08886492	1
+ncbi_biosample_accession	SAMN08886493	1
+ncbi_biosample_accession	SAMN08886494	1
+ncbi_biosample_accession	SAMN08886495	1
+ncbi_biosample_accession	SAMN08886496	1
+ncbi_biosample_accession	SAMN08886497	1
+ncbi_biosample_accession	SAMN08886498	1
+ncbi_biosample_accession	SAMN08886499	1
+ncbi_biosample_accession	SAMN08886500	1
+ncbi_biosample_accession	SAMN08886501	1
+ncbi_biosample_accession	SAMN08886502	1
+ncbi_biosample_accession	SAMN08886503	1
+ncbi_biosample_accession	SAMN08886504	1
+ncbi_biosample_accession	SAMN08886505	1
+ncbi_biosample_accession	SAMN08886506	1
+ncbi_biosample_accession	SAMN08886507	1
+ncbi_biosample_accession	SAMN08886508	1
+ncbi_biosample_accession	SAMN08886509	1
+ncbi_biosample_accession	SAMN08886510	1
+ncbi_biosample_accession	SAMN08886513	1
+ncbi_biosample_accession	SAMN08886514	1
+ncbi_biosample_accession	SAMN08886515	1
+ncbi_biosample_accession	SAMN08886516	1
+ncbi_biosample_accession	SAMN08886517	1
+ncbi_biosample_accession	SAMN08886525	1
+ncbi_biosample_accession	SAMN08886526	1
+ncbi_biosample_accession	SAMN08886527	1
+ncbi_biosample_accession	SAMN08886528	1
+ncbi_biosample_accession	SAMN08886529	1
+ncbi_biosample_accession	SAMN08886530	1
+ncbi_biosample_accession	SAMN08886531	1
+ncbi_biosample_accession	SAMN08886532	1
+ncbi_biosample_accession	SAMN08886535	1
+ncbi_biosample_accession	SAMN08886536	1
+ncbi_biosample_accession	SAMN08886537	1
+ncbi_biosample_accession	SAMN08886538	1
+ncbi_biosample_accession	SAMN08886539	1
+ncbi_biosample_accession	SAMN08886540	1
+ncbi_biosample_accession	SAMN08886541	1
+ncbi_biosample_accession	SAMN08886542	1
+ncbi_biosample_accession	SAMN08886543	1
+ncbi_biosample_accession	SAMN08886544	1
+ncbi_biosample_accession	SAMN08886545	1
+ncbi_biosample_accession	SAMN08886546	1
+ncbi_biosample_accession	SAMN08886547	1
+ncbi_biosample_accession	SAMN08886548	1
+ncbi_biosample_accession	SAMN08886549	1
+ncbi_biosample_accession	SAMN08886550	1
+ncbi_biosample_accession	SAMN08886551	1
+ncbi_biosample_accession	SAMN08886552	1
+ncbi_biosample_accession	SAMN08886553	1
+ncbi_biosample_accession	SAMN08886554	1
+ncbi_biosample_accession	SAMN08886555	1
+ncbi_biosample_accession	SAMN08886556	1
+ncbi_biosample_accession	SAMN08886557	1
+ncbi_biosample_accession	SAMN08886559	1
+ncbi_biosample_accession	SAMN08886560	1
+ncbi_biosample_accession	SAMN08886561	1
+ncbi_biosample_accession	SAMN08886562	1
+ncbi_biosample_accession	SAMN08886563	1
+ncbi_biosample_accession	SAMN08886564	1
+ncbi_biosample_accession	SAMN08886565	1
+ncbi_biosample_accession	SAMN08886566	1
+ncbi_biosample_accession	SAMN08886567	1
+ncbi_biosample_accession	SAMN08886568	1
+ncbi_biosample_accession	SAMN08886569	1
+ncbi_biosample_accession	SAMN08886572	1
+ncbi_biosample_accession	SAMN08886573	1
+ncbi_biosample_accession	SAMN08886574	1
+ncbi_biosample_accession	SAMN08886575	1
+ncbi_biosample_accession	SAMN08886587	1
+ncbi_biosample_accession	SAMN08886588	1
+ncbi_biosample_accession	SAMN08886589	1
+ncbi_biosample_accession	SAMN08886590	1
+ncbi_biosample_accession	SAMN08886591	1
+ncbi_biosample_accession	SAMN08886592	1
+ncbi_biosample_accession	SAMN08886593	1
+ncbi_biosample_accession	SAMN08886594	1
+ncbi_biosample_accession	SAMN08886595	1
+ncbi_biosample_accession	SAMN08886596	1
+ncbi_biosample_accession	SAMN08886597	1
+ncbi_biosample_accession	SAMN08886598	1
+ncbi_biosample_accession	SAMN08886599	1
+ncbi_biosample_accession	SAMN08886600	1
+ncbi_biosample_accession	SAMN08886607	1
+ncbi_biosample_accession	SAMN08886608	1
+ncbi_biosample_accession	SAMN08886609	1
+ncbi_biosample_accession	SAMN08886610	1
+ncbi_biosample_accession	SAMN08886611	1
+ncbi_biosample_accession	SAMN08886612	1
+ncbi_biosample_accession	SAMN08886613	1
+ncbi_biosample_accession	SAMN08886614	1
+ncbi_biosample_accession	SAMN08886615	1
+ncbi_biosample_accession	SAMN08886622	1
+ncbi_biosample_accession	SAMN08886623	1
+ncbi_biosample_accession	SAMN08886624	1
+ncbi_biosample_accession	SAMN08886625	1
+ncbi_biosample_accession	SAMN08886626	1
+ncbi_biosample_accession	SAMN08886627	1
+ncbi_biosample_accession	SAMN08886628	1
+ncbi_biosample_accession	SAMN08886629	1
+ncbi_biosample_accession	SAMN08886637	1
+ncbi_biosample_accession	SAMN08886638	1
+ncbi_biosample_accession	SAMN08886639	1
+ncbi_biosample_accession	SAMN08886640	1
+ncbi_biosample_accession	SAMN08886641	1
+ncbi_biosample_accession	SAMN08886642	1
+ncbi_biosample_accession	SAMN08886643	1
+ncbi_biosample_accession	SAMN08886644	1
+ncbi_biosample_accession	SAMN08886645	1
+ncbi_biosample_accession	SAMN08886646	1
+ncbi_biosample_accession	SAMN08886655	1
+ncbi_biosample_accession	SAMN08886656	1
+ncbi_biosample_accession	SAMN08886657	1
+ncbi_biosample_accession	SAMN08886658	1
+ncbi_biosample_accession	SAMN08886666	1
+ncbi_biosample_accession	SAMN08886667	1
+ncbi_biosample_accession	SAMN08886668	1
+ncbi_biosample_accession	SAMN08886669	1
+ncbi_biosample_accession	SAMN08886670	1
+ncbi_biosample_accession	SAMN08886671	1
+ncbi_biosample_accession	SAMN08886672	1
+ncbi_biosample_accession	SAMN08886673	1
+ncbi_biosample_accession	SAMN08886674	1
+ncbi_biosample_accession	SAMN13189856	1
+ncbi_biosample_accession	SAMN13189919	1
+ncbi_biosample_accession	SAMN14332764	1
+ncbi_biosample_accession	SAMN14332765	1
+ncbi_biosample_accession	SAMN14332767	1
+ncbi_biosample_accession	SAMN14332769	1
+ncbi_biosample_accession	SAMN14332772	1
+ncbi_biosample_accession	SAMN14332774	1
+ncbi_biosample_accession	SAMN14332775	1
+ncbi_biosample_accession	SAMN14546093	1
+ncbi_biosample_accession	SAMN14546094	1
+ncbi_biosample_accession	SAMN14546095	1
+ncbi_biosample_accession	SAMN37883917	1
+ncbi_genbank_id	ACDW00000000	1
+ncbi_genbank_id	AE017126	1
+ncbi_genbank_id	BX548174	1
+ncbi_genbank_id	BX548175	1
+ncbi_genbank_id	CP000095	1
+ncbi_genbank_id	CP000111	1
+ncbi_genbank_id	CP000551	1
+ncbi_genbank_id	CP000552	1
+ncbi_genbank_id	CP000553	1
+ncbi_genbank_id	CP000554	1
+ncbi_genbank_id	CP000576	1
+ncbi_genbank_id	CP000825	2
+ncbi_genbank_id	CP000878	1
+ncbi_genbank_id	CP007753	1
+ncbi_genbank_id	CP007754	1
+ncbi_genbank_id	JAAORD000000000	1
+ncbi_genbank_id	JAAORE000000000	1
+ncbi_genbank_id	JAAORG000000000	1
+ncbi_genbank_id	JAAORI000000000	1
+ncbi_genbank_id	JAAORL000000000	1
+ncbi_genbank_id	JAAORN000000000	1
+ncbi_genbank_id	JAAORO000000000	1
+ncbi_genbank_id	JABBYP000000000.1	1
+ncbi_genbank_id	JABBYQ000000000.1	1
+ncbi_genbank_id	JABBYR000000000.1	1
+ncbi_genbank_id	JFKN00000000	1
+ncbi_genbank_id	JFKP00000000	1
+ncbi_genbank_id	JFKS00000000	1
+ncbi_genbank_id	JFKW00000000	1
+ncbi_genbank_id	JFLF00000000	1
+ncbi_genbank_id	JFLK00000000	1
+ncbi_genbank_id	JFLR00000000	1
+ncbi_genbank_id	JFLV00000000	1
+ncbi_genbank_id	JFLZ00000000	1
+ncbi_genbank_id	JFMB00000000	1
+ncbi_genbank_id	JFMD00000000	1
+ncbi_genbank_id	JFMF00000000	1
+ncbi_genbank_id	JFMN00000000	1
+ncbi_genbank_id	JFMP00000000	1
+ncbi_genbank_id	JFMQ00000000	1
+ncbi_genbank_id	JFMS00000000	1
+ncbi_genbank_id	JFMT00000000	1
+ncbi_genbank_id	JFMW00000000	1
+ncbi_genbank_id	JFMX00000000	1
+ncbi_genbank_id	JFMY00000000	1
+ncbi_genbank_id	JFMZ00000000	1
+ncbi_genbank_id	JFNA00000000	1
+ncbi_genbank_id	JFNB00000000	1
+ncbi_genbank_id	JFNC00000000	1
+ncbi_genbank_id	JFND00000000	1
+ncbi_genbank_id	JFNE00000000	1
+ncbi_genbank_id	JFNF00000000	1
+ncbi_genbank_id	JFNG00000000	1
+ncbi_genbank_id	JFNH00000000	1
+ncbi_genbank_id	JFNI00000000	1
+ncbi_genbank_id	JFNJ00000000	1
+ncbi_genbank_id	JFNK00000000	1
+ncbi_genbank_id	JFNL00000000	1
+ncbi_genbank_id	JFNM00000000	1
+ncbi_genbank_id	JFNN00000000	1
+ncbi_genbank_id	JFNO00000000	1
+ncbi_genbank_id	JFNP00000000	1
+ncbi_genbank_id	JFNQ00000000	1
+ncbi_genbank_id	JFNR00000000	1
+ncbi_genbank_id	JFNS00000000	1
+ncbi_genbank_id	JFNT00000000	1
+ncbi_genbank_id	JFNU00000000	1
+ncbi_genbank_id	JFNV00000000	1
+ncbi_genbank_id	JFNW00000000	1
+ncbi_genbank_id	JFNX00000000	1
+ncbi_genbank_id	JFNY00000000	1
+ncbi_genbank_id	JFNZ00000000	1
+ncbi_genbank_id	JFOA00000000	1
+ncbi_genbank_id	JFOB00000000	1
+ncbi_genbank_id	JFOC00000000	1
+ncbi_genbank_id	JFOD00000000	1
+ncbi_genbank_id	JFOE00000000	1
+ncbi_genbank_id	JNAG00000000	1
+ncbi_genbank_id	JNAI00000000	1
+ncbi_genbank_id	JNAW00000000	1
+ncbi_genbank_id	JNBB00000000	1
+ncbi_genbank_id	LVHK00000000	1
+ncbi_genbank_id	LVHP00000000	1
+ncbi_genbank_id	MWOO00000000	1
+ncbi_genbank_id	MWOQ00000000	1
+ncbi_genbank_id	MWOR00000000	1
+ncbi_genbank_id	MWOS00000000	1
+ncbi_genbank_id	MWOT00000000	1
+ncbi_genbank_id	MWOU00000000	1
+ncbi_genbank_id	MWOV00000000	1
+ncbi_genbank_id	MWOW00000000	1
+ncbi_genbank_id	MWOX00000000	1
+ncbi_genbank_id	MWOY00000000	1
+ncbi_genbank_id	MWPA00000000	1
+ncbi_genbank_id	MWPC00000000	1
+ncbi_genbank_id	MWPE00000000	1
+ncbi_genbank_id	MWPF00000000	1
+ncbi_genbank_id	MWPG00000000	1
+ncbi_genbank_id	PESY00000000	1
+ncbi_genbank_id	QBVH00000000	1
+ncbi_genbank_id	QBVI00000000	1
+ncbi_genbank_id	QBVJ00000000	1
+ncbi_genbank_id	QBVK00000000	1
+ncbi_genbank_id	QBVL00000000	1
+ncbi_genbank_id	QBVM00000000	1
+ncbi_genbank_id	QBVN00000000	1
+ncbi_genbank_id	QBVO00000000	1
+ncbi_genbank_id	QBVP00000000	1
+ncbi_genbank_id	QBVQ00000000	1
+ncbi_genbank_id	QBVR00000000	1
+ncbi_genbank_id	QBVS00000000	1
+ncbi_genbank_id	QBVT00000000	1
+ncbi_genbank_id	QBVZ00000000	1
+ncbi_genbank_id	QBWA00000000	1
+ncbi_genbank_id	QBWB00000000	1
+ncbi_genbank_id	QBWC00000000	1
+ncbi_genbank_id	QBWD00000000	1
+ncbi_genbank_id	QBWE00000000	1
+ncbi_genbank_id	QBWF00000000	1
+ncbi_genbank_id	QBWG00000000	1
+ncbi_genbank_id	QBWH00000000	1
+ncbi_genbank_id	QBWI00000000	1
+ncbi_genbank_id	QBWJ00000000	1
+ncbi_genbank_id	QBWK00000000	1
+ncbi_genbank_id	QBWL00000000	1
+ncbi_genbank_id	QBWM00000000	1
+ncbi_genbank_id	QBWN00000000	1
+ncbi_genbank_id	QBWR00000000	1
+ncbi_genbank_id	QBWT00000000	1
+ncbi_genbank_id	QBWU00000000	1
+ncbi_genbank_id	QBWW00000000	1
+ncbi_genbank_id	QBWX00000000	1
+ncbi_genbank_id	QBWZ00000000	1
+ncbi_genbank_id	QBXE00000000	1
+ncbi_genbank_id	QBXF00000000	1
+ncbi_genbank_id	QBXG00000000	1
+ncbi_genbank_id	QBXH00000000	1
+ncbi_genbank_id	QBXI00000000	1
+ncbi_genbank_id	QBXJ00000000	1
+ncbi_genbank_id	QBXK00000000	1
+ncbi_genbank_id	QBXL00000000	1
+ncbi_genbank_id	QBXM00000000	1
+ncbi_genbank_id	QBXN00000000	1
+ncbi_genbank_id	QBXP00000000	1
+ncbi_genbank_id	QBXQ00000000	1
+ncbi_genbank_id	QBXR00000000	1
+ncbi_genbank_id	QBYO00000000	1
+ncbi_genbank_id	QBYP00000000	1
+ncbi_genbank_id	QBYQ00000000	1
+ncbi_genbank_id	QBYR00000000	1
+ncbi_genbank_id	QBYS00000000	1
+ncbi_genbank_id	QBYU00000000	1
+ncbi_genbank_id	QBYV00000000	1
+ncbi_genbank_id	QBYW00000000	1
+ncbi_genbank_id	QBYX00000000	1
+ncbi_genbank_id	QBYY00000000	1
+ncbi_genbank_id	QBYZ00000000	1
+ncbi_genbank_id	QBZA00000000	1
+ncbi_genbank_id	QBZC00000000	1
+ncbi_genbank_id	QBZF00000000	1
+ncbi_genbank_id	QBZH00000000	1
+ncbi_genbank_id	QBZI00000000	1
+ncbi_genbank_id	QBZJ00000000	1
+ncbi_genbank_id	QBZK00000000	1
+ncbi_genbank_id	QBZL00000000	1
+ncbi_genbank_id	QBZM00000000	1
+ncbi_genbank_id	QBZN00000000	1
+ncbi_genbank_id	QBZO00000000	1
+ncbi_genbank_id	QBZP00000000	1
+ncbi_genbank_id	QBZQ00000000	1
+ncbi_genbank_id	QBZR00000000	1
+ncbi_genbank_id	QBZT00000000	1
+ncbi_genbank_id	QBZU00000000	1
+ncbi_genbank_id	QBZV00000000	1
+ncbi_genbank_id	QCAE00000000	1
+ncbi_genbank_id	QCAF00000000	1
+ncbi_genbank_id	QCAG00000000	1
+ncbi_genbank_id	QCAH00000000	1
+ncbi_genbank_id	QCAJ00000000	1
+ncbi_genbank_id	QCAK00000000	1
+ncbi_genbank_id	QCAL00000000	1
+ncbi_genbank_id	QCAN00000000	1
+ncbi_genbank_id	QCAQ00000000	1
+ncbi_genbank_id	QCAR00000000	1
+ncbi_genbank_id	QCBD00000000	1
+ncbi_genbank_id	QCBE00000000	1
+ncbi_genbank_id	QCBF00000000	1
+ncbi_genbank_id	QCBG00000000	1
+ncbi_genbank_id	QCBH00000000	1
+ncbi_genbank_id	QCBI00000000	1
+ncbi_genbank_id	QCBJ00000000	1
+ncbi_genbank_id	QCBK00000000	1
+ncbi_genbank_id	QCBL00000000	1
+ncbi_genbank_id	QCBM00000000	1
+ncbi_genbank_id	QCBN00000000	1
+ncbi_genbank_id	QCBO00000000	1
+ncbi_genbank_id	QCBP00000000	1
+ncbi_genbank_id	QCBQ00000000	1
+ncbi_genbank_id	QCBR00000000	1
+ncbi_genbank_id	QCBS00000000	1
+ncbi_genbank_id	QCBT00000000	1
+ncbi_genbank_id	QCBU00000000	1
+ncbi_genbank_id	QCBV00000000	1
+ncbi_genbank_id	QCBW00000000	1
+ncbi_genbank_id	QCBX00000000	1
+ncbi_genbank_id	QCBY00000000	1
+ncbi_genbank_id	QCBZ00000000	1
+ncbi_genbank_id	QCCA00000000	1
+ncbi_genbank_id	QCCB00000000	1
+ncbi_genbank_id	QCCC00000000	1
+ncbi_genbank_id	QCCD00000000	1
+ncbi_genbank_id	QCCE00000000	1
+ncbi_genbank_id	QCCF00000000	1
+ncbi_genbank_id	QCCG00000000	1
+ncbi_genbank_id	QCCH00000000	1
+ncbi_genbank_id	QCCI00000000	1
+ncbi_genbank_id	QCCJ00000000	1
+ncbi_genbank_id	QCCK00000000	1
+ncbi_genbank_id	QCCL00000000	1
+ncbi_genbank_id	QCCM00000000	1
+ncbi_genbank_id	QCCN00000000	1
+ncbi_genbank_id	QCCO00000000	1
+ncbi_genbank_id	QCCP00000000	1
+ncbi_genbank_id	QCCQ00000000	1
+ncbi_genbank_id	QCCR00000000	1
+ncbi_genbank_id	QCCS00000000	1
+ncbi_genbank_id	QCCT00000000	1
+ncbi_genbank_id	QCCU00000000	1
+ncbi_genbank_id	QCCV00000000	1
+ncbi_genbank_id	QCCW00000000	1
+ncbi_genbank_id	QCCX00000000	1
+ncbi_genbank_id	QCDF00000000	1
+ncbi_genbank_id	QCDG00000000	1
+ncbi_genbank_id	QCDH00000000	1
+ncbi_genbank_id	QCDI00000000	1
+ncbi_genbank_id	QCDJ00000000	1
+ncbi_genbank_id	QCDK00000000	1
+ncbi_genbank_id	QCDL00000000	1
+ncbi_genbank_id	QCDM00000000	1
+ncbi_genbank_id	QCDN00000000	1
+ncbi_genbank_id	QCDO00000000	1
+ncbi_genbank_id	QCDP00000000	1
+ncbi_genbank_id	QCDQ00000000	1
+ncbi_genbank_id	QCDR00000000	1
+ncbi_genbank_id	QCDS00000000	1
+ncbi_genbank_id	QCDT00000000	1
+ncbi_genbank_id	QCDU00000000	1
+ncbi_genbank_id	QCDV00000000	1
+ncbi_genbank_id	QCDW00000000	1
+ncbi_genbank_id	QCDX00000000	1
+ncbi_genbank_id	QCDY00000000	1
+ncbi_genbank_id	QCDZ00000000	1
+ncbi_genbank_id	QCEA00000000	1
+ncbi_genbank_id	QCEB00000000	1
+ncbi_genbank_id	QCEC00000000	1
+ncbi_genbank_id	QCED00000000	1
+ncbi_genbank_id	QCEE00000000	1
+ncbi_genbank_id	QCEF00000000	1
+ncbi_genbank_id	QCEG00000000	1
+ncbi_genbank_id	QCEH00000000	1
+ncbi_genbank_id	QCEI00000000	1
+ncbi_genbank_id	QCEJ00000000	1
+ncbi_genbank_id	QCEK00000000	1
+ncbi_genbank_id	QCEL00000000	1
+ncbi_genbank_id	QCEN00000000	1
+ncbi_genbank_id	QCEO00000000	1
+ncbi_genbank_id	QCEP00000000	1
+ncbi_genbank_id	QCEQ00000000	1
+ncbi_genbank_id	QCER00000000	1
+ncbi_genbank_id	QCES00000000	1
+ncbi_genbank_id	QCEW00000000	1
+ncbi_genbank_id	QCEX00000000	1
+ncbi_genbank_id	QCEY00000000	1
+ncbi_genbank_id	QCEZ00000000	1
+ncbi_genbank_id	QCFA00000000	1
+ncbi_genbank_id	QCFB00000000	1
+ncbi_genbank_id	QCFC00000000	1
+ncbi_genbank_id	QCFD00000000	1
+ncbi_genbank_id	QCFE00000000	1
+ncbi_genbank_id	QCFF00000000	1
+ncbi_genbank_id	QCFG00000000	1
+ncbi_genbank_id	QCFH00000000	1
+ncbi_genbank_id	QCFI00000000	1
+ncbi_genbank_id	QCFJ00000000	1
+ncbi_genbank_id	QCFK00000000	1
+ncbi_genbank_id	QCFL00000000	1
+ncbi_genbank_id	QCFM00000000	1
+ncbi_genbank_id	QCFN00000000	1
+ncbi_genbank_id	QCFO00000000	1
+ncbi_genbank_id	QCFP00000000	1
+ncbi_genbank_id	QCFQ00000000	1
+ncbi_genbank_id	QCFR00000000	1
+ncbi_genbank_id	QCFS00000000	1
+ncbi_genbank_id	QCFT00000000	1
+ncbi_genbank_id	QCFU00000000	1
+ncbi_genbank_id	QCFV00000000	1
+ncbi_genbank_id	QCFW00000000	1
+ncbi_genbank_id	QCFX00000000	1
+ncbi_genbank_id	QCFY00000000	1
+ncbi_genbank_id	QCFZ00000000	1
+ncbi_genbank_id	QCGA00000000	1
+ncbi_genbank_id	QCGB00000000	1
+ncbi_genbank_id	QCGC00000000	1
+ncbi_genbank_id	QCGD00000000	1
+ncbi_genbank_id	QCGE00000000	1
+ncbi_genbank_id	QCGF00000000	1
+ncbi_genbank_id	QCGG00000000	1
+ncbi_genbank_id	QCGK00000000	1
+ncbi_genbank_id	QCGL00000000	1
+ncbi_genbank_id	QCGM00000000	1
+ncbi_genbank_id	QCGN00000000	1
+ncbi_genbank_id	QCGO00000000	1
+ncbi_genbank_id	QCGP00000000	1
+ncbi_genbank_id	QCGQ00000000	1
+ncbi_genbank_id	QCGR00000000	1
+ncbi_genbank_id	QCGS00000000	1
+ncbi_genbank_id	QCGT00000000	1
+ncbi_genbank_id	QCHG00000000	1
+ncbi_genbank_id	QCHH00000000	1
+ncbi_genbank_id	QCHI00000000	1
+ncbi_genbank_id	QCHJ00000000	1
+ncbi_genbank_id	QCHK00000000	1
+ncbi_genbank_id	QCHL00000000	1
+ncbi_genbank_id	QCHM00000000	1
+ncbi_genbank_id	QCHN00000000	1
+ncbi_genbank_id	QCHO00000000	1
+ncbi_genbank_id	QCHP00000000	1
+ncbi_genbank_id	QCHQ00000000	1
+ncbi_genbank_id	QCHR00000000	1
+ncbi_genbank_id	QCHS00000000	1
+ncbi_genbank_id	QCHT00000000	1
+ncbi_genbank_id	QCHU00000000	1
+ncbi_genbank_id	QCHV00000000	1
+ncbi_genbank_id	QCHW00000000	1
+ncbi_genbank_id	QCHX00000000	1
+ncbi_genbank_id	QCHY00000000	1
+ncbi_genbank_id	QCHZ00000000	1
+ncbi_genbank_id	QCIA00000000	1
+ncbi_genbank_id	QCIB00000000	1
+ncbi_genbank_id	QCIC00000000	1
+ncbi_genbank_id	QCID00000000	1
+ncbi_genbank_id	QCIE00000000	1
+ncbi_genbank_id	QCIF00000000	1
+ncbi_genbank_id	QCIG00000000	1
+ncbi_genbank_id	QCIH00000000	1
+ncbi_genbank_id	QCII00000000	1
+ncbi_genbank_id	QCIJ00000000	1
+ncbi_genbank_id	QCIK00000000	1
+ncbi_genbank_id	QCIL00000000	1
+ncbi_genbank_id	QCIM00000000	1
+ncbi_genbank_id	QCIN00000000	1
+ncbi_genbank_id	QCIO00000000	1
+ncbi_genbank_id	QCIP00000000	1
+ncbi_genbank_id	QCIQ00000000	1
+ncbi_genbank_id	QCIR00000000	1
+ncbi_genbank_id	QCIS00000000	1
+ncbi_genbank_id	QCIT00000000	1
+ncbi_genbank_id	QCIU00000000	1
+ncbi_genbank_id	QCIV00000000	1
+ncbi_genbank_id	QCIW00000000	1
+ncbi_genbank_id	QCIX00000000	1
+ncbi_genbank_id	QCIY00000000	1
+ncbi_genbank_id	QCIZ00000000	1
+ncbi_genbank_id	QCJA00000000	1
+ncbi_genbank_id	QCJB00000000	1
+ncbi_genbank_id	QCJC00000000	1
+ncbi_genbank_id	QCJG00000000	1
+ncbi_genbank_id	QCJH00000000	1
+ncbi_genbank_id	QCJI00000000	1
+ncbi_genbank_id	QCJJ00000000	1
+ncbi_genbank_id	QCJK00000000	1
+ncbi_genbank_id	QCJL00000000	1
+ncbi_genbank_id	QCJM00000000	1
+ncbi_genbank_id	QCJN00000000	1
+ncbi_genbank_id	QCJO00000000	1
+ncbi_genbank_id	QCJP00000000	1
+ncbi_genbank_id	QCJQ00000000	1
+ncbi_genbank_id	QCJR00000000	1
+ncbi_genbank_id	QCJS00000000	1
+ncbi_genbank_id	QCJT00000000	1
+ncbi_genbank_id	QCJU00000000	1
+ncbi_genbank_id	QCJV00000000	1
+ncbi_genbank_id	QCJW00000000	1
+ncbi_genbank_id	QCJX00000000	1
+ncbi_genbank_id	QCJY00000000	1
+ncbi_genbank_id	QCJZ00000000	1
+ncbi_genbank_id	QCKA00000000	1
+ncbi_genbank_id	QCKB00000000	1
+ncbi_genbank_id	QCKC00000000	1
+ncbi_genbank_id	QCKD00000000	1
+ncbi_genbank_id	QCKE00000000	1
+ncbi_genbank_id	QCKF00000000	1
+ncbi_genbank_id	QCKG00000000	1
+ncbi_genbank_id	QCKH00000000	1
+ncbi_genbank_id	QCKI00000000	1
+ncbi_genbank_id	QCKJ00000000	1
+ncbi_genbank_id	QCKK00000000	1
+ncbi_genbank_id	QCKL00000000	1
+ncbi_genbank_id	QCKM00000000	1
+ncbi_genbank_id	QCKN00000000	1
+ncbi_genbank_id	QCKO00000000	1
+ncbi_genbank_id	QCKY00000000	1
+ncbi_genbank_id	QCKZ00000000	1
+ncbi_genbank_id	QCLA00000000	1
+ncbi_genbank_id	QCLB00000000	1
+ncbi_genbank_id	QCLC00000000	1
+ncbi_genbank_id	QCLD00000000	1
+ncbi_genbank_id	QCLE00000000	1
+ncbi_genbank_id	QCLF00000000	1
+ncbi_genbank_id	QCLG00000000	1
+ncbi_genbank_id	QCLH00000000	1
+ncbi_genbank_id	QCLI00000000	1
+ncbi_genbank_id	QCLR00000000	1
+ncbi_genbank_id	QCLS00000000	1
+ncbi_genbank_id	QCLT00000000	1
+ncbi_genbank_id	QCLU00000000	1
+ncbi_genbank_id	QCLV00000000	1
+ncbi_genbank_id	QCLW00000000	1
+ncbi_genbank_id	QCLX00000000	1
+ncbi_genbank_id	QCLY00000000	1
+ncbi_genbank_id	QCLZ00000000	1
+ncbi_genbank_id	QCMA00000000	1
+ncbi_genbank_id	QCMB00000000	1
+ncbi_genbank_id	QCMC00000000	1
+ncbi_genbank_id	QCMD00000000	1
+ncbi_genbank_id	QCME00000000	1
+ncbi_genbank_id	QCMF00000000	1
+ncbi_genbank_id	QCMG00000000	1
+ncbi_genbank_id	QCMH00000000	1
+ncbi_genbank_id	QCMI00000000	1
+ncbi_genbank_id	QCMJ00000000	1
+ncbi_genbank_id	QCMK00000000	1
+ncbi_genbank_id	QCML00000000	1
+ncbi_genbank_id	QCNA00000000	1
+ncbi_genbank_id	QCNB00000000	1
+ncbi_genbank_id	QCNC00000000	1
+ncbi_genbank_id	QCND00000000	1
+ncbi_genbank_id	QCNE00000000	1
+ncbi_genbank_id	QCNF00000000	1
+ncbi_genbank_id	QCNG00000000	1
+ncbi_genbank_id	QCNH00000000	1
+ncbi_genbank_id	QCNI00000000	1
+ncbi_genbank_id	QCNJ00000000	1
+ncbi_genbank_id	QCNK00000000	1
+ncbi_genbank_id	QCNY00000000	1
+ncbi_genbank_id	QCNZ00000000	1
+ncbi_genbank_id	QCOA00000000	1
+ncbi_genbank_id	QCOB00000000	1
+ncbi_genbank_id	QCOC00000000	1
+ncbi_genbank_id	QCOM00000000	1
+ncbi_genbank_id	QCON00000000	1
+ncbi_genbank_id	QCOO00000000	1
+ncbi_genbank_id	QCOP00000000	1
+ncbi_genbank_id	QCOQ00000000	1
+ncbi_genbank_id	QCOR00000000	1
+ncbi_genbank_id	QCOS00000000	1
+ncbi_genbank_id	QCOT00000000	1
+ncbi_genbank_id	QCOU00000000	1
+ncbi_genbank_id	QCOY00000000	1
+ncbi_genbank_id	QCOZ00000000	1
+ncbi_genbank_id	QCPA00000000	1
+ncbi_genbank_id	QCPB00000000	1
+ncbi_genbank_id	QCPC00000000	1
+ncbi_genbank_id	QCPD00000000	1
+ncbi_genbank_id	QCPE00000000	1
+ncbi_genbank_id	QCPF00000000	1
+ncbi_genbank_id	QCPG00000000	1
+ncbi_genbank_id	QCPH00000000	1
+ncbi_genbank_id	QCPI00000000	1
+ncbi_genbank_id	QCPJ00000000	1
+ncbi_genbank_id	QCPK00000000	1
+ncbi_genbank_id	QCPL00000000	1
+ncbi_genbank_id	QCPM00000000	1
+ncbi_genbank_id	QCPN00000000	1
+ncbi_genbank_id	QCPO00000000	1
+ncbi_genbank_id	QCPP00000000	1
+ncbi_genbank_id	QCPQ00000000	1
+ncbi_genbank_id	QCPR00000000	1
+ncbi_genbank_id	QCPU00000000	1
+ncbi_genbank_id	QCPV00000000	1
+ncbi_genbank_id	QCPW00000000	1
+ncbi_genbank_id	QCPX00000000	1
+ncbi_genbank_id	QCPY00000000	1
+ncbi_genbank_id	QCQG00000000	1
+ncbi_genbank_id	QCQH00000000	1
+ncbi_genbank_id	QCQI00000000	1
+ncbi_genbank_id	QCQJ00000000	1
+ncbi_genbank_id	QCQK00000000	1
+ncbi_genbank_id	QCQL00000000	1
+ncbi_genbank_id	QCQM00000000	1
+ncbi_genbank_id	QCQN00000000	1
+ncbi_genbank_id	QCQQ00000000	1
+ncbi_genbank_id	QCQR00000000	1
+ncbi_genbank_id	QCQS00000000	1
+ncbi_genbank_id	QCQT00000000	1
+ncbi_genbank_id	QCQU00000000	1
+ncbi_genbank_id	QCQV00000000	1
+ncbi_genbank_id	QCQW00000000	1
+ncbi_genbank_id	QCQX00000000	1
+ncbi_genbank_id	QCQY00000000	1
+ncbi_genbank_id	QCQZ00000000	1
+ncbi_genbank_id	QCRA00000000	1
+ncbi_genbank_id	QCRB00000000	1
+ncbi_genbank_id	QCRC00000000	1
+ncbi_genbank_id	QCRD00000000	1
+ncbi_genbank_id	QCRE00000000	1
+ncbi_genbank_id	QCRF00000000	1
+ncbi_genbank_id	QCRG00000000	1
+ncbi_genbank_id	QCRH00000000	1
+ncbi_genbank_id	QCRI00000000	1
+ncbi_genbank_id	QCRJ00000000	1
+ncbi_genbank_id	QCRK00000000	1
+ncbi_genbank_id	QCRL00000000	1
+ncbi_genbank_id	QCRM00000000	1
+ncbi_genbank_id	QCRO00000000	1
+ncbi_genbank_id	QCRP00000000	1
+ncbi_genbank_id	QCRQ00000000	1
+ncbi_genbank_id	QCRR00000000	1
+ncbi_genbank_id	QCRS00000000	1
+ncbi_genbank_id	QCRT00000000	1
+ncbi_genbank_id	QCRU00000000	1
+ncbi_genbank_id	QCRV00000000	1
+ncbi_genbank_id	QCRW00000000	1
+ncbi_genbank_id	QCRX00000000	1
+ncbi_genbank_id	QCRY00000000	1
+ncbi_genbank_id	QCSB00000000	1
+ncbi_genbank_id	QCSC00000000	1
+ncbi_genbank_id	QCSD00000000	1
+ncbi_genbank_id	QCSE00000000	1
+ncbi_genbank_id	QCSQ00000000	1
+ncbi_genbank_id	QCSR00000000	1
+ncbi_genbank_id	QCSS00000000	1
+ncbi_genbank_id	QCST00000000	1
+ncbi_genbank_id	QCSU00000000	1
+ncbi_genbank_id	QCSV00000000	1
+ncbi_genbank_id	QCSW00000000	1
+ncbi_genbank_id	QCSX00000000	1
+ncbi_genbank_id	QCSY00000000	1
+ncbi_genbank_id	QCSZ00000000	1
+ncbi_genbank_id	QCTA00000000	1
+ncbi_genbank_id	QCTB00000000	1
+ncbi_genbank_id	QCTC00000000	1
+ncbi_genbank_id	QCTD00000000	1
+ncbi_genbank_id	QCTK00000000	1
+ncbi_genbank_id	QCTL00000000	1
+ncbi_genbank_id	QCTM00000000	1
+ncbi_genbank_id	QCTN00000000	1
+ncbi_genbank_id	QCTO00000000	1
+ncbi_genbank_id	QCTP00000000	1
+ncbi_genbank_id	QCTQ00000000	1
+ncbi_genbank_id	QCTR00000000	1
+ncbi_genbank_id	QCTS00000000	1
+ncbi_genbank_id	QCTZ00000000	1
+ncbi_genbank_id	QCUA00000000	1
+ncbi_genbank_id	QCUB00000000	1
+ncbi_genbank_id	QCUC00000000	1
+ncbi_genbank_id	QCUD00000000	1
+ncbi_genbank_id	QCUE00000000	1
+ncbi_genbank_id	QCUF00000000	1
+ncbi_genbank_id	QCUG00000000	1
+ncbi_genbank_id	QCUO00000000	1
+ncbi_genbank_id	QCUP00000000	1
+ncbi_genbank_id	QCUQ00000000	1
+ncbi_genbank_id	QCUR00000000	1
+ncbi_genbank_id	QCUS00000000	1
+ncbi_genbank_id	QCUT00000000	1
+ncbi_genbank_id	QCUU00000000	1
+ncbi_genbank_id	QCUV00000000	1
+ncbi_genbank_id	QCUW00000000	1
+ncbi_genbank_id	QCUX00000000	1
+ncbi_genbank_id	QCVG00000000	1
+ncbi_genbank_id	QCVH00000000	1
+ncbi_genbank_id	QCVI00000000	1
+ncbi_genbank_id	QCVJ00000000	1
+ncbi_genbank_id	QCVR00000000	1
+ncbi_genbank_id	QCVS00000000	1
+ncbi_genbank_id	QCVT00000000	1
+ncbi_genbank_id	QCVU00000000	1
+ncbi_genbank_id	QCVV00000000	1
+ncbi_genbank_id	QCVW00000000	1
+ncbi_genbank_id	QCVX00000000	1
+ncbi_genbank_id	QCVY00000000	1
+ncbi_genbank_id	QCVZ00000000	1
+ncbi_species	Prochlorococcus marinus	32
+ncbi_species	Prochlorococcus sp.	17
+ncbi_species	Prochlorococcus sp. AG-311-D23	1
+ncbi_species	Prochlorococcus sp. AG-311-I02	1
+ncbi_species	Prochlorococcus sp. AG-311-I09	1
+ncbi_species	Prochlorococcus sp. AG-311-J05	1
+ncbi_species	Prochlorococcus sp. AG-311-J23	1
+ncbi_species	Prochlorococcus sp. AG-311-K14	1
+ncbi_species	Prochlorococcus sp. AG-311-K21	1
+ncbi_species	Prochlorococcus sp. AG-311-K22	1
+ncbi_species	Prochlorococcus sp. AG-311-L21	1
+ncbi_species	Prochlorococcus sp. AG-311-L23	1
+ncbi_species	Prochlorococcus sp. AG-311-M15	1
+ncbi_species	Prochlorococcus sp. AG-311-M23	1
+ncbi_species	Prochlorococcus sp. AG-311-N19	1
+ncbi_species	Prochlorococcus sp. AG-315-A03	1
+ncbi_species	Prochlorococcus sp. AG-315-B03	1
+ncbi_species	Prochlorococcus sp. AG-315-C08	1
+ncbi_species	Prochlorococcus sp. AG-315-C22	1
+ncbi_species	Prochlorococcus sp. AG-315-D17	1
+ncbi_species	Prochlorococcus sp. AG-315-I10	1
+ncbi_species	Prochlorococcus sp. AG-315-I14	1
+ncbi_species	Prochlorococcus sp. AG-315-J23	1
+ncbi_species	Prochlorococcus sp. AG-315-K21	1
+ncbi_species	Prochlorococcus sp. AG-315-L02	1
+ncbi_species	Prochlorococcus sp. AG-315-L09	1
+ncbi_species	Prochlorococcus sp. AG-315-M16	1
+ncbi_species	Prochlorococcus sp. AG-315-N18	1
+ncbi_species	Prochlorococcus sp. AG-315-O03	1
+ncbi_species	Prochlorococcus sp. AG-316-A05	1
+ncbi_species	Prochlorococcus sp. AG-316-G21	1
+ncbi_species	Prochlorococcus sp. AG-316-L16	1
+ncbi_species	Prochlorococcus sp. AG-316-L21	1
+ncbi_species	Prochlorococcus sp. AG-316-N21	1
+ncbi_species	Prochlorococcus sp. AG-316-N23	1
+ncbi_species	Prochlorococcus sp. AG-316-P23	1
+ncbi_species	Prochlorococcus sp. AG-321-B08	1
+ncbi_species	Prochlorococcus sp. AG-321-B15	1
+ncbi_species	Prochlorococcus sp. AG-321-D23	1
+ncbi_species	Prochlorococcus sp. AG-321-E21	1
+ncbi_species	Prochlorococcus sp. AG-321-F02	1
+ncbi_species	Prochlorococcus sp. AG-321-G20	1
+ncbi_species	Prochlorococcus sp. AG-321-G21	1
+ncbi_species	Prochlorococcus sp. AG-321-I09	1
+ncbi_species	Prochlorococcus sp. AG-321-K06	1
+ncbi_species	Prochlorococcus sp. AG-321-K11	1
+ncbi_species	Prochlorococcus sp. AG-321-L23	1
+ncbi_species	Prochlorococcus sp. AG-321-M21	1
+ncbi_species	Prochlorococcus sp. AG-321-P21	1
+ncbi_species	Prochlorococcus sp. AG-331-A01	1
+ncbi_species	Prochlorococcus sp. AG-331-A02	1
+ncbi_species	Prochlorococcus sp. AG-331-B22	1
+ncbi_species	Prochlorococcus sp. AG-331-B23	1
+ncbi_species	Prochlorococcus sp. AG-331-C07	1
+ncbi_species	Prochlorococcus sp. AG-331-D10	1
+ncbi_species	Prochlorococcus sp. AG-331-D11	1
+ncbi_species	Prochlorococcus sp. AG-331-E10	1
+ncbi_species	Prochlorococcus sp. AG-331-F21	1
+ncbi_species	Prochlorococcus sp. AG-331-J19	1
+ncbi_species	Prochlorococcus sp. AG-331-J21	1
+ncbi_species	Prochlorococcus sp. AG-331-K04	1
+ncbi_species	Prochlorococcus sp. AG-331-M18	1
+ncbi_species	Prochlorococcus sp. AG-335-A05	1
+ncbi_species	Prochlorococcus sp. AG-335-B08	1
+ncbi_species	Prochlorococcus sp. AG-335-C21	1
+ncbi_species	Prochlorococcus sp. AG-335-D02	1
+ncbi_species	Prochlorococcus sp. AG-335-D04	1
+ncbi_species	Prochlorococcus sp. AG-335-E22	1
+ncbi_species	Prochlorococcus sp. AG-335-F06	1
+ncbi_species	Prochlorococcus sp. AG-335-I15	1
+ncbi_species	Prochlorococcus sp. AG-335-I21	1
+ncbi_species	Prochlorococcus sp. AG-335-J02	1
+ncbi_species	Prochlorococcus sp. AG-335-J19	1
+ncbi_species	Prochlorococcus sp. AG-335-L06	1
+ncbi_species	Prochlorococcus sp. AG-335-N20	1
+ncbi_species	Prochlorococcus sp. AG-335-O19	1
+ncbi_species	Prochlorococcus sp. AG-335-P02	1
+ncbi_species	Prochlorococcus sp. AG-341-A02	1
+ncbi_species	Prochlorococcus sp. AG-341-B22	1
+ncbi_species	Prochlorococcus sp. AG-341-E15	1
+ncbi_species	Prochlorococcus sp. AG-341-I22	1
+ncbi_species	Prochlorococcus sp. AG-341-K02	1
+ncbi_species	Prochlorococcus sp. AG-341-K05	1
+ncbi_species	Prochlorococcus sp. AG-341-L22	1
+ncbi_species	Prochlorococcus sp. AG-341-N05	1
+ncbi_species	Prochlorococcus sp. AG-341-O20	1
+ncbi_species	Prochlorococcus sp. AG-341-P17	1
+ncbi_species	Prochlorococcus sp. AG-347-B08	1
+ncbi_species	Prochlorococcus sp. AG-347-B23	1
+ncbi_species	Prochlorococcus sp. AG-347-C10	1
+ncbi_species	Prochlorococcus sp. AG-347-E03	1
+ncbi_species	Prochlorococcus sp. AG-347-E23	1
+ncbi_species	Prochlorococcus sp. AG-347-G18	1
+ncbi_species	Prochlorococcus sp. AG-347-G20	1
+ncbi_species	Prochlorococcus sp. AG-347-G22	1
+ncbi_species	Prochlorococcus sp. AG-347-I04	1
+ncbi_species	Prochlorococcus sp. AG-347-I06	1
+ncbi_species	Prochlorococcus sp. AG-347-I15	1
+ncbi_species	Prochlorococcus sp. AG-347-I19	1
+ncbi_species	Prochlorococcus sp. AG-347-I21	1
+ncbi_species	Prochlorococcus sp. AG-347-I22	1
+ncbi_species	Prochlorococcus sp. AG-347-I23	1
+ncbi_species	Prochlorococcus sp. AG-347-J05	1
+ncbi_species	Prochlorococcus sp. AG-347-J06	1
+ncbi_species	Prochlorococcus sp. AG-347-J14	1
+ncbi_species	Prochlorococcus sp. AG-347-J19	1
+ncbi_species	Prochlorococcus sp. AG-347-J20	1
+ncbi_species	Prochlorococcus sp. AG-347-J21	1
+ncbi_species	Prochlorococcus sp. AG-347-J22	1
+ncbi_species	Prochlorococcus sp. AG-347-J23	1
+ncbi_species	Prochlorococcus sp. AG-347-K02	1
+ncbi_species	Prochlorococcus sp. AG-347-K10	1
+ncbi_species	Prochlorococcus sp. AG-347-K15	1
+ncbi_species	Prochlorococcus sp. AG-347-K16	1
+ncbi_species	Prochlorococcus sp. AG-347-K17	1
+ncbi_species	Prochlorococcus sp. AG-347-K18	1
+ncbi_species	Prochlorococcus sp. AG-347-K19	1
+ncbi_species	Prochlorococcus sp. AG-347-K20	1
+ncbi_species	Prochlorococcus sp. AG-347-K21	1
+ncbi_species	Prochlorococcus sp. AG-347-K22	1
+ncbi_species	Prochlorococcus sp. AG-347-K23	1
+ncbi_species	Prochlorococcus sp. AG-347-L02	1
+ncbi_species	Prochlorococcus sp. AG-347-L13	1
+ncbi_species	Prochlorococcus sp. AG-347-L17	1
+ncbi_species	Prochlorococcus sp. AG-347-L19	1
+ncbi_species	Prochlorococcus sp. AG-347-L20	1
+ncbi_species	Prochlorococcus sp. AG-347-L21	1
+ncbi_species	Prochlorococcus sp. AG-347-M08	1
+ncbi_species	Prochlorococcus sp. AG-347-M15	1
+ncbi_species	Prochlorococcus sp. AG-347-M18	1
+ncbi_species	Prochlorococcus sp. AG-347-M23	1
+ncbi_species	Prochlorococcus sp. AG-347-N19	1
+ncbi_species	Prochlorococcus sp. AG-347-N23	1
+ncbi_species	Prochlorococcus sp. AG-347-O22	1
+ncbi_species	Prochlorococcus sp. AG-355-A02	1
+ncbi_species	Prochlorococcus sp. AG-355-A09	1
+ncbi_species	Prochlorococcus sp. AG-355-A18	1
+ncbi_species	Prochlorococcus sp. AG-355-B18	1
+ncbi_species	Prochlorococcus sp. AG-355-B23	1
+ncbi_species	Prochlorococcus sp. AG-355-G23	1
+ncbi_species	Prochlorococcus sp. AG-355-I04	1
+ncbi_species	Prochlorococcus sp. AG-355-I20	1
+ncbi_species	Prochlorococcus sp. AG-355-J04	1
+ncbi_species	Prochlorococcus sp. AG-355-J09	1
+ncbi_species	Prochlorococcus sp. AG-355-J17	1
+ncbi_species	Prochlorococcus sp. AG-355-J21	1
+ncbi_species	Prochlorococcus sp. AG-355-J23	1
+ncbi_species	Prochlorococcus sp. AG-355-K03	1
+ncbi_species	Prochlorococcus sp. AG-355-K10	1
+ncbi_species	Prochlorococcus sp. AG-355-K13	1
+ncbi_species	Prochlorococcus sp. AG-355-K15	1
+ncbi_species	Prochlorococcus sp. AG-355-K20	1
+ncbi_species	Prochlorococcus sp. AG-355-K23	1
+ncbi_species	Prochlorococcus sp. AG-355-L02	1
+ncbi_species	Prochlorococcus sp. AG-355-L20	1
+ncbi_species	Prochlorococcus sp. AG-355-L21	1
+ncbi_species	Prochlorococcus sp. AG-355-L22	1
+ncbi_species	Prochlorococcus sp. AG-355-M02	1
+ncbi_species	Prochlorococcus sp. AG-355-M18	1
+ncbi_species	Prochlorococcus sp. AG-355-N02	1
+ncbi_species	Prochlorococcus sp. AG-355-N16	1
+ncbi_species	Prochlorococcus sp. AG-355-N18	1
+ncbi_species	Prochlorococcus sp. AG-355-N21	1
+ncbi_species	Prochlorococcus sp. AG-355-N22	1
+ncbi_species	Prochlorococcus sp. AG-355-N23	1
+ncbi_species	Prochlorococcus sp. AG-355-O17	1
+ncbi_species	Prochlorococcus sp. AG-355-O19	1
+ncbi_species	Prochlorococcus sp. AG-355-P07	1
+ncbi_species	Prochlorococcus sp. AG-355-P11	1
+ncbi_species	Prochlorococcus sp. AG-355-P15	1
+ncbi_species	Prochlorococcus sp. AG-355-P16	1
+ncbi_species	Prochlorococcus sp. AG-355-P18	1
+ncbi_species	Prochlorococcus sp. AG-355-P23	1
+ncbi_species	Prochlorococcus sp. AG-363-A03	1
+ncbi_species	Prochlorococcus sp. AG-363-A04	1
+ncbi_species	Prochlorococcus sp. AG-363-A05	1
+ncbi_species	Prochlorococcus sp. AG-363-A06	1
+ncbi_species	Prochlorococcus sp. AG-363-A15	1
+ncbi_species	Prochlorococcus sp. AG-363-A16	1
+ncbi_species	Prochlorococcus sp. AG-363-B04	1
+ncbi_species	Prochlorococcus sp. AG-363-B05	1
+ncbi_species	Prochlorococcus sp. AG-363-B11	1
+ncbi_species	Prochlorococcus sp. AG-363-B18	1
+ncbi_species	Prochlorococcus sp. AG-363-B19	1
+ncbi_species	Prochlorococcus sp. AG-363-C02	1
+ncbi_species	Prochlorococcus sp. AG-363-C20	1
+ncbi_species	Prochlorococcus sp. AG-363-G03	1
+ncbi_species	Prochlorococcus sp. AG-363-G23	1
+ncbi_species	Prochlorococcus sp. AG-363-I04	1
+ncbi_species	Prochlorococcus sp. AG-363-I21	1
+ncbi_species	Prochlorococcus sp. AG-363-J23	1
+ncbi_species	Prochlorococcus sp. AG-363-K07	1
+ncbi_species	Prochlorococcus sp. AG-363-L02	1
+ncbi_species	Prochlorococcus sp. AG-363-L17	1
+ncbi_species	Prochlorococcus sp. AG-363-L19	1
+ncbi_species	Prochlorococcus sp. AG-363-M17	1
+ncbi_species	Prochlorococcus sp. AG-363-M20	1
+ncbi_species	Prochlorococcus sp. AG-363-M21	1
+ncbi_species	Prochlorococcus sp. AG-363-N03	1
+ncbi_species	Prochlorococcus sp. AG-363-N16	1
+ncbi_species	Prochlorococcus sp. AG-363-N20	1
+ncbi_species	Prochlorococcus sp. AG-363-O06	1
+ncbi_species	Prochlorococcus sp. AG-363-O15	1
+ncbi_species	Prochlorococcus sp. AG-363-O16	1
+ncbi_species	Prochlorococcus sp. AG-363-O21	1
+ncbi_species	Prochlorococcus sp. AG-363-P01	1
+ncbi_species	Prochlorococcus sp. AG-363-P06	1
+ncbi_species	Prochlorococcus sp. AG-363-P08	1
+ncbi_species	Prochlorococcus sp. AG-363-P15	1
+ncbi_species	Prochlorococcus sp. AG-363-P19	1
+ncbi_species	Prochlorococcus sp. AG-388-A01	1
+ncbi_species	Prochlorococcus sp. AG-388-A04	1
+ncbi_species	Prochlorococcus sp. AG-388-B05	1
+ncbi_species	Prochlorococcus sp. AG-388-D03	1
+ncbi_species	Prochlorococcus sp. AG-388-E21	1
+ncbi_species	Prochlorococcus sp. AG-388-F11	1
+ncbi_species	Prochlorococcus sp. AG-388-I18	1
+ncbi_species	Prochlorococcus sp. AG-388-J02	1
+ncbi_species	Prochlorococcus sp. AG-388-L21	1
+ncbi_species	Prochlorococcus sp. AG-388-O02	1
+ncbi_species	Prochlorococcus sp. AG-402-A04	1
+ncbi_species	Prochlorococcus sp. AG-402-A08	1
+ncbi_species	Prochlorococcus sp. AG-402-A21	1
+ncbi_species	Prochlorococcus sp. AG-402-B03	1
+ncbi_species	Prochlorococcus sp. AG-402-B05	1
+ncbi_species	Prochlorococcus sp. AG-402-B10	1
+ncbi_species	Prochlorococcus sp. AG-402-B19	1
+ncbi_species	Prochlorococcus sp. AG-402-C09	1
+ncbi_species	Prochlorococcus sp. AG-402-C22	1
+ncbi_species	Prochlorococcus sp. AG-402-E17	1
+ncbi_species	Prochlorococcus sp. AG-402-F05	1
+ncbi_species	Prochlorococcus sp. AG-402-G06	1
+ncbi_species	Prochlorococcus sp. AG-402-G08	1
+ncbi_species	Prochlorococcus sp. AG-402-G10	1
+ncbi_species	Prochlorococcus sp. AG-402-G19	1
+ncbi_species	Prochlorococcus sp. AG-402-G22	1
+ncbi_species	Prochlorococcus sp. AG-402-G23	1
+ncbi_species	Prochlorococcus sp. AG-402-I05	1
+ncbi_species	Prochlorococcus sp. AG-402-I20	1
+ncbi_species	Prochlorococcus sp. AG-402-I21	1
+ncbi_species	Prochlorococcus sp. AG-402-I22	1
+ncbi_species	Prochlorococcus sp. AG-402-I23	1
+ncbi_species	Prochlorococcus sp. AG-402-J18	1
+ncbi_species	Prochlorococcus sp. AG-402-K04	1
+ncbi_species	Prochlorococcus sp. AG-402-K05	1
+ncbi_species	Prochlorococcus sp. AG-402-K10	1
+ncbi_species	Prochlorococcus sp. AG-402-K14	1
+ncbi_species	Prochlorococcus sp. AG-402-K16	1
+ncbi_species	Prochlorococcus sp. AG-402-K21	1
+ncbi_species	Prochlorococcus sp. AG-402-K22	1
+ncbi_species	Prochlorococcus sp. AG-402-L09	1
+ncbi_species	Prochlorococcus sp. AG-402-L18	1
+ncbi_species	Prochlorococcus sp. AG-402-L19	1
+ncbi_species	Prochlorococcus sp. AG-402-L20	1
+ncbi_species	Prochlorococcus sp. AG-402-L23	1
+ncbi_species	Prochlorococcus sp. AG-402-M15	1
+ncbi_species	Prochlorococcus sp. AG-402-M18	1
+ncbi_species	Prochlorococcus sp. AG-402-M23	1
+ncbi_species	Prochlorococcus sp. AG-402-N08	1
+ncbi_species	Prochlorococcus sp. AG-402-N09	1
+ncbi_species	Prochlorococcus sp. AG-402-N10	1
+ncbi_species	Prochlorococcus sp. AG-402-N17	1
+ncbi_species	Prochlorococcus sp. AG-402-N21	1
+ncbi_species	Prochlorococcus sp. AG-402-N23	1
+ncbi_species	Prochlorococcus sp. AG-402-O16	1
+ncbi_species	Prochlorococcus sp. AG-402-O21	1
+ncbi_species	Prochlorococcus sp. AG-402-O23	1
+ncbi_species	Prochlorococcus sp. AG-402-P16	1
+ncbi_species	Prochlorococcus sp. AG-402-P18	1
+ncbi_species	Prochlorococcus sp. AG-409-A10	1
+ncbi_species	Prochlorococcus sp. AG-409-A19	1
+ncbi_species	Prochlorococcus sp. AG-409-A22	1
+ncbi_species	Prochlorococcus sp. AG-409-A23	1
+ncbi_species	Prochlorococcus sp. AG-409-B05	1
+ncbi_species	Prochlorococcus sp. AG-409-B09	1
+ncbi_species	Prochlorococcus sp. AG-409-B13	1
+ncbi_species	Prochlorococcus sp. AG-409-B20	1
+ncbi_species	Prochlorococcus sp. AG-409-C21	1
+ncbi_species	Prochlorococcus sp. AG-409-D06	1
+ncbi_species	Prochlorococcus sp. AG-409-D09	1
+ncbi_species	Prochlorococcus sp. AG-409-D14	1
+ncbi_species	Prochlorococcus sp. AG-409-D20	1
+ncbi_species	Prochlorococcus sp. AG-409-E05	1
+ncbi_species	Prochlorococcus sp. AG-409-E23	1
+ncbi_species	Prochlorococcus sp. AG-409-F19	1
+ncbi_species	Prochlorococcus sp. AG-409-G20	1
+ncbi_species	Prochlorococcus sp. AG-409-I11	1
+ncbi_species	Prochlorococcus sp. AG-409-I21	1
+ncbi_species	Prochlorococcus sp. AG-409-J03	1
+ncbi_species	Prochlorococcus sp. AG-409-J11	1
+ncbi_species	Prochlorococcus sp. AG-409-J16	1
+ncbi_species	Prochlorococcus sp. AG-409-J19	1
+ncbi_species	Prochlorococcus sp. AG-409-J23	1
+ncbi_species	Prochlorococcus sp. AG-409-K04	1
+ncbi_species	Prochlorococcus sp. AG-409-L14	1
+ncbi_species	Prochlorococcus sp. AG-409-L18	1
+ncbi_species	Prochlorococcus sp. AG-409-L21	1
+ncbi_species	Prochlorococcus sp. AG-409-M02	1
+ncbi_species	Prochlorococcus sp. AG-409-M05	1
+ncbi_species	Prochlorococcus sp. AG-409-N21	1
+ncbi_species	Prochlorococcus sp. AG-409-O23	1
+ncbi_species	Prochlorococcus sp. AG-409-P01	1
+ncbi_species	Prochlorococcus sp. AG-409-P03	1
+ncbi_species	Prochlorococcus sp. AG-409-P19	1
+ncbi_species	Prochlorococcus sp. AG-412-A14	1
+ncbi_species	Prochlorococcus sp. AG-412-C21	1
+ncbi_species	Prochlorococcus sp. AG-412-F02	1
+ncbi_species	Prochlorococcus sp. AG-412-G19	1
+ncbi_species	Prochlorococcus sp. AG-412-I05	1
+ncbi_species	Prochlorococcus sp. AG-412-I20	1
+ncbi_species	Prochlorococcus sp. AG-412-J13	1
+ncbi_species	Prochlorococcus sp. AG-412-L10	1
+ncbi_species	Prochlorococcus sp. AG-412-N03	1
+ncbi_species	Prochlorococcus sp. AG-412-O03	1
+ncbi_species	Prochlorococcus sp. AG-412-P08	1
+ncbi_species	Prochlorococcus sp. AG-418-B17	1
+ncbi_species	Prochlorococcus sp. AG-418-C09	1
+ncbi_species	Prochlorococcus sp. AG-418-C17	1
+ncbi_species	Prochlorococcus sp. AG-418-D13	1
+ncbi_species	Prochlorococcus sp. AG-418-F08	1
+ncbi_species	Prochlorococcus sp. AG-418-F16	1
+ncbi_species	Prochlorococcus sp. AG-418-G18	1
+ncbi_species	Prochlorococcus sp. AG-418-G23	1
+ncbi_species	Prochlorococcus sp. AG-418-I20	1
+ncbi_species	Prochlorococcus sp. AG-418-I21	1
+ncbi_species	Prochlorococcus sp. AG-418-J17	1
+ncbi_species	Prochlorococcus sp. AG-418-J19	1
+ncbi_species	Prochlorococcus sp. AG-418-K17	1
+ncbi_species	Prochlorococcus sp. AG-418-L19	1
+ncbi_species	Prochlorococcus sp. AG-418-M05	1
+ncbi_species	Prochlorococcus sp. AG-418-M08	1
+ncbi_species	Prochlorococcus sp. AG-418-M21	1
+ncbi_species	Prochlorococcus sp. AG-418-O02	1
+ncbi_species	Prochlorococcus sp. AG-418-O03	1
+ncbi_species	Prochlorococcus sp. AG-418-P06	1
+ncbi_species	Prochlorococcus sp. AG-418-P13	1
+ncbi_species	Prochlorococcus sp. AG-424-A03	1
+ncbi_species	Prochlorococcus sp. AG-424-A14	1
+ncbi_species	Prochlorococcus sp. AG-424-E18	1
+ncbi_species	Prochlorococcus sp. AG-424-E20	1
+ncbi_species	Prochlorococcus sp. AG-424-G03	1
+ncbi_species	Prochlorococcus sp. AG-424-J22	1
+ncbi_species	Prochlorococcus sp. AG-424-L22	1
+ncbi_species	Prochlorococcus sp. AG-424-M03	1
+ncbi_species	Prochlorococcus sp. AG-424-P16	1
+ncbi_species	Prochlorococcus sp. AG-424-P18	1
+ncbi_species	Prochlorococcus sp. AG-424-P23	1
+ncbi_species	Prochlorococcus sp. AG-429-A02	1
+ncbi_species	Prochlorococcus sp. AG-429-C19	1
+ncbi_species	Prochlorococcus sp. AG-429-E20	1
+ncbi_species	Prochlorococcus sp. AG-429-J03	1
+ncbi_species	Prochlorococcus sp. AG-429-P21	1
+ncbi_species	Prochlorococcus sp. AG-432-A07	1
+ncbi_species	Prochlorococcus sp. AG-432-B15	1
+ncbi_species	Prochlorococcus sp. AG-432-D09	1
+ncbi_species	Prochlorococcus sp. AG-432-D11	1
+ncbi_species	Prochlorococcus sp. AG-432-E11	1
+ncbi_species	Prochlorococcus sp. AG-432-G10	1
+ncbi_species	Prochlorococcus sp. AG-432-K16	1
+ncbi_species	Prochlorococcus sp. AG-432-K17	1
+ncbi_species	Prochlorococcus sp. AG-432-O20	1
+ncbi_species	Prochlorococcus sp. AG-436-A02	1
+ncbi_species	Prochlorococcus sp. AG-436-A04	1
+ncbi_species	Prochlorococcus sp. AG-436-B23	1
+ncbi_species	Prochlorococcus sp. AG-436-C05	1
+ncbi_species	Prochlorococcus sp. AG-436-C13	1
+ncbi_species	Prochlorococcus sp. AG-436-C14	1
+ncbi_species	Prochlorococcus sp. AG-436-D07	1
+ncbi_species	Prochlorococcus sp. AG-436-D21	1
+ncbi_species	Prochlorococcus sp. AG-436-E22	1
+ncbi_species	Prochlorococcus sp. AG-436-F13	1
+ncbi_species	Prochlorococcus sp. AG-436-J02	1
+ncbi_species	Prochlorococcus sp. AG-436-J08	1
+ncbi_species	Prochlorococcus sp. AG-436-K22	1
+ncbi_species	Prochlorococcus sp. AG-436-M02	1
+ncbi_species	Prochlorococcus sp. AG-436-N08	1
+ncbi_species	Prochlorococcus sp. AG-436-O09	1
+ncbi_species	Prochlorococcus sp. AG-436-O11	1
+ncbi_species	Prochlorococcus sp. AG-436-O17	1
+ncbi_species	Prochlorococcus sp. AG-436-O20	1
+ncbi_species	Prochlorococcus sp. AG-436-P23	1
+ncbi_species	Prochlorococcus sp. AG-442-B03	1
+ncbi_species	Prochlorococcus sp. AG-442-D10	1
+ncbi_species	Prochlorococcus sp. AG-442-M23	1
+ncbi_species	Prochlorococcus sp. AG-442-N07	1
+ncbi_species	Prochlorococcus sp. AG-442-N17	1
+ncbi_species	Prochlorococcus sp. AG-449-C14	1
+ncbi_species	Prochlorococcus sp. AG-449-D16	1
+ncbi_species	Prochlorococcus sp. AG-449-D22	1
+ncbi_species	Prochlorococcus sp. AG-449-G23	1
+ncbi_species	Prochlorococcus sp. AG-449-J16	1
+ncbi_species	Prochlorococcus sp. AG-449-K21	1
+ncbi_species	Prochlorococcus sp. AG-449-O05	1
+ncbi_species	Prochlorococcus sp. AG-449-P16	1
+ncbi_species	Prochlorococcus sp. AG-455-B05	1
+ncbi_species	Prochlorococcus sp. AG-455-E04	1
+ncbi_species	Prochlorococcus sp. AG-455-E15	1
+ncbi_species	Prochlorococcus sp. AG-455-G08	1
+ncbi_species	Prochlorococcus sp. AG-455-O05	1
+ncbi_species	Prochlorococcus sp. AG-459-A01	1
+ncbi_species	Prochlorococcus sp. AG-459-A02	1
+ncbi_species	Prochlorococcus sp. AG-459-A09	1
+ncbi_species	Prochlorococcus sp. AG-459-B06	1
+ncbi_species	Prochlorococcus sp. AG-459-C18	1
+ncbi_species	Prochlorococcus sp. AG-459-D04	1
+ncbi_species	Prochlorococcus sp. AG-459-E08	1
+ncbi_species	Prochlorococcus sp. AG-459-J14	1
+ncbi_species	Prochlorococcus sp. AG-459-J20	1
+ncbi_species	Prochlorococcus sp. AG-459-M13	1
+ncbi_species	Prochlorococcus sp. AG-459-N19	1
+ncbi_species	Prochlorococcus sp. AG-459-O03	1
+ncbi_species	Prochlorococcus sp. AG-459-O09	1
+ncbi_species	Prochlorococcus sp. AG-459-P02	1
+ncbi_species	Prochlorococcus sp. AG-459-P07	1
+ncbi_species	Prochlorococcus sp. AG-459-P16	1
+ncbi_species	Prochlorococcus sp. AG-459-P19	1
+ncbi_species	Prochlorococcus sp. AG-459-P20	1
+ncbi_species	Prochlorococcus sp. AG-463-A20	1
+ncbi_species	Prochlorococcus sp. AG-463-D13	1
+ncbi_species	Prochlorococcus sp. AG-463-D18	1
+ncbi_species	Prochlorococcus sp. AG-463-F02	1
+ncbi_species	Prochlorococcus sp. AG-463-F15	1
+ncbi_species	Prochlorococcus sp. AG-463-I04	1
+ncbi_species	Prochlorococcus sp. AG-463-J16	1
+ncbi_species	Prochlorococcus sp. AG-463-L06	1
+ncbi_species	Prochlorococcus sp. AG-463-N15	1
+ncbi_species	Prochlorococcus sp. AG-463-P14	1
+ncbi_species	Prochlorococcus sp. AG-463-P23	1
+ncbi_species	Prochlorococcus sp. AG-469-F15	1
+ncbi_species	Prochlorococcus sp. AG-469-F22	1
+ncbi_species	Prochlorococcus sp. AG-469-M13	1
+ncbi_species	Prochlorococcus sp. AG-469-N22	1
+ncbi_species	Prochlorococcus sp. AG-670-J16	1
+ncbi_species	Prochlorococcus sp. AG-670-J21	1
+ncbi_species	Prochlorococcus sp. AG-670-K23	1
+ncbi_species	Prochlorococcus sp. AG-670-L08	1
+ncbi_species	Prochlorococcus sp. AG-670-L16	1
+ncbi_species	Prochlorococcus sp. AG-670-M15	1
+ncbi_species	Prochlorococcus sp. AG-670-M18	1
+ncbi_species	Prochlorococcus sp. AG-670-N10	1
+ncbi_species	Prochlorococcus sp. AG-670-O07	1
+ncbi_species	Prochlorococcus sp. AG-670-O09	1
+ncbi_species	Prochlorococcus sp. AG-670-O11	1
+ncbi_species	Prochlorococcus sp. AG-670-O13	1
+ncbi_species	Prochlorococcus sp. AG-670-O17	1
+ncbi_species	Prochlorococcus sp. AG-670-O19	1
+ncbi_species	Prochlorococcus sp. AG-673-I19	1
+ncbi_species	Prochlorococcus sp. AG-673-K21	1
+ncbi_species	Prochlorococcus sp. AG-673-K22	1
+ncbi_species	Prochlorococcus sp. AG-673-L20	1
+ncbi_species	Prochlorococcus sp. AG-673-L23	1
+ncbi_species	Prochlorococcus sp. AG-673-M19	1
+ncbi_species	Prochlorococcus sp. AG-673-O02	1
+ncbi_species	Prochlorococcus sp. AG-673-O13	1
+ncbi_species	Prochlorococcus sp. AG-673-P17	1
+ncbi_species	Prochlorococcus sp. AG-676-J23	1
+ncbi_species	Prochlorococcus sp. AG-676-L21	1
+ncbi_species	Prochlorococcus sp. AG-676-M04	1
+ncbi_species	Prochlorococcus sp. AG-676-M23	1
+ncbi_species	Prochlorococcus sp. AG-676-O21	1
+ncbi_species	Prochlorococcus sp. AG-676-P03	1
+ncbi_species	Prochlorococcus sp. AG-676-P15-1	1
+ncbi_species	Prochlorococcus sp. AG-676-P23	1
+ncbi_species	Prochlorococcus sp. AG-679-I23	1
+ncbi_species	Prochlorococcus sp. AG-679-K21	1
+ncbi_species	Prochlorococcus sp. AG-679-M10	1
+ncbi_species	Prochlorococcus sp. AG-679-M23	1
+ncbi_species	Prochlorococcus sp. AG-679-N02	1
+ncbi_species	Prochlorococcus sp. AG-679-N20	1
+ncbi_species	Prochlorococcus sp. AG-679-N22	1
+ncbi_species	Prochlorococcus sp. AG-679-O20	1
+ncbi_species	Prochlorococcus sp. AG-679-P15	1
+ncbi_species	Prochlorococcus sp. AG-679-P16	1
+ncbi_species	Prochlorococcus sp. AG-683-K15	1
+ncbi_species	Prochlorococcus sp. AG-683-N17	1
+ncbi_species	Prochlorococcus sp. AG-683-O15	1
+ncbi_species	Prochlorococcus sp. AG-683-O20	1
+ncbi_species	Prochlorococcus sp. AG-686-I20	1
+ncbi_species	Prochlorococcus sp. AG-686-J21	1
+ncbi_species	Prochlorococcus sp. AG-686-L16	1
+ncbi_species	Prochlorococcus sp. AG-686-M10	1
+ncbi_species	Prochlorococcus sp. AG-686-O05	1
+ncbi_species	Prochlorococcus sp. AG-686-P08	1
+ncbi_species	Prochlorococcus sp. AG-686-P11	1
+ncbi_species	Prochlorococcus sp. AG-686-P16	1
+ncbi_species	Prochlorococcus sp. AG-686-P21	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_805A16	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_808G21	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_808M21	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_810B23	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_810P02	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_813B04	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_813E23	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_813G15	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_813I02	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_813L03	1
+ncbi_species	Prochlorococcus sp. HOT208_60m_813O14	1
+ncbi_species	Prochlorococcus sp. HOT212_60m_823D04	1
+ncbi_species	Prochlorococcus sp. HOT212_60m_824C06	1
+ncbi_species	Prochlorococcus sp. HOT212_60m_824E10	1
+ncbi_species	Prochlorococcus sp. HOT212_60m_826P21	1
+ncbi_species	Prochlorococcus sp. JGI 01_M5	1
+ncbi_species	Prochlorococcus sp. JGI 01_N12	1
+ncbi_species	Prochlorococcus sp. JGI 02_M7	1
+ncbi_species	Prochlorococcus sp. MIT 0603	1
+ncbi_species	Prochlorococcus sp. MIT 0604	1
+ncbi_species	Prochlorococcus sp. MIT 0702	1
+ncbi_species	Prochlorococcus sp. MIT 0801	1
+ncbi_species	Prochlorococcus sp. MIT 1011	1
+ncbi_species	Prochlorococcus sp. MIT 1303	2
+ncbi_species	Prochlorococcus sp. P1344	1
+ncbi_species	Prochlorococcus sp. P1361	1
+ncbi_species	Prochlorococcus sp. scB241_526B17	1
+ncbi_species	Prochlorococcus sp. scB241_526B22	1
+ncbi_species	Prochlorococcus sp. scB241_526N5	1
+ncbi_species	Prochlorococcus sp. scB241_527G5	1
+ncbi_species	Prochlorococcus sp. scB241_528K19	1
+ncbi_species	Prochlorococcus sp. scB241_528P14	1
+ncbi_species	Prochlorococcus sp. scB241_529J16	1
+ncbi_species	Prochlorococcus sp. scB243_495I8	1
+ncbi_species	Prochlorococcus sp. scB243_495N3	1
+ncbi_species	Prochlorococcus sp. scB243_495P20	1
+ncbi_species	Prochlorococcus sp. scB243_496E10	1
+ncbi_species	Prochlorococcus sp. scB243_496M6	1
+ncbi_species	Prochlorococcus sp. scB243_498B23	1
+ncbi_species	Prochlorococcus sp. scB243_498F21	1
+ncbi_species	Prochlorococcus sp. scB243_498G3	1
+ncbi_species	Prochlorococcus sp. scB243_498J20	1
+ncbi_species	Prochlorococcus sp. scB243_498L10	1
+ncbi_species	Prochlorococcus sp. scB243_498N8	1
+ncbi_species	Prochlorococcus sp. scB243_498P15	1
+ncbi_species	Prochlorococcus sp. scB243_498P3	1
+ncbi_species	Prochlorococcus sp. scB245a_518A17	1
+ncbi_species	Prochlorococcus sp. scB245a_518A6	1
+ncbi_species	Prochlorococcus sp. scB245a_518D8	1
+ncbi_species	Prochlorococcus sp. scB245a_518E10	1
+ncbi_species	Prochlorococcus sp. scB245a_518I6	1
+ncbi_species	Prochlorococcus sp. scB245a_518J7	1
+ncbi_species	Prochlorococcus sp. scB245a_518K17	1
+ncbi_species	Prochlorococcus sp. scB245a_518O7	1
+ncbi_species	Prochlorococcus sp. scB245a_519A13	1
+ncbi_species	Prochlorococcus sp. scB245a_519B7	1
+ncbi_species	Prochlorococcus sp. scB245a_519C7	1
+ncbi_species	Prochlorococcus sp. scB245a_519D13	1
+ncbi_species	Prochlorococcus sp. scB245a_519E23	1
+ncbi_species	Prochlorococcus sp. scB245a_519G16	1
+ncbi_species	Prochlorococcus sp. scB245a_519L21	1
+ncbi_species	Prochlorococcus sp. scB245a_519O11	1
+ncbi_species	Prochlorococcus sp. scB245a_519O21	1
+ncbi_species	Prochlorococcus sp. scB245a_520B18	1
+ncbi_species	Prochlorococcus sp. scB245a_520D2	1
+ncbi_species	Prochlorococcus sp. scB245a_520E22	1
+ncbi_species	Prochlorococcus sp. scB245a_520F22	1
+ncbi_species	Prochlorococcus sp. scB245a_520K10	1
+ncbi_species	Prochlorococcus sp. scB245a_520M11	1
+ncbi_species	Prochlorococcus sp. scB245a_521A19	1
+ncbi_species	Prochlorococcus sp. scB245a_521B10	1
+ncbi_species	Prochlorococcus sp. scB245a_521C8	1
+ncbi_species	Prochlorococcus sp. scB245a_521K15	1
+ncbi_species	Prochlorococcus sp. scB245a_521M10	1
+ncbi_species	Prochlorococcus sp. scB245a_521N3	1
+ncbi_species	Prochlorococcus sp. scB245a_521N5	1
+ncbi_species	Prochlorococcus sp. scB245a_521O20	1
+ncbi_species	Prochlorococcus sp. scB245a_521O23	1
+ncbi_species	unclassified	99
+ncbi_species	uncultured Prochlorococcus sp.	43
+proportal_clade	HLI	111
+proportal_clade	HLII	178
+proportal_clade	HLIII	1
+proportal_clade	HLVI	11
+proportal_clade	LLI	93
+proportal_clade	LLII/III	29
+proportal_clade	LLIV	18
+proportal_clade	Not Assigned	88
+proportal_ecotype	High light adapted (HL)	306
+proportal_ecotype	Low light adapted (LL)	219
+specific_ecosystem	Aphotic zone	70
+specific_ecosystem	Photic zone	3
+specific_ecosystem	Unclassified	681
+type_strain	No	40
+type_strain	Unknown	24
+type_strain	Yes	1
