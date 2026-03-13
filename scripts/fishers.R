@@ -1,6 +1,6 @@
 # 17_perform_fishers_testing.R
 
-# Purpose: Run Fisher's exact test on ML features
+# Purpose: Run Fisher's exact test on ML features for ecotype
 
 # Load ML ready dataset
 library(data.table)
