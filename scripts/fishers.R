@@ -74,9 +74,6 @@ ml_tbl <- ml_tbl %>%
 # Save the CSV
 readr::write_csv(ml_tbl, ml_ready_out)
 
-# Load necessary libraries
-library(dplyr)
-
 # Initialize a results data frame to store Fisher's test results
 results <- data.frame(
   Gene = character(),
