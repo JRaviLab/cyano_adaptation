@@ -15,10 +15,64 @@ p <- function(...) here::here(...)
 processed_dir <- p("data", "processed")
 results_dir   <- p("results", "fishers")
 if (!dir.exists(results_dir)) dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
-# Load ML ready dataset
-library(data.table)
-ml_data <- fread("/pl/active/jravilab/BRaVE/cyano_fishers/cyano_mlReady_data.csv")
-# This ML ready data was generated from Evan's basic_ML.R script
+# Check if necessary files actually exist
+if (!file.exists(pang_in)) stop("Missing input: ", pang_in)
+if (!file.exists(meta_in)) stop("Missing input: ", meta_in)
+
+# If so, proceed with constructing the feature + label matrix
+pang <- readr::read_tsv(pang_in, show_col_types = FALSE)
+if (!("accession" %in% colnames(pang))) {
+  stop("WARNING! pangenome_transposed.tsv is missing the 'accession' column.")
+}
+
+# Read metadata and standardize ecotype
+metadata <- readr::read_tsv(meta_in, show_col_types = FALSE)
+
+standardize_ecotype <- function(x) {
+  x <- as.character(x)
+  stringr::str_extract(x, "(HL|LL)")
+}
+
+# Requires the ProPortal ecotype column from metadata_with_busco.tsv
+if (!("Proportal Ecotype" %in% colnames(metadata))) {
+  stop("WARNING! metadata_with_busco.tsv is missing the `Proportal Ecotype` column.")
+}
+
+meta_lab <- metadata %>%
+  mutate(Ecotype = standardize_ecotype(`Proportal Ecotype`)) %>%
+  select(accession, Ecotype)
+
+# Join ecotype labels to gene features
+ml_tbl <- pang %>%
+  inner_join(meta_lab, by = "accession")
+
+if (nrow(ml_tbl) == 0) {
+  stop("Join did not produce any rows. Try checking whether 'accession' values match between pangenome and metadata.")
+}
+
+# Ensure Ecotype is HL/LL, drop stray NA ecotypes if any snuck through
+ml_tbl <- ml_tbl %>%
+  filter(!is.na(Ecotype)) %>%
+  mutate(Ecotype = factor(Ecotype, levels = c("HL", "LL")))
+
+if (nrow(ml_tbl) == 0) {
+  stop("After filtering NA labels, no rows remain. Check your upstream ecotype data.")
+}
+
+# Shift accession to first column, and ecotype to the last
+all_cols <- colnames(ml_tbl)
+gene_cols <- setdiff(all_cols, c("accession", "Ecotype"))
+ml_tbl <- ml_tbl %>%
+  select(accession, all_of(gene_cols), Ecotype)
+
+# Turn gene features to binary 1s and 0s instead of counts
+ml_tbl <- ml_tbl %>%
+  mutate(across(all_of(gene_cols), ~ suppressWarnings(as.numeric(.)))) %>%
+  mutate(across(all_of(gene_cols), ~ ifelse(is.na(.), 0, .))) %>%
+  mutate(across(all_of(gene_cols), ~ ifelse(. > 0, 1, 0)))
+
+# Save the CSV
+readr::write_csv(ml_tbl, ml_ready_out)
 
 # Load necessary libraries
 library(dplyr)
