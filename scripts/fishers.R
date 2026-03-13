@@ -123,3 +123,82 @@ print(head(results, 25))
 # Save the updated results tables
 readr::write_tsv(results, file.path(results_dir, "fishers_all_results.tsv"))
 readr::write_tsv(significant_results, file.path(results_dir, "fishers_significant_results.tsv"))
+
+# Wee helper to write png/pdf/svg with the same name
+save_all <- function(plot_obj, out_stem, width = 6, height = 8, dpi = 600) {
+  ggsave(paste0(out_stem, ".png"), plot_obj, width = width, height = height, dpi = dpi)
+  ggsave(paste0(out_stem, ".pdf"), plot_obj, width = width, height = height, device = grDevices::pdf)
+  ggsave(paste0(out_stem, ".svg"), plot_obj, width = width, height = height)
+}
+# Simple volcano plot
+## Build per-gene summary with HL/LL counts
+ec_levels <- c("HL", "LL")
+ml_tbl$Ecotype <- factor(ml_tbl$Ecotype, levels = ec_levels)
+# Define ecotype palette
+ecotype_cols <- c("HL" = "skyblue1", "LL" = "blue4")
+# ID gene cols
+gene_cols <- setdiff(colnames(ml_tbl), c("accession", "Ecotype"))
+# Count summary of presence or absence per HL or LL ecotype with directionality
+counts_summary <- purrr::map_dfr(gene_cols, function(g) {
+  x <- ml_tbl[[g]]
+  tibble(
+    Gene       = g,
+    HL_present = sum(x == 1 & ml_tbl$Ecotype == "HL", na.rm = TRUE),
+    HL_absent  = sum(x == 0 & ml_tbl$Ecotype == "HL", na.rm = TRUE),
+    LL_present = sum(x == 1 & ml_tbl$Ecotype == "LL", na.rm = TRUE),
+    LL_absent  = sum(x == 0 & ml_tbl$Ecotype == "LL", na.rm = TRUE)
+  )
+})
+# Merge the counts with the Fisher results, and build a volcano
+volcano_df <- results %>%
+  left_join(counts_summary, by = "Gene") %>%
+  mutate(
+    log2OR         = log2(Odds_Ratio),
+    neglog10_adjP  = -log10(Adjusted_P_Value),
+    significant    = Adjusted_P_Value < 0.05,
+    # Capturing the direction of odds ratio wrt ecotype
+    ## Or put another way, with our 2x2s, left skew = HL, right skew = LL
+    hl_prop        = HL_present / pmax(HL_present + HL_absent, 1L),
+    ll_prop        = LL_present / pmax(LL_present + LL_absent, 1L),
+    direction      = dplyr::case_when(
+      hl_prop > ll_prop ~ "HL",
+      ll_prop > hl_prop ~ "LL",
+      TRUE              ~ "tie"
+    )
+  )
+# Replace any broken infinity log2 odds ratios with NA
+volcano_df <- volcano_df %>%
+  mutate(
+    log2OR = ifelse(is.infinite(log2OR), NA_real_, log2OR)
+  )
+# Behold the volcano
+volcano_df <- volcano_df %>%
+  mutate(
+    color_key = dplyr::case_when(
+      significant & direction == "HL" ~ "HL",
+      significant & direction == "LL" ~ "LL",
+      TRUE                            ~ "nonsig"
+    )
+  )
+palette_full <- c(ecotype_cols, "nonsig" = "gray65")
+p_volcano <- ggplot(volcano_df, aes(x = log2OR, y = neglog10_adjP)) +
+  # Throw in the non-significant layer first
+  geom_point(
+    data = subset(volcano_df, color_key == "nonsig"),
+    color = palette_full[["nonsig"]], alpha = 0.35, size = 1.6, na.rm = TRUE
+  ) +
+  # Then add significant points with color determined by direction
+  geom_point(
+    data = subset(volcano_df, color_key != "nonsig"),
+    aes(color = color_key),
+    alpha = 0.85, size = 1.9, na.rm = TRUE
+  ) +
+  scale_color_manual(values = palette_full, breaks = c("HL","LL"), name = "Enriched") +
+  labs(x = "log2(odds ratio)", y = "-log10(FDR)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom")
+# If you want a dashed significance cutoff line
+#p_volcano <- p_volcano +
+ # geom_hline(yintercept = -log10(0.05), linetype = "dashed", color = "gray40")
+# Save volcano
+save_all(p_volcano, file.path(results_dir, "fishers_volcano"))
