@@ -1,7 +1,20 @@
 # 17_perform_fishers_testing.R
 
 # Purpose: Run Fisher's exact test on ML features for ecotype
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(readr)
+  library(stringr)
+  library(tibble)
+  library(here)
+  library(data.table)
+})
 
+p <- function(...) here::here(...)
+
+processed_dir <- p("data", "processed")
+results_dir   <- p("results", "fishers")
+if (!dir.exists(results_dir)) dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
 # Load ML ready dataset
 library(data.table)
 ml_data <- fread("/pl/active/jravilab/BRaVE/cyano_fishers/cyano_mlReady_data.csv")
