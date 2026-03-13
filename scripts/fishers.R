@@ -1,4 +1,4 @@
-# Not sure what number script yet, still finalizing and will update later
+# 17_perform_fishers_testing.R
 
 # Purpose: Run Fisher's exact test on ML features
 
