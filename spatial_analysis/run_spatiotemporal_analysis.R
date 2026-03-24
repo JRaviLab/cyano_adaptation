@@ -1,4 +1,7 @@
-# code to intake and preprocess IMG ProPortal metadata, and produce maps of genome sampling locations coloured by various attributes
+# 21_run_spatiotemporal_analysis.R
+# Purpose:
+# Code to intake and preprocess IMG ProPortal metadata, and produce maps of
+# genome sampling locations coloured by various attributes.
 
 pkg <- function(x){
   if (!requireNamespace(x, quietly = TRUE)) {
@@ -11,14 +14,35 @@ core_pkgs <- c("tidyverse", "sf", "rnaturalearth", "rnaturalearthdata",
                "gganimate", "leaflet", "viridis", "lubridate", "here")
 invisible(lapply(core_pkgs, pkg))
 
-library(scales)    
-library(stringr)    
-library(forcats)   
+suppressPackageStartupMessages({
+  library(scales)
+  library(stringr)
+  library(forcats)
+  library(svglite)
+})
 
 # for plotting
 plot_w <- 12;  plot_h <- 5;  n_bins <- 7
 pt_size_cat   <- 1.0   # point size for categorical maps
 pt_size_cont  <- 0.8   # point size for continuous maps
+
+
+# Setting some palettes to match other figures
+ecotype_colours <- c(
+  "HL" = "skyblue1",
+  "LL" = "blue4"
+)
+
+clade_colours <- c(
+  "HLI"          = "#D55E00",
+  "HLII"         = "#E69F00",
+  "HLIII"        = "#882255",
+  "HLVI"         = "#CC79A7",
+  "LLI"          = "#0072B2",
+  "LLII/III"     = "#009E73",
+  "LLIV"         = "#004488",
+  "Not Assigned" = "#4D4D4D"
+)
 
 # columns in IMG ProPortal metadata that are of interest for spatial analysis
 target_cols <- c(
@@ -35,11 +59,11 @@ target_cols <- c(
 
 # Create output folders if they do not exist
 dir.create("figures", showWarnings = FALSE)
-dir.create("derived",  showWarnings = FALSE)
+dir.create("data/derived",  showWarnings = FALSE)
 
 
 # load and preprocess metadata
-raw_file <- here::here("data", "img_proportal.tsv")
+raw_file <- here::here("inst", "extdata", "metadata.tsv")
 
 pro_genomes <- read_tsv(raw_file, col_names = TRUE)
 
@@ -75,7 +99,7 @@ samples_sf <- pro_genomes %>%
 world <- rnaturalearth::ne_countries(returnclass = "sf", scale = "medium")
 
 
-# produce world map with points coloured by phylum 
+# produce world map with points coloured by phylum
 p_static <- ggplot() +
   geom_sf(data = world, fill = "grey95", colour = "grey70", linewidth = 0.2) +
   geom_sf(data = samples_sf,
@@ -92,14 +116,16 @@ ggsave(paste0(out_base, ".png"), p_static,
         width = plot_w, height = plot_h, dpi = 300)
 ggsave(paste0(out_base, ".pdf"), p_static,
         width = plot_w, height = plot_h,
-        device = cairo_pdf)  
+        device = cairo_pdf)
+ggsave(paste0(out_base, ".svg"), p_static,
+        width = plot_w, height = plot_h)
 
 cat("\nGTDB phyla represented in map_phylum_static.png:\n")
 samples_sf %>%                               # sf object created earlier
   st_drop_geometry() %>%                     # keep data frame part only
   filter(!is.na(gtdb_phylum)) %>%            # drop missing values
   count(gtdb_phylum, sort = TRUE) %>%        # tally genomes per phylum
-  print(n = Inf)   
+  print(n = Inf)
 
 
 p_depth <- ggplot() +
@@ -114,13 +140,15 @@ p_depth <- ggplot() +
   theme_bw() +
   labs(title = "Sampling depth (bubble size & colour)")
 
-  # save depth map
-  out_base <- file.path("figures/map_depth_bubble")
-  ggsave(paste0(out_base, ".png"), p_depth,
-         width = plot_w, height = plot_h, dpi = 300)
-  ggsave(paste0(out_base, ".pdf"), p_depth,
-         width = plot_w, height = plot_h,
-         device = cairo_pdf)  
+# save depth map
+out_base <- file.path("figures/map_depth_bubble")
+ggsave(paste0(out_base, ".png"), p_depth,
+       width = plot_w, height = plot_h, dpi = 300)
+ggsave(paste0(out_base, ".pdf"), p_depth,
+       width = plot_w, height = plot_h,
+       device = cairo_pdf)
+ggsave(paste0(out_base, ".svg"), p_depth,
+       width = plot_w, height = plot_h)
 
 
 
@@ -134,7 +162,7 @@ is_categorical <- function(x, thr = 25) {
 
 
 dir.create("figures/metadata_maps", recursive = TRUE, showWarnings = FALSE)
-dir.create("derived",          recursive = TRUE, showWarnings = FALSE)
+dir.create("data/derived",          recursive = TRUE, showWarnings = FALSE)
 
 counts_list <- list()
 
@@ -148,7 +176,7 @@ for (var in env_vars) {
                   ifelse(categorical, "categorical", "continuous")))
 
   if (categorical) {
- 
+
     tbl <- df %>% st_drop_geometry() %>%
             count(key = .data[[var]], name = "n") %>%
             mutate(key = as.character(key),
@@ -157,9 +185,36 @@ for (var in env_vars) {
 
     leg_breaks <- tbl$key
     leg_labels <- paste0(tbl$key, " (", tbl$n, ")")
-    pal        <- setNames(hue_pal()(length(leg_breaks)), leg_breaks)
 
- 
+    # Palette override for clade and ecotype plots
+    if (var == "proportal_ecotype") {
+
+      # Extract HL/LL from more verbose labels
+      ec_codes <- str_extract(leg_breaks, "(HL|LL)")
+      pal <- ecotype_colours[ec_codes]
+      names(pal) <- leg_labels
+
+    } else if (var == "proportal_clade") {
+
+      pal <- clade_colours
+      pal <- pal[names(pal) %in% leg_breaks]
+
+    } else {
+      # Default behavior for the other variables
+      pal <- setNames(hue_pal()(length(leg_breaks)), leg_breaks)
+    }
+
+    # For viz purposes, making NA clades = "Not Assigned"
+    df <- df %>%
+      mutate(
+        proportal_clade = if_else(
+          is.na(proportal_clade),
+          "Not Assigned",
+          proportal_clade
+        )
+      )
+
+    # plotting factor
     df <- mutate(df, plot_var = factor(as.character(.data[[var]]),
                                        levels = leg_breaks,
                                        labels = leg_labels))
@@ -191,7 +246,7 @@ for (var in env_vars) {
     df$bin <- cut(df[[var]], breaks = brk, include.lowest = TRUE, right = FALSE)
 
     tbl <- df %>% st_drop_geometry() %>% count(key = bin, name = "n") %>%
-            mutate(key = as.character(key), variable = var, .before = 1)
+      mutate(key = as.character(key), variable = var, .before = 1)
     counts_list[[var]] <- tbl
 
     bin_levels <- levels(df$bin)
@@ -229,10 +284,13 @@ for (var in env_vars) {
 
   ggsave(paste0(out_base, ".pdf"), p,
          width = plot_w, height = plot_h,
-         device = cairo_pdf)  
+         device = cairo_pdf)
+
+  ggsave(paste0(out_base, ".svg"), p,
+         width = plot_w, height = plot_h, dpi = 300)
 }
 
 
 bind_rows(counts_list) %>%
   arrange(variable) %>%
-  write_tsv("derived/env_var_bin_counts.tsv")
+  write_tsv("data/derived/env_var_bin_counts.tsv")
