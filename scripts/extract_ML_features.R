@@ -1,9 +1,10 @@
-# Not sure what number script yet, still finalizing and will update later
+# 22_extract_ML_features.R
 
-# Purpose: Extract the sequences of the top features from the top-performing ML model and run in MolEvolvR
-# Step 1. Figure out which model was the highest performing.
-# LR PCA had the highest MCC for the ecotype prediction
-# RF PCA had the highest MCC for depth prediction
+# Purpose: Extract the sequences of the top features from ML models and run in MolEvolvR
+# Step 1. Choose models.
+# Ecotype LR and RF MCC scores were high across model permutations. Will take the
+# full feature spaces to avoid hiding any possible gene contributors.
+# RF PCA had the lowest error for depth prediction. Will use just RF PCA.
 
 # Step 2. Determine which pangenome file outputs are needed for mapping group/gene names to sequences
 
@@ -19,219 +20,230 @@
 # Combined Score = (Weight1 * Normalized Contribution) + (Weight2 * Normalized Frequency)
 # Initial weights were chosen (e.g., 0.5 for both metrics), but these could be adjusted based on domain knowledge or further analysis.
 
-# Ranking:Features were ranked in descending order based on their combined scores.
+# Ranking: Features were ranked in descending order based on their combined scores.
 # Selection: The top n features with the highest combined scores were selected as the most important features.
 
-# This is for ecotype LR PCA which was the best performing model by MCC for ecotype prediction
-# Since this is LR, take into account the signs of the features
-
-# Load necessary libraries
 suppressPackageStartupMessages({
   library(dplyr)
-  library(ggplot2)
-  library(jsonlite)
   library(readr)
   library(stringr)
   library(tibble)
-  library(tidyr)
   library(Biostrings)
   library(here)
 })
 
 # Adjustable parameters
-n_top_features      <- 50L   # number of top features to extract per group
-weight_contribution <- 0.5   # weight for normalized mean_abs_contribution
-weight_frequency    <- 0.5   # weight for normalized frequency
+n_top_features      <- 50L
+min_freq_fraction   <- 0.20
+weight_importance   <- 0.5
+weight_frequency    <- 0.5
 
 # Defining relative instead of absolute paths
 p <- function(...) here::here(...)
 
-plots_dir <- p("plots")
-dir.create(plots_dir, recursive = TRUE, showWarnings = FALSE)
+lr_dir   <- p("results", "ecotype", "lr_full")
+rf_dir   <- p("results", "ecotype", "rf_full")
+out_dir  <- p("results", "ecotype", "lr_rf_union")
 
-# Load the ML data
-contribution_df <- read.table(p("data", "best_pc_gene_contribution_summary.tsv"), header = TRUE, sep = "\t", colClasses = "character")
-frequency_df <- read.table(p("data", "best_pc_gene_frequency.tsv"), header = TRUE, sep = "\t", colClasses = "character")
+# Load pangenome data
+fasta_in <- p("data", "PanTA", "representative_clusters_prot.fasta")
 
-# Merge the two data frames on the 'Gene' column
-merged_df <- merge(contribution_df, frequency_df, by = "Gene") %>%
-  mutate(across(c(mean_signed_contribution, mean_abs_contribution, frequency), as.numeric))
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-# Separate features into positive (LL) and negative (HL) contributions
-positive_features <- merged_df %>% filter(mean_signed_contribution > 0)
-negative_features <- merged_df %>% filter(mean_signed_contribution < 0)
-
-# Normalize the 'mean_abs_contribution' and 'frequency' columns for each group
-normalize <- function(df) {
-  df %>%
-    mutate(
-      normalized_contribution = (mean_abs_contribution - min(mean_abs_contribution)) /
-                                (max(mean_abs_contribution) - min(mean_abs_contribution)),
-      normalized_frequency = (frequency - min(frequency)) /
-                             (max(frequency) - min(frequency))
-    )
+range01 <- function(x) {
+  r <- range(x, na.rm = TRUE)
+  if (diff(r) == 0) return(rep(0, length(x)))
+  (x - r[1]) / diff(r)
 }
 
-positive_features <- normalize(positive_features)
-negative_features <- normalize(negative_features)
+## Ecotype models
+# LR‑full feature processing
+lr_freq <- read_tsv(p(lr_dir, "vip_feature_frequency.tsv"), col_types = cols())
+lr_imp  <- read_tsv(p(lr_dir, "vip_features_signed_final_fit.tsv"), col_types = cols())
 
-# Compute the combined score (adjust weights as needed)
-positive_features <- positive_features %>%
-  mutate(combined_score = weight_contribution * normalized_contribution +
-                          weight_frequency * normalized_frequency)
+lr_df <- lr_freq %>%
+  inner_join(lr_imp, by = "Variable")
 
-negative_features <- negative_features %>%
-  mutate(combined_score = weight_contribution * normalized_contribution +
-                          weight_frequency * normalized_frequency)
+lr_min_freq <- ceiling(min_freq_fraction * max(lr_df$frequency))
 
-# Rank genes by the combined score within each group
-positive_features <- positive_features %>%
+lr_df <- lr_df %>%
+  filter(frequency >= lr_min_freq) %>%
+  mutate(
+    norm_importance = range01(Importance),
+    norm_frequency  = frequency / max(frequency),
+    combined_score  = weight_importance * norm_importance +
+      weight_frequency  * norm_frequency,
+    ecotype = case_when(
+      Direction < 0 ~ "HL",
+      Direction > 0 ~ "LL",
+      TRUE          ~ NA_character_
+    )
+  ) %>%
   arrange(desc(combined_score))
 
-negative_features <- negative_features %>%
+lr_top <- lr_df %>% slice_head(n = n_top_features)
+
+# RF‑full feature processing
+rf_freq <- read_tsv(p(rf_dir, "vip_feature_frequency.tsv"), col_types = cols())
+rf_imp  <- read_tsv(p(rf_dir, "vip_features_final_fit.tsv"), col_types = cols())
+
+rf_df <- rf_freq %>%
+  inner_join(rf_imp, by = "Variable")
+
+rf_min_freq <- ceiling(min_freq_fraction * max(rf_df$frequency))
+
+rf_df <- rf_df %>%
+  filter(frequency >= rf_min_freq) %>%
+  mutate(
+    norm_importance = range01(Importance),
+    norm_frequency  = frequency / max(frequency),
+    combined_score  = weight_importance * norm_importance +
+      weight_frequency  * norm_frequency
+  ) %>%
   arrange(desc(combined_score))
 
-# Select the top n features for each phenotype/ecotype
-top_positive_features <- head(positive_features, n_top_features)
-top_negative_features <- head(negative_features, n_top_features)
+rf_top <- rf_df %>% slice_head(n = n_top_features)
 
-# Save the top features to files
-write_tsv(top_positive_features, p("data", "ecotype_LR-PCA_top_LL_features.tsv"))
-write_tsv(top_negative_features, p("data", "ecotype_LR-PCA_top_HL_features.tsv"))
-
-# Print the top features for each phenotype/ecotype
-message("Top features for LL (positive contributions):")
-print(top_positive_features)
-
-message("Top features for HL (negative contributions):")
-print(top_negative_features)
-
-# Load the data if needed
-# top_positive_features <- read.table(p("data", "ecotype_LR-PCA_top_LL_features.tsv"), header = TRUE, sep = "\t")
-# top_negative_features <- read.table(p("data", "ecotype_LR-PCA_top_HL_features.tsv"), header = TRUE, sep = "\t")
-
-# Define a pastel color palette
-pastel_colors <- c("#FFB3BA", "#FFDFBA", "#FFFFBA", "#BAFFC9", "#BAE1FF")
-
-# Plot for top positive features
-plot_positive <- ggplot(top_positive_features, aes(x = reorder(Gene, combined_score), y = combined_score)) +
-  geom_bar(stat = "identity", fill = pastel_colors[4], color = "black", width = 0.7) +
-  coord_flip() +
-  labs(
-    title = "Top 50 Positive Features (LL)",
-    x = "Gene",
-    y = "Combined Score"
-  ) +
-  theme_minimal(base_size = 14) +
-  theme(axis.text.y = element_text(size = 10))
-
-# Plot for top negative features
-plot_negative <- ggplot(top_negative_features, aes(x = reorder(Gene, combined_score), y = combined_score)) +
-  geom_bar(stat = "identity", fill = pastel_colors[1], color = "black", width = 0.7) +
-  coord_flip() +
-  labs(
-    title = "Top 50 Negative Features (HL)",
-    x = "Gene",
-    y = "Combined Score"
-  ) +
-  theme_minimal(base_size = 14) +
-  theme(axis.text.y = element_text(size = 10))
-
-# Combine the datasets for a unified plot
-top_positive_features <- top_positive_features %>% mutate(Contribution = "Positive")
-top_negative_features <- top_negative_features %>% mutate(Contribution = "Negative")
-combined_features <- bind_rows(top_positive_features, top_negative_features)
-
-# Plot for combined features
-plot_combined <- ggplot(combined_features, aes(x = reorder(Gene, combined_score), y = combined_score, fill = Contribution)) +
-  geom_bar(stat = "identity", color = "black", width = 0.7) +
-  coord_flip() +
-  scale_fill_manual(values = c("Positive" = pastel_colors[4], "Negative" = pastel_colors[1])) +
-  labs(
-    title = "Top 50 Features (Positive and Negative)",
-    x = "Gene",
-    y = "Combined Score",
-    fill = "Contribution"
-  ) +
-  theme_minimal(base_size = 14) +
-  theme(axis.text.y = element_text(size = 10))
-
-# Save the plots
-ggsave(p("plots", "top_positive_features_plot.png"), plot = plot_positive, width = 8, height = 10, dpi = 300)
-ggsave(p("plots", "top_negative_features_plot.png"), plot = plot_negative, width = 8, height = 10, dpi = 300)
-ggsave(p("plots", "top_combined_features_plot.png"), plot = plot_combined, width = 10, height = 12, dpi = 300)
-
-# Print the plots
-print(plot_positive)
-print(plot_negative)
-print(plot_combined)
-
-# Instead of group names, use the annotated names from the gene_annotation.csv in the pangenome folder
-# Step 1: Parse the JSON file
-annotated_clusters <- fromJSON(gzfile(p("data", "annotated_clusters.json.gz")))
-
-# Step 2: Create a mapping table
-# Flatten the JSON structure to create a data frame with Gene and gene_id
-mapping_df <- annotated_clusters %>%
-  enframe(name = "Gene", value = "data") %>%
-  unnest_wider(data) %>%
-  unnest(gene_id) %>%
-  select(Gene, gene_id)
-
-# Step 3: Join the mapping with top_negative_features and top_positive_features
-top_negative_features <- top_negative_features %>%
-  left_join(mapping_df, by = "Gene")
-
-top_positive_features <- top_positive_features %>%
-  left_join(mapping_df, by = "Gene")
-
-# Step 4: Join with gene_annotation to enrich the data
-gene_annotation <- read_csv(p("data", "gene_annotation.csv.gz"), col_types = cols(.default = "c"))
-
-top_negative_features <- top_negative_features %>%
-  left_join(gene_annotation, by = "gene_id")
-
-top_positive_features <- top_positive_features %>%
-  left_join(gene_annotation, by = "gene_id")
-
-# Need to map features to their sequences so that I can submit to MolEvolvR
-# Load the FASTA file
-fasta_sequences <- readAAStringSet(gzfile(p("data", "representative_clusters_prot.fasta.gz")))
-
-# Step 1: Extract and clean gene_id from FASTA headers
-fasta_headers <- names(fasta_sequences)
-fasta_gene_ids <- sapply(fasta_headers, function(header) {
-  # Extract the second part of the header (gene_id) and remove trailing commas
-  str_trim(str_remove(strsplit(header, " ")[[1]][2], ","))
-})
-
-# Create a mapping of gene_id to full FASTA header
-fasta_mapping <- data.frame(
-  gene_id = fasta_gene_ids,
-  header = fasta_headers,
-  stringsAsFactors = FALSE
+# Save full-feature LR top genes with LR directionality
+lr_top_out <- p(out_dir, "lr_full_top50_features.tsv")
+write_tsv(
+  lr_top %>%
+    select(
+      Variable,
+      ecotype,
+      frequency,
+      Importance,
+      combined_score
+    ),
+  lr_top_out
 )
 
-# Step 2: Filter sequences for top positive features
-# Ensure gene_id in top_positive_features matches the extracted gene_id
-positive_gene_ids <- top_positive_features$gene_id
+message("Saved LR_full top 50 features: ", lr_top_out)
 
-# Find matching sequences
-matching_positive_indices <- which(fasta_mapping$gene_id %in% positive_gene_ids)
-positive_fasta <- fasta_sequences[matching_positive_indices]
+# Save full-feature RF top genes
+rf_top_out <- p(out_dir, "rf_full_top50_features.tsv")
+write_tsv(
+  rf_top %>%
+    select(
+      Variable,
+      frequency,
+      Importance,
+      combined_score
+    ),
+  rf_top_out
+)
 
-# Write the sequences to a FASTA file
-writeXStringSet(positive_fasta, filepath = p("data", "top_positive_features.fasta"))
+message("Saved RF_full top 50 features: ", rf_top_out)
 
-# Step 3: Repeat for top negative features
-negative_gene_ids <- top_negative_features$gene_id
-matching_negative_indices <- which(fasta_mapping$gene_id %in% negative_gene_ids)
-negative_fasta <- fasta_sequences[matching_negative_indices]
+# The LR–RF overlap set (assuming these are reliable signal to show up in both)
+overlap_vars <- intersect(lr_top$Variable, rf_top$Variable)
 
-# Write the sequences to a FASTA file
-writeXStringSet(negative_fasta, filepath = p("data", "top_negative_features.fasta"))
+overlap_df <- lr_top %>%
+  filter(Variable %in% overlap_vars) %>%
+  select(
+    Variable,
+    ecotype,
+    lr_frequency        = frequency,
+    lr_importance       = Importance,
+    lr_combined_score   = combined_score
+  ) %>%
+  left_join(
+    rf_top %>%
+      select(
+        Variable,
+        rf_frequency      = frequency,
+        rf_importance     = Importance,
+        rf_combined_score = combined_score
+      ),
+    by = "Variable"
+  ) %>%
+  arrange(desc(lr_combined_score))
 
-# Print a message
-message("FASTA files for top positive and negative features have been created.")
+overlap_tsv <- p(out_dir, "lr_rf_overlap_top50.tsv")
+write_tsv(overlap_df, overlap_tsv)
 
+message("Saved LR–RF overlap table: ", overlap_tsv)
+
+## RF PCA showed the lowest RMSE among PCA-based depth models
+## Overall performance was modest; analysis included for completeness
+# Load gene-level frequency within PC1
+rf_pca_freq <- read_tsv(
+  p("results", "depth_regression", "rf_pca", "best_pc_gene_frequency.tsv"),
+  col_types = cols()
+)
+
+# Keep only PC1-associated genes
+rf_pca_genes <- rf_pca_freq %>%
+  filter(best_pc == "PC1") %>%
+  arrange(desc(frequency)) %>%
+  slice_head(n = n_top_features)
+
+# Save table
+rf_pca_out <- p("results", "depth_regression", "rf_pca", "rf_pca_top50_pc1_genes.tsv")
+write_tsv(rf_pca_genes, rf_pca_out)
+
+message("Saved RF_PCA top PC1 genes for depth prediction.")
+
+# FASTA extraction for MolEvolvR (ecotype)
+aa <- readAAStringSet(fasta_in)
+aa_names <- names(aa)
+
+fasta_ids <- str_extract(aa_names, "^[^\\s]+")
+
+fasta_map <- tibble(
+  Variable = fasta_ids,
+  header   = aa_names
+)
+
+keep_headers <- fasta_map %>%
+  filter(Variable %in% overlap_vars) %>%
+  pull(header)
+
+aa_out <- aa[match(keep_headers, names(aa))]
+
+fasta_out <- p(out_dir, "lr_rf_overlap_top50.fasta")
+writeXStringSet(aa_out, fasta_out)
+
+message("Saved FASTA for MolEvolvR: ", fasta_out)
+
+# Extract FASTA for LR-full top features
+lr_fasta_headers <- fasta_map %>%
+  filter(Variable %in% lr_top$Variable) %>%
+  pull(header)
+
+lr_fasta <- aa[match(lr_fasta_headers, names(aa))]
+writeXStringSet(
+  lr_fasta,
+  p(out_dir, "lr_full_top50_features.fasta")
+)
+
+message("Saved FASTA for LR_full top features.")
+
+
+# Extract FASTA for RF-full top features
+rf_fasta_headers <- fasta_map %>%
+  filter(Variable %in% rf_top$Variable) %>%
+  pull(header)
+
+rf_fasta <- aa[match(rf_fasta_headers, names(aa))]
+writeXStringSet(
+  rf_fasta,
+  p(out_dir, "rf_full_top50_features.fasta")
+)
+
+message("Saved FASTA for RF_full top features.")
+
+# Extract FASTA for RF PCA top PC1 genes
+rf_pca_fasta_headers <- fasta_map %>%
+  filter(Variable %in% rf_pca_genes$Gene) %>%
+  pull(header)
+
+rf_pca_fasta <- aa[match(rf_pca_fasta_headers, names(aa))]
+
+writeXStringSet(
+  rf_pca_fasta,
+  filepath = p("results", "depth_regression", "rf_pca", "rf_pca_top50_pc1_genes.fasta")
+)
+
+message("Saved FASTA for RF_PCA PC1 genes.")
 # Submit the fasta files to MolEvolvR
