@@ -3,22 +3,21 @@
 # Code to intake and preprocess IMG ProPortal metadata, and produce maps of
 # genome sampling locations coloured by various attributes.
 
-pkg <- function(x){
-  if (!requireNamespace(x, quietly = TRUE)) {
-    install.packages(x, repos = "https://cloud.r-project.org/")
-  }
-  suppressPackageStartupMessages(library(x, character.only = TRUE))
-}
-
-core_pkgs <- c("tidyverse", "sf", "rnaturalearth", "rnaturalearthdata",
-               "gganimate", "leaflet", "viridis", "lubridate", "here")
-invisible(lapply(core_pkgs, pkg))
-
 suppressPackageStartupMessages({
-  library(scales)
+  library(dplyr)
+  library(ggplot2)
+  library(readr)
   library(stringr)
   library(forcats)
+  library(tidyr)
+  library(purrr)
+  library(scales)
+  library(sf)
+  library(rnaturalearth)
+  library(rnaturalearthdata)
+  library(viridis)
   library(svglite)
+  library(here)
 })
 
 # for plotting
@@ -57,13 +56,19 @@ target_cols <- c(
   "cultured", "uncultured_type", "ncbi_bioproject_accession", "ncbi_biosample_accession", "ncbi_genbank_id", "ncbi_assembly_accession", "genbank_anomalous_assembly", "proportal_clade", "proportal_ecotype", "culture_type", "type_strain", "gram_staining"
 )
 
-# Create output folders if they do not exist
-dir.create("figures", showWarnings = FALSE)
-dir.create("data/derived",  showWarnings = FALSE)
+# Paths
+p <- function(...) here::here(...)
 
+figures_dir      <- p("spatial_analysis", "figures")
+metadata_maps_dir <- p("spatial_analysis", "figures", "metadata_maps")
+derived_dir      <- p("spatial_analysis", "derived")
+
+dir.create(figures_dir,       recursive = TRUE, showWarnings = FALSE)
+dir.create(metadata_maps_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(derived_dir,       recursive = TRUE, showWarnings = FALSE)
 
 # load and preprocess metadata
-raw_file <- here::here("inst", "extdata", "metadata.tsv")
+raw_file <- p("data", "metadata.tsv")
 
 pro_genomes <- read_tsv(raw_file, col_names = TRUE)
 
@@ -111,7 +116,7 @@ p_static <- ggplot() +
   labs(colour = "GTDB phylum",
        title  = "Global distribution of ProPortal genomes")
 
-out_base <- file.path("figures/map_phylum_static")
+out_base <- p("spatial_analysis", "figures", "map_phylum_static")
 ggsave(paste0(out_base, ".png"), p_static,
         width = plot_w, height = plot_h, dpi = 300)
 ggsave(paste0(out_base, ".pdf"), p_static,
@@ -120,7 +125,7 @@ ggsave(paste0(out_base, ".pdf"), p_static,
 ggsave(paste0(out_base, ".svg"), p_static,
         width = plot_w, height = plot_h)
 
-cat("\nGTDB phyla represented in map_phylum_static.png:\n")
+message("\nGTDB phyla represented in map_phylum_static.png:")
 samples_sf %>%                               # sf object created earlier
   st_drop_geometry() %>%                     # keep data frame part only
   filter(!is.na(gtdb_phylum)) %>%            # drop missing values
@@ -141,7 +146,7 @@ p_depth <- ggplot() +
   labs(title = "Sampling depth (bubble size & colour)")
 
 # save depth map
-out_base <- file.path("figures/map_depth_bubble")
+out_base <- p("spatial_analysis", "figures", "map_depth_bubble")
 ggsave(paste0(out_base, ".png"), p_depth,
        width = plot_w, height = plot_h, dpi = 300)
 ggsave(paste0(out_base, ".pdf"), p_depth,
@@ -161,8 +166,6 @@ is_categorical <- function(x, thr = 25) {
 }
 
 
-dir.create("figures/metadata_maps", recursive = TRUE, showWarnings = FALSE)
-dir.create("data/derived",          recursive = TRUE, showWarnings = FALSE)
 
 counts_list <- list()
 
@@ -278,7 +281,7 @@ for (var in env_vars) {
   }
 
 
-  out_base <- file.path("figures/metadata_maps", var)
+  out_base <- p("spatial_analysis", "figures", "metadata_maps", var)
   ggsave(paste0(out_base, ".png"), p,
          width = plot_w, height = plot_h, dpi = 300)
 
@@ -293,4 +296,4 @@ for (var in env_vars) {
 
 bind_rows(counts_list) %>%
   arrange(variable) %>%
-  write_tsv("data/derived/env_var_bin_counts.tsv")
+  write_tsv(p("spatial_analysis", "derived", "env_var_bin_counts.tsv"))
