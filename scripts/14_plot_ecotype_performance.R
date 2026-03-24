@@ -34,7 +34,6 @@ suppressPackageStartupMessages({
 # Bar geometry
 dodge_width <- 0.7   # spacing between model bars inside each Feature_Space group
 bar_width   <- 0.6   # how thick each bar is
-cap_width   <- 0.20  # how wide the error bar caps are
 
 # Shuffled model/permuted lines
 perm_lwd_mean <- 0.35  # stroke thickness for perm mean
