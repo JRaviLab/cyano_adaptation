@@ -286,8 +286,67 @@ gff_paths <- manifest %>%
 out_gff_list <- p(processed_dir, "combined_gff_paths.txt")
 write_lines(gff_paths, out_gff_list)
 
+# Clade-specific PanTA input lists
+
+# Require ProPortal clade metadata
+if (!("Proportal Clade" %in% colnames(metadata2))) {
+  stop("metadata_with_busco.tsv must contain 'Proportal Clade' to build clade-specific pangenomes.")
+}
+
+# Normalize clade labels
+metadata2 <- metadata2 %>%
+  mutate(
+    proportal_clade = case_when(
+      `Proportal Clade` %in% c("unassigned", NA) ~ "Not_Assigned",
+      TRUE ~ gsub("[^A-Za-z0-9]+", "_", as.character(`Proportal Clade`))
+    )
+  )
+
+# Only genomes eligible for PanTA (BUSCO >= 25)
+eligible <- metadata2 %>%
+  filter(BUSCO_completeness >= 25) %>%
+  select(accession, proportal_clade)
+
+# Join to stitched GFFs
+clade_gffs <- manifest %>%
+  select(accession, stitched_gff_path) %>%
+  inner_join(eligible, by = "accession")
+
+# Write one GFF list per clade
+clade_lists <- clade_gffs %>%
+  group_by(proportal_clade) %>%
+  summarise(
+    n_genomes = n(),
+    gff_paths = list(stitched_gff_path),
+    .groups = "drop"
+  )
+
+min_genomes <- 3
+
+for (i in seq_len(nrow(clade_lists))) {
+  
+  clade <- clade_lists$proportal_clade[i]
+  gffs  <- unlist(clade_lists$gff_paths[i])
+  n     <- clade_lists$n_genomes[i]
+  
+  if (n < min_genomes) {
+    message("Skipping clade ", clade, ": only ", n, " genomes (min = ", min_genomes, ")")
+    next
+  }
+  
+  out_file <- p(
+    processed_dir,
+    paste0("combined_gff_paths_clade_", clade, ".txt")
+  )
+  
+  write_lines(gffs, out_file)
+  
+  message("Wrote clade PanTA GFF list (n=", n, "): ", out_file)
+}
+
 message("Pangenome prep completed.")
 message("Wrote metadata with BUSCO to ", out_meta_busco)
 message("Wrote train IDs to ", p(processed_dir, "train_ids.txt"))
 message("Wrote test IDs to ", p(processed_dir, "test_ids.txt"))
 message("Wrote PanTA GFF list to ", out_gff_list)
+

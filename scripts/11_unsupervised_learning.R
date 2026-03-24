@@ -123,6 +123,28 @@ if (nrow(bad_eco) > 0) {
   stop("Some rows could not be mapped to HL/LL ecotype. Wrote: data/processed/bad_ecotype_rows_unsupervised.tsv")
 }
 
+# Normalize ProPortal clade (e.g., ecotype subtypes like HLII)
+metadata <- metadata %>%
+  mutate(
+    proportal_clade = case_when(
+      `Proportal Clade` %in% c("unassigned", NA) ~ "Not Assigned",
+      TRUE                                       ~ as.character(`Proportal Clade`)
+    )
+  )
+
+# Clade palette 
+proportal_clade_cols <- c(
+  "HLI"          = "#D55E00",
+  "HLII"         = "#E69F00",
+  "HLVI"         = "#CC79A7",
+  "LLI"          = "#0072B2",
+  "LLII/III"     = "#009E73",
+  "LLIV"         = "#004488",
+  "Not Assigned" = "#4D4D4D"
+)
+
+table(metadata$proportal_clade, useNA = "ifany")
+
 # UMAP helper
 make_umap_df <- function(df_merged, gene_cols, seed, scope_label) {
   gene_mat <- df_merged %>%
@@ -142,7 +164,10 @@ make_umap_df <- function(df_merged, gene_cols, seed, scope_label) {
   
   as_tibble(um, .name_repair = "minimal") %>%
     setNames(c("UMAP1", "UMAP2")) %>%
-    bind_cols(df_merged %>% select(accession, ecotype, depth_m, BUSCO_completeness)) %>%
+    bind_cols(
+      df_merged %>%
+        select(accession, ecotype, proportal_clade, depth_m, BUSCO_completeness)
+    ) %>%
     mutate(
       scope       = scope_label,
       depth_value = suppressWarnings(as.numeric(depth_m)),
@@ -173,6 +198,20 @@ save_umap_plots <- function(umap_df, scope_label, out_dir) {
     labs(color = "BUSCO completeness\n(%)", title = paste0("Data: ", scope_label)) +
     theme_minimal()
   save_all(p_bus, p(out_dir, paste0("umap_", scope_label, "_busco")))
+  
+  # ProPortal clade overlay (only if present)
+  if ("proportal_clade" %in% colnames(umap_df)) {
+    p_clade <- ggplot(umap_df, aes(UMAP1, UMAP2, color = proportal_clade)) +
+      geom_point(alpha = 0.75, size = 1.8) +
+      scale_color_manual(values = proportal_clade_cols, drop = FALSE) +
+      labs(color = "Ecotype clade", title = paste0("Data: ", scope_label)) +
+      theme_minimal()
+    
+    save_all(
+      p_clade,
+      p(out_dir, paste0("umap_", scope_label, "_proportal_clade"))
+    )
+  }
 }
 
 # Full feature space UMAPs
