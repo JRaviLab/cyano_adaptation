@@ -24,6 +24,7 @@
 
 # This is for ecotype LR PCA which was the best performing model by MCC for ecotype prediction
 # Since this is LR, take into account the signs of the features
+
 # Load necessary libraries
 suppressPackageStartupMessages({
   library(dplyr)
@@ -53,7 +54,8 @@ contribution_df <- read.table(p("data", "best_pc_gene_contribution_summary.tsv")
 frequency_df <- read.table(p("data", "best_pc_gene_frequency.tsv"), header = TRUE, sep = "\t", colClasses = "character")
 
 # Merge the two data frames on the 'Gene' column
-merged_df <- merge(contribution_df, frequency_df, by = "Gene")
+merged_df <- merge(contribution_df, frequency_df, by = "Gene") %>%
+  mutate(across(c(mean_signed_contribution, mean_abs_contribution, frequency), as.numeric))
 
 # Separate features into positive (LL) and negative (HL) contributions
 positive_features <- merged_df %>% filter(mean_signed_contribution > 0)
@@ -184,7 +186,7 @@ top_positive_features <- top_positive_features %>%
   left_join(mapping_df, by = "Gene")
 
 # Step 4: Join with gene_annotation to enrich the data
-gene_annotation <- read.csv(gzfile(p("data", "gene_annotation.csv.gz")), header = TRUE)
+gene_annotation <- read_csv(p("data", "gene_annotation.csv.gz"), col_types = cols(.default = "c"))
 
 top_negative_features <- top_negative_features %>%
   left_join(gene_annotation, by = "gene_id")
