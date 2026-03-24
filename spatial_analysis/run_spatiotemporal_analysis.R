@@ -221,6 +221,18 @@ for (var in env_vars) {
     df <- mutate(df, plot_var = factor(as.character(.data[[var]]),
                                        levels = leg_breaks,
                                        labels = leg_labels))
+                                       
+                                           set.seed(96344)
+    
+    coords <- st_coordinates(df)
+    
+    df <- df %>%
+      st_drop_geometry() %>%
+      mutate(
+        lon_jit = coords[, 1] + runif(n(), -1, 1),
+        lat_jit = coords[, 2] + runif(n(), -1, 1)
+      ) %>%
+      st_as_sf(coords = c("lon_jit", "lat_jit"), crs = 4326)
 
     p <- ggplot() +
       geom_sf(data = world, fill = "grey93", colour = "grey70", linewidth = 0.25) +
