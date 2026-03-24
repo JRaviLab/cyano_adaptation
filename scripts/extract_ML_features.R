@@ -25,15 +25,32 @@
 # This is for ecotype LR PCA which was the best performing model by MCC for ecotype prediction
 # Since this is LR, take into account the signs of the features
 # Load necessary libraries
-library(dplyr)
-library(ggplot2)
-library(jsonlite)
-library(tidyverse)
-library(Biostrings)
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(ggplot2)
+  library(jsonlite)
+  library(readr)
+  library(stringr)
+  library(tibble)
+  library(tidyr)
+  library(Biostrings)
+  library(here)
+})
+
+# Adjustable parameters
+n_top_features      <- 50L   # number of top features to extract per group
+weight_contribution <- 0.5   # weight for normalized mean_abs_contribution
+weight_frequency    <- 0.5   # weight for normalized frequency
+
+# Defining relative instead of absolute paths
+p <- function(...) here::here(...)
+
+plots_dir <- p("plots")
+dir.create(plots_dir, recursive = TRUE, showWarnings = FALSE)
 
 # Load the ML data
-contribution_df <- read.table("/data/best_pc_gene_contribution_summary.tsv", header = TRUE, sep = "\t")
-frequency_df <- read.table("/data/best_pc_gene_frequency.tsv", header = TRUE, sep = "\t")
+contribution_df <- read.table(p("data", "best_pc_gene_contribution_summary.tsv"), header = TRUE, sep = "\t", colClasses = "character")
+frequency_df <- read.table(p("data", "best_pc_gene_frequency.tsv"), header = TRUE, sep = "\t", colClasses = "character")
 
 # Merge the two data frames on the 'Gene' column
 merged_df <- merge(contribution_df, frequency_df, by = "Gene")
@@ -46,9 +63,9 @@ negative_features <- merged_df %>% filter(mean_signed_contribution < 0)
 normalize <- function(df) {
   df %>%
     mutate(
-      normalized_contribution = (mean_abs_contribution - min(mean_abs_contribution)) / 
+      normalized_contribution = (mean_abs_contribution - min(mean_abs_contribution)) /
                                 (max(mean_abs_contribution) - min(mean_abs_contribution)),
-      normalized_frequency = (frequency - min(frequency)) / 
+      normalized_frequency = (frequency - min(frequency)) /
                              (max(frequency) - min(frequency))
     )
 }
@@ -57,9 +74,6 @@ positive_features <- normalize(positive_features)
 negative_features <- normalize(negative_features)
 
 # Compute the combined score (adjust weights as needed)
-weight_contribution <- 0.5
-weight_frequency <- 0.5
-
 positive_features <- positive_features %>%
   mutate(combined_score = weight_contribution * normalized_contribution +
                           weight_frequency * normalized_frequency)
@@ -76,24 +90,23 @@ negative_features <- negative_features %>%
   arrange(desc(combined_score))
 
 # Select the top n features for each phenotype/ecotype
-n <- 50  # Change this to your desired number of features
-top_positive_features <- head(positive_features, n)
-top_negative_features <- head(negative_features, n)
+top_positive_features <- head(positive_features, n_top_features)
+top_negative_features <- head(negative_features, n_top_features)
 
-# Save the top features to files 
-write.table(top_positive_features, "/data/ecotype_LR-PCA_top_LL_features.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
-write.table(top_negative_features, "/data/ecotype_LR-PCA_top_HL_features.tsv", sep = "\t", row.names = FALSE, quote = FALSE)
+# Save the top features to files
+write_tsv(top_positive_features, p("data", "ecotype_LR-PCA_top_LL_features.tsv"))
+write_tsv(top_negative_features, p("data", "ecotype_LR-PCA_top_HL_features.tsv"))
 
 # Print the top features for each phenotype/ecotype
-print("Top features for LL (positive contributions):")
+message("Top features for LL (positive contributions):")
 print(top_positive_features)
 
-print("Top features for HL (negative contributions):")
+message("Top features for HL (negative contributions):")
 print(top_negative_features)
 
 # Load the data if needed
-# top_positive_features <- read.table("/data/ecotype_LR-PCA_top_LL_features.tsv", header = TRUE, sep = "\t")
-# top_negative_features <- read.table("/data/ecotype_LR-PCA_top_HL_features.tsv", header = TRUE, sep = "\t")
+# top_positive_features <- read.table(p("data", "ecotype_LR-PCA_top_LL_features.tsv"), header = TRUE, sep = "\t")
+# top_negative_features <- read.table(p("data", "ecotype_LR-PCA_top_HL_features.tsv"), header = TRUE, sep = "\t")
 
 # Define a pastel color palette
 pastel_colors <- c("#FFB3BA", "#FFDFBA", "#FFFFBA", "#BAFFC9", "#BAE1FF")
@@ -142,18 +155,18 @@ plot_combined <- ggplot(combined_features, aes(x = reorder(Gene, combined_score)
   theme(axis.text.y = element_text(size = 10))
 
 # Save the plots
-ggsave("/results/top_positive_features_plot.png", plot = plot_positive, width = 8, height = 10, dpi = 300)
-ggsave("/results/top_negative_features_plot.png", plot = plot_negative, width = 8, height = 10, dpi = 300)
-ggsave("/results/top_combined_features_plot.png", plot = plot_combined, width = 10, height = 12, dpi = 300)
+ggsave(p("plots", "top_positive_features_plot.png"), plot = plot_positive, width = 8, height = 10, dpi = 300)
+ggsave(p("plots", "top_negative_features_plot.png"), plot = plot_negative, width = 8, height = 10, dpi = 300)
+ggsave(p("plots", "top_combined_features_plot.png"), plot = plot_combined, width = 10, height = 12, dpi = 300)
 
 # Print the plots
 print(plot_positive)
 print(plot_negative)
 print(plot_combined)
 
-# Instead of group names, use the annotated names from the gene_annotation.csv in the pangenome folder 
+# Instead of group names, use the annotated names from the gene_annotation.csv in the pangenome folder
 # Step 1: Parse the JSON file
-annotated_clusters <- fromJSON(gzfile(("/data/annotated_clusters.json.gz"))
+annotated_clusters <- fromJSON(gzfile(p("data", "annotated_clusters.json.gz")))
 
 # Step 2: Create a mapping table
 # Flatten the JSON structure to create a data frame with Gene and gene_id
@@ -171,7 +184,7 @@ top_positive_features <- top_positive_features %>%
   left_join(mapping_df, by = "Gene")
 
 # Step 4: Join with gene_annotation to enrich the data
-gene_annotation <- read.csv(gzfile("/data/gene_annotation.csv.gz", header = TRUE))
+gene_annotation <- read.csv(gzfile(p("data", "gene_annotation.csv.gz")), header = TRUE)
 
 top_negative_features <- top_negative_features %>%
   left_join(gene_annotation, by = "gene_id")
@@ -181,7 +194,7 @@ top_positive_features <- top_positive_features %>%
 
 # Need to map features to their sequences so that I can submit to MolEvolvR
 # Load the FASTA file
-fasta_sequences <- readAAStringSet(gzfile("/data/representative_clusters_prot.fasta.gz"))
+fasta_sequences <- readAAStringSet(gzfile(p("data", "representative_clusters_prot.fasta.gz")))
 
 # Step 1: Extract and clean gene_id from FASTA headers
 fasta_headers <- names(fasta_sequences)
@@ -206,7 +219,7 @@ matching_positive_indices <- which(fasta_mapping$gene_id %in% positive_gene_ids)
 positive_fasta <- fasta_sequences[matching_positive_indices]
 
 # Write the sequences to a FASTA file
-writeXStringSet(positive_fasta, filepath = "/data/top_positive_features.fasta")
+writeXStringSet(positive_fasta, filepath = p("data", "top_positive_features.fasta"))
 
 # Step 3: Repeat for top negative features
 negative_gene_ids <- top_negative_features$gene_id
@@ -214,10 +227,9 @@ matching_negative_indices <- which(fasta_mapping$gene_id %in% negative_gene_ids)
 negative_fasta <- fasta_sequences[matching_negative_indices]
 
 # Write the sequences to a FASTA file
-writeXStringSet(negative_fasta, filepath = "/data/top_negative_features.fasta")
+writeXStringSet(negative_fasta, filepath = p("data", "top_negative_features.fasta"))
 
 # Print a message
-cat("FASTA files for top positive and negative features have been created.\n")
+message("FASTA files for top positive and negative features have been created.")
 
 # Submit the fasta files to MolEvolvR
-
