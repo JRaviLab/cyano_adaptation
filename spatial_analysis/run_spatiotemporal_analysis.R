@@ -70,7 +70,7 @@ dir.create(derived_dir,       recursive = TRUE, showWarnings = FALSE)
 # load and preprocess metadata
 raw_file <- p("data", "metadata.tsv")
 
-pro_genomes <- read_tsv(raw_file, col_names = TRUE)
+pro_genomes <- read_tsv(raw_file, col_names = TRUE, show_col_types = FALSE)
 
 clean_colnames <- function(x){
   x %>%
@@ -234,7 +234,7 @@ for (var in env_vars) {
       ) %>%
       st_as_sf(coords = c("lon_jit", "lat_jit"), crs = 4326)
 
-    p <- ggplot() +
+    plot_out <- ggplot() +
       geom_sf(data = world, fill = "grey93", colour = "grey70", linewidth = 0.25) +
       geom_sf(data = df, aes(colour = plot_var), size = pt_size_cat, alpha = 0.85) +
       coord_sf(expand = FALSE) +
@@ -271,7 +271,7 @@ for (var in env_vars) {
     # plotting factor
     df$plot_var <- factor(df$bin, levels = bin_levels, labels = bin_labels)
 
-    p <- ggplot() +
+    plot_out <- ggplot() +
       geom_sf(data = world, fill = "grey93", colour = "grey70", linewidth = 0.25) +
       geom_sf(data = df, aes(colour = plot_var), size = pt_size_cont, alpha = 0.85) +
       coord_sf(expand = FALSE) +
@@ -294,14 +294,14 @@ for (var in env_vars) {
 
 
   out_base <- p("spatial_analysis", "figures", "metadata_maps", var)
-  ggsave(paste0(out_base, ".png"), p,
+  ggsave(paste0(out_base, ".png"), plot_out,
          width = plot_w, height = plot_h, dpi = 300)
 
-  ggsave(paste0(out_base, ".pdf"), p,
+  ggsave(paste0(out_base, ".pdf"), plot_out,
          width = plot_w, height = plot_h,
          device = cairo_pdf)
 
-  ggsave(paste0(out_base, ".svg"), p,
+  ggsave(paste0(out_base, ".svg"), plot_out,
          width = plot_w, height = plot_h, dpi = 300)
 }
 
