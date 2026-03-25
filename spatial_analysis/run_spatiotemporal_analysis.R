@@ -68,7 +68,7 @@ dir.create(metadata_maps_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(derived_dir,       recursive = TRUE, showWarnings = FALSE)
 
 # load and preprocess metadata
-raw_file <- p("data", "metadata.tsv")
+raw_file <- p("inst", "extdata", "metadata.tsv")
 
 pro_genomes <- read_tsv(raw_file, col_names = TRUE, show_col_types = FALSE)
 
