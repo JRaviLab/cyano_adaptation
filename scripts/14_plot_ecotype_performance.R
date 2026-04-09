@@ -1,10 +1,9 @@
 # 14_plot_ecotype_performance.R
 # Purpose:
 #   Plot predictive performance of the ecotype models (MCC).
-#   Produces bar plots of ecotype models by Matthews correlation coefficient (mean +/- SD),
-#   label shuffled model MCC, and a combined plot with "real" model performance
-#   and the label shuffled mean (solid) and SD (dashed) lines to provide comparison
-#   against a randomized model.
+#   Produces boxplots of per-resample ecotype MCC values for real models,
+#   label-shuffled models, and a combined plot comparing real vs shuffled
+#   model performance distributions as a reference against randomized labels.
 #
 # Inputs (from 09_ecotype_supervised_learning.R):
 #   Real labels (Non-permuted):
@@ -13,9 +12,9 @@
 #     results/ecotype_perm_per_repeat/<model>_<feature>/test_metrics_by_resample_all_repeats.tsv
 #
 # Outputs:
-#   plots/ecotype_mcc_barplot_real.(png, pdf, svg)
-#   plots/ecotype_mcc_barplot_perm.(png, pdf, svg)
-#   plots/ecotype_mcc_barplot_real_with_perm_reference.(png, pdf, svg)
+#   plots/ecotype_mcc_boxplot_real.(png, pdf, svg)
+#   plots/ecotype_mcc_boxplot_perm.(png, pdf, svg)
+#   plots/ecotype_mcc_boxplot_real_vs_perm.(png, pdf, svg)
 #   + the TSVs with the data used for each plot
 
 suppressPackageStartupMessages({
@@ -34,10 +33,6 @@ suppressPackageStartupMessages({
 # Bar geometry
 dodge_width <- 0.7   # spacing between model bars inside each Feature_Space group
 bar_width   <- 0.6   # how thick each bar is
-
-# Shuffled model/permuted lines
-perm_lwd_mean <- 0.35  # stroke thickness for perm mean
-perm_lwd_sd   <- 0.25  # stroke thickness for perm +/- SD
 
 # Set repo paths via here()
 p <- function(...) here::here(...)
@@ -64,57 +59,26 @@ format_mcc_df <- function(df) {
     mutate(
       Feature_Space = factor(Feature_Space, levels = feature_levels),
       Model         = factor(Model, levels = c("Random forest", "Logistic regression"))
-    ) %>%
-    arrange(Feature_Space, Model)
-}
-
-# Function for reading in resample summaries
-read_ecotype_resample_summary <- function(root_dir, model, feature) {
-  path <- p(root_dir, paste0(model, "_", feature), "test_metrics_by_resample_all_repeats.tsv")
-  if (!file.exists(path)) return(NULL)
-  df <- tryCatch(readr::read_tsv(path, show_col_types = FALSE), error = function(e) NULL)
-  if (is.null(df) || !all(c(".metric", "mean", "sd", "n") %in% colnames(df))) return(NULL)
-  df %>%
-    dplyr::filter(.metric == "mcc") %>%
-    dplyr::transmute(
-      Model         = model_map[[model]],
-      Feature_Space = to_FSpace(feature),
-      Mean_MCC      = as.numeric(mean),
-      SD_MCC        = as.numeric(sd),
-      n             = as.integer(n),
-      source_path   = path
     )
 }
 
-# Function for reading in per-resample MCC values
-# Filter to .metric == "mcc" and take MCC from .estimate.
-read_ecotype_resample_values <- function(root_dir, model, feature) {
-  path <- p(root_dir, paste0(model, "_", feature), "test_metrics_by_resample.tsv")
-  if (!file.exists(path)) return(NULL)
-  df <- tryCatch(readr::read_tsv(path, show_col_types = FALSE), error = function(e) NULL)
-  if (is.null(df)) return(NULL)
-  if (!all(c(".metric", ".estimate", "resample_id") %in% names(df))) return(NULL)
-  
-  df %>%
-    dplyr::filter(.metric == "mcc") %>%
-    dplyr::transmute(
-      Model         = model_map[[model]],
-      Feature_Space = to_FSpace(feature),
-      MCC           = as.numeric(.estimate),
-      resample_id   = as.character(resample_id),
-      source_path   = path
-    )
-}
+empty_mcc_tbl <- tibble(
+  Model = character(),
+  Feature_Space = character(),
+  MCC = numeric(),
+  resample_id = character(),
+  source_path = character()
+)
+
+clamp_mcc <- function(x) pmin(pmax(x, -1), 1)
 
 # Function for reading in per-resample MCC values (real, single run)
 # Filter to .metric == "mcc" and take MCC from .estimate.
 read_ecotype_resample_values_real <- function(root_dir, model, feature) {
-  empty <- tibble(Model=character(), Feature_Space=character(), MCC=numeric(),
-                  resample_id=character(), source_path=character())
   path <- p(root_dir, paste0(model, "_", feature), "test_metrics_by_resample.tsv")
-  if (!file.exists(path)) return(empty)
-  df <- tryCatch(readr::read_tsv(path, show_col_types = FALSE), error = function(e) empty)
-  if (nrow(df) == 0 || !all(c(".metric", ".estimate", "resample_id") %in% names(df))) return(empty)
+  if (!file.exists(path)) return(empty_mcc_tbl)
+  df <- tryCatch(readr::read_tsv(path, show_col_types = FALSE), error = function(e) empty_mcc_tbl)
+  if (nrow(df) == 0 || !all(c(".metric", ".estimate", "resample_id") %in% names(df))) return(empty_mcc_tbl)
   
   df %>%
     dplyr::filter(.metric == "mcc") %>%
@@ -130,17 +94,13 @@ read_ecotype_resample_values_real <- function(root_dir, model, feature) {
 # Function for reading in per-resample MCC values (PERMUTED per-repeat, combined)
 # Filter to .metric == "mcc" and take MCC from .estimate.
 read_ecotype_resample_values_perm_perrepeat <- function(root_dir, model, feature) {
-  empty <- tibble(Model=character(), Feature_Space=character(), MCC=numeric(),
-                  resample_id=character(), source_path=character())
   path <- p(root_dir, paste0(model, "_", feature), "test_metrics_by_resample_all_repeats.tsv")
-  if (!file.exists(path)) return(empty)
-  df <- tryCatch(readr::read_tsv(path, show_col_types = FALSE), error = function(e) empty)
-  if (nrow(df) == 0 || !all(c(".metric", ".estimate", "resample_id") %in% names(df))) return(empty)
+  if (!file.exists(path)) return(empty_mcc_tbl)
+  df <- tryCatch(readr::read_tsv(path, show_col_types = FALSE), error = function(e) empty_mcc_tbl)
+  if (nrow(df) == 0 || !all(c(".metric", ".estimate", "resample_id") %in% names(df))) return(empty_mcc_tbl)
   
-  # Filter to MCC first, then build res_id (now lengths match)
   df_mcc <- df %>% dplyr::filter(.metric == "mcc")
-  
-  if (nrow(df_mcc) == 0) return(empty)
+  if (nrow(df_mcc) == 0) return(empty_mcc_tbl)
   
   res_id <- if ("rep_id" %in% names(df_mcc)) {
     paste0(df_mcc$resample_id, "_rep", df_mcc$rep_id)
@@ -166,14 +126,19 @@ if (!dir.exists(root_real)) stop("Missing real model dir: ", root_real)
 if (!dir.exists(root_perm)) stop("Missing repeated shuffled model dir: ", root_perm)
 
 # Collect per-resample MCC values (for original and label shuffled models)
-mcc_real <- purrr::map_dfr(models, function(m) purrr::map_dfr(features, ~ read_ecotype_resample_values_real(root_real, m, .x))) %>%
-  format_mcc_df()
+mcc_real <- purrr::map_dfr(
+  models,
+  function(m) purrr::map_dfr(features, ~ read_ecotype_resample_values_real(root_real, m, .x))
+) %>%
+  format_mcc_df() %>%
+  dplyr::mutate(MCC = clamp_mcc(MCC))
 
-mcc_perm <- purrr::map_dfr(models, function(m) purrr::map_dfr(features, ~ read_ecotype_resample_values_perm_perrepeat(root_perm, m, .x))) %>%
-  format_mcc_df()
-
-mcc_real <- mcc_real %>% dplyr::mutate(MCC = pmin(pmax(MCC, -1), 1))
-mcc_perm <- mcc_perm %>% dplyr::mutate(MCC = pmin(pmax(MCC, -1), 1))
+mcc_perm <- purrr::map_dfr(
+  models,
+  function(m) purrr::map_dfr(features, ~ read_ecotype_resample_values_perm_perrepeat(root_perm, m, .x))
+) %>%
+  format_mcc_df() %>%
+  dplyr::mutate(MCC = clamp_mcc(MCC))
 
 # Write provenance of the data used in plotting
 readr::write_tsv(mcc_real, p(plots_dir, "ecotype_mcc_real_for_plot.tsv"))
@@ -186,7 +151,7 @@ if (nrow(mcc_real) > 0) {
   
   p_mcc_real <- ggplot(
     mcc_real,
-    aes(x = Feature_Space, y = MCC, fill = Model)   # <- group removed
+    aes(x = Feature_Space, y = MCC, fill = Model)
   ) +
     geom_boxplot(
       position = position_dodge2(width = dodge_width, preserve = "single"),
@@ -202,7 +167,7 @@ if (nrow(mcc_real) > 0) {
     theme_minimal(base_size = 11) +
     theme(legend.position = "bottom") +
     coord_cartesian(
-      ylim = c(max(-1, ylim_real[1] - 0.0), min(1, ylim_real[2] + pad_real)),
+      ylim = c(ylim_real[1] - pad_real, min(1, ylim_real[2] + pad_real)),
       expand = FALSE
     )
   
@@ -220,7 +185,7 @@ if (nrow(mcc_perm) > 0) {
   
   p_mcc_perm <- ggplot(
     mcc_perm,
-    aes(x = Feature_Space, y = MCC, fill = Model)   # <- group removed
+    aes(x = Feature_Space, y = MCC, fill = Model)
   ) +
     geom_boxplot(
       position = position_dodge2(width = dodge_width, preserve = "single"),
@@ -236,7 +201,7 @@ if (nrow(mcc_perm) > 0) {
     theme_minimal(base_size = 11) +
     theme(legend.position = "bottom") +
     coord_cartesian(
-      ylim = c(max(-1, ylim_perm[1] - 0.0), min(1, ylim_perm[2] + pad_perm)),
+      ylim = c(max(-1, ylim_perm[1]), min(1, ylim_perm[2] + pad_perm)),
       expand = FALSE
     )
   
@@ -247,10 +212,8 @@ if (nrow(mcc_perm) > 0) {
   message("WARNING! No per-resample ecotype MCC (permuted) found. Ensure per-resample outputs exist.")
 }
 
-
 # Real models with shuffled baselines (side-by-side boxplots within each Feature_Space)
 if (nrow(mcc_real) > 0 && nrow(mcc_perm) > 0) {
-  # One row per resample; add Dataset and create nested x groups (Feature_Space × Dataset)
   combo <- dplyr::bind_rows(
     mcc_real %>% dplyr::mutate(Dataset = "Real"),
     mcc_perm %>% dplyr::mutate(Dataset = "Shuffled")
@@ -260,10 +223,8 @@ if (nrow(mcc_real) > 0 && nrow(mcc_perm) > 0) {
       Feature_Space = factor(Feature_Space, levels = feature_levels),
       Model         = factor(Model, levels = c("Random forest", "Logistic regression")),
       xgrp          = interaction(Feature_Space, Dataset, lex.order = TRUE, drop = TRUE)
-    ) %>%
-    dplyr::arrange(Feature_Space, Dataset, Model)
+    )
   
-  # Build two-line tick labels: e.g., "Full\nReal", "Full\nShuffled", ...
   x_labels <- setNames(
     object = as.character(
       unlist(lapply(feature_levels, function(f) paste0(f, "\n", c("Real", "Shuffled"))))
@@ -276,8 +237,8 @@ if (nrow(mcc_real) > 0 && nrow(mcc_perm) > 0) {
     aes(x = xgrp, y = MCC)
   ) +
     geom_boxplot(
-      aes(fill = Model, alpha = Dataset),   # fill by Model; alpha by Dataset
-      color = "black",                      # black outlines for ALL
+      aes(fill = Model, alpha = Dataset),
+      color = "black",
       position = position_dodge2(width = dodge_width, preserve = "single"),
       width = bar_width,
       outlier.shape = 21, outlier.size = 0.9, outlier.stroke = 0.2,
