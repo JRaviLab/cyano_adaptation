@@ -46,9 +46,10 @@ rf_dir   <- p("results", "ecotype", "rf_full")
 out_dir  <- p("results", "ecotype", "lr_rf_union")
 
 # Load pangenome data
-fasta_in <- p("data", "PanTA", "representative_clusters_prot.fasta")
+fasta_in <- p("data", "representative_clusters_prot.fasta.gz")
 
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(p("results", "depth_regression", "rf_pca"), recursive = TRUE, showWarnings = FALSE)
 
 range01 <- function(x) {
   r <- range(x, na.rm = TRUE)
@@ -105,7 +106,7 @@ rf_df <- rf_df %>%
 rf_top <- rf_df %>% slice_head(n = n_top_features)
 
 # Save full-feature LR top genes with LR directionality
-lr_top_out <- p(out_dir, "lr_full_top50_features.tsv")
+lr_top_out <- p(out_dir, sprintf("lr_full_top%d_features.tsv", n_top_features))
 write_tsv(
   lr_top %>%
     select(
@@ -118,10 +119,10 @@ write_tsv(
   lr_top_out
 )
 
-message("Saved LR_full top 50 features: ", lr_top_out)
+message("Saved LR_full top ", n_top_features, " features: ", lr_top_out)
 
 # Save full-feature RF top genes
-rf_top_out <- p(out_dir, "rf_full_top50_features.tsv")
+rf_top_out <- p(out_dir, sprintf("rf_full_top%d_features.tsv", n_top_features))
 write_tsv(
   rf_top %>%
     select(
@@ -133,7 +134,7 @@ write_tsv(
   rf_top_out
 )
 
-message("Saved RF_full top 50 features: ", rf_top_out)
+message("Saved RF_full top ", n_top_features, " features: ", rf_top_out)
 
 # The LR–RF overlap set (assuming these are reliable signal to show up in both)
 overlap_vars <- intersect(lr_top$Variable, rf_top$Variable)
@@ -159,7 +160,7 @@ overlap_df <- lr_top %>%
   ) %>%
   arrange(desc(lr_combined_score))
 
-overlap_tsv <- p(out_dir, "lr_rf_overlap_top50.tsv")
+overlap_tsv <- p(out_dir, sprintf("lr_rf_overlap_top%d.tsv", n_top_features))
 write_tsv(overlap_df, overlap_tsv)
 
 message("Saved LR–RF overlap table: ", overlap_tsv)
@@ -172,17 +173,18 @@ rf_pca_freq <- read_tsv(
   col_types = cols()
 )
 
-# Keep only PC1-associated genes
+# Keep only PC1-associated genes; rename Gene -> Variable for consistency with ecotype models
 rf_pca_genes <- rf_pca_freq %>%
   filter(best_pc == "PC1") %>%
   arrange(desc(frequency)) %>%
-  slice_head(n = n_top_features)
+  slice_head(n = n_top_features) %>%
+  rename(Variable = Gene)
 
 # Save table
-rf_pca_out <- p("results", "depth_regression", "rf_pca", "rf_pca_top50_pc1_genes.tsv")
+rf_pca_out <- p("results", "depth_regression", "rf_pca", sprintf("rf_pca_top%d_pc1_genes.tsv", n_top_features))
 write_tsv(rf_pca_genes, rf_pca_out)
 
-message("Saved RF_PCA top PC1 genes for depth prediction.")
+message("Saved RF_PCA top ", n_top_features, " PC1 genes for depth prediction.")
 
 # FASTA extraction for MolEvolvR (ecotype)
 aa <- readAAStringSet(fasta_in)
@@ -201,7 +203,7 @@ keep_headers <- fasta_map %>%
 
 aa_out <- aa[match(keep_headers, names(aa))]
 
-fasta_out <- p(out_dir, "lr_rf_overlap_top50.fasta")
+fasta_out <- p(out_dir, sprintf("lr_rf_overlap_top%d.fasta", n_top_features))
 writeXStringSet(aa_out, fasta_out)
 
 message("Saved FASTA for MolEvolvR: ", fasta_out)
@@ -214,7 +216,7 @@ lr_fasta_headers <- fasta_map %>%
 lr_fasta <- aa[match(lr_fasta_headers, names(aa))]
 writeXStringSet(
   lr_fasta,
-  p(out_dir, "lr_full_top50_features.fasta")
+  p(out_dir, sprintf("lr_full_top%d_features.fasta", n_top_features))
 )
 
 message("Saved FASTA for LR_full top features.")
@@ -228,21 +230,21 @@ rf_fasta_headers <- fasta_map %>%
 rf_fasta <- aa[match(rf_fasta_headers, names(aa))]
 writeXStringSet(
   rf_fasta,
-  p(out_dir, "rf_full_top50_features.fasta")
+  p(out_dir, sprintf("rf_full_top%d_features.fasta", n_top_features))
 )
 
 message("Saved FASTA for RF_full top features.")
 
 # Extract FASTA for RF PCA top PC1 genes
 rf_pca_fasta_headers <- fasta_map %>%
-  filter(Variable %in% rf_pca_genes$Gene) %>%
+  filter(Variable %in% rf_pca_genes$Variable) %>%
   pull(header)
 
 rf_pca_fasta <- aa[match(rf_pca_fasta_headers, names(aa))]
 
 writeXStringSet(
   rf_pca_fasta,
-  filepath = p("results", "depth_regression", "rf_pca", "rf_pca_top50_pc1_genes.fasta")
+  filepath = p("results", "depth_regression", "rf_pca", sprintf("rf_pca_top%d_pc1_genes.fasta", n_top_features))
 )
 
 message("Saved FASTA for RF_PCA PC1 genes.")
