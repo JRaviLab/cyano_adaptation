@@ -8,8 +8,6 @@ suppressPackageStartupMessages({
   library(ggplot2)
   library(readr)
   library(stringr)
-  library(forcats)
-  library(tidyr)
   library(purrr)
   library(scales)
   library(sf)
@@ -89,6 +87,8 @@ metadata_summary <- map_df(names(pro_genomes), function(x){
   tibble(attribute = x, n = sum(!is.na(pro_genomes[[x]])))
 }) %>% arrange(desc(n), attribute)
 
+write_tsv(metadata_summary, p("spatial_analysis", "derived", "metadata_summary.tsv"))
+
 
 # validate latitude longitude columns and convert to numeric
 pro_genomes <- pro_genomes %>%
@@ -157,6 +157,10 @@ ggsave(paste0(out_base, ".svg"), p_depth,
 
 
 
+# Recode NA clades before the loop so "Not Assigned" rows survive the NA filter
+samples_sf <- samples_sf %>%
+  mutate(proportal_clade = if_else(is.na(proportal_clade), "Not Assigned", proportal_clade))
+
 env_vars <- intersect(target_cols, names(samples_sf))
 
 is_categorical <- function(x, thr = 25) {
@@ -207,23 +211,12 @@ for (var in env_vars) {
       pal <- setNames(hue_pal()(length(leg_breaks)), leg_breaks)
     }
 
-    # For viz purposes, making NA clades = "Not Assigned"
-    df <- df %>%
-      mutate(
-        proportal_clade = if_else(
-          is.na(proportal_clade),
-          "Not Assigned",
-          proportal_clade
-        )
-      )
-
     # plotting factor
     df <- mutate(df, plot_var = factor(as.character(.data[[var]]),
                                        levels = leg_breaks,
                                        labels = leg_labels))
-                                       
-                                           set.seed(96344)
-    
+
+    set.seed(96344)
     coords <- st_coordinates(df)
     
     df <- df %>%
@@ -302,7 +295,7 @@ for (var in env_vars) {
          device = cairo_pdf)
 
   ggsave(paste0(out_base, ".svg"), plot_out,
-         width = plot_w, height = plot_h, dpi = 300)
+         width = plot_w, height = plot_h)
 }
 
 
