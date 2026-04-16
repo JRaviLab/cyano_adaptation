@@ -108,12 +108,12 @@ world <- rnaturalearth::ne_countries(returnclass = "sf", scale = "medium")
 p_static <- ggplot() +
   geom_sf(data = world, fill = "grey95", colour = "grey70", linewidth = 0.2) +
   geom_sf(data = samples_sf,
-          aes(colour = gtdb_phylum),
+          aes(colour = ncbi_phylum),
           alpha = 0.8, size = 1.8) +
   scale_colour_viridis_d(option = "turbo", na.value = "grey60") +
   coord_sf(expand = FALSE) +
   theme_bw() +
-  labs(colour = "GTDB phylum",
+  labs(colour = "NCBI phylum",
        title  = "Global distribution of ProPortal genomes")
 
 out_base <- p("spatial_analysis", "figures", "map_phylum_static")
@@ -125,11 +125,11 @@ ggsave(paste0(out_base, ".pdf"), p_static,
 ggsave(paste0(out_base, ".svg"), p_static,
         width = plot_w, height = plot_h)
 
-message("\nGTDB phyla represented in map_phylum_static.png:")
+message("\nNCBI phyla represented in map_phylum_static.png:")
 samples_sf %>%                               # sf object created earlier
   st_drop_geometry() %>%                     # keep data frame part only
-  filter(!is.na(gtdb_phylum)) %>%            # drop missing values
-  count(gtdb_phylum, sort = TRUE) %>%        # tally genomes per phylum
+  filter(!is.na(ncbi_phylum)) %>%            # drop missing values
+  count(ncbi_phylum, sort = TRUE) %>%        # tally genomes per phylum
   print(n = Inf)
 
 
