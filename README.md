@@ -1,15 +1,17 @@
 # Genotype-phenotype modeling of light ecotypes in _Prochlorococcus_ reveals genomic signatures of ecotypic divergence
-Evan Brenner, Charmie Vang, Connah Johnson, Janani Ravi. _bioRxiv_ 2025. doi: [10.1101/2025.10.13.678797](https://doi.org/10.1101/2025.10.13.678797)
+Evan Brenner^, Charmie Vang^, Connah Johnson, Janani Ravi*. _bioRxiv_ 2025. doi: [10.1101/2025.10.13.678797](https://doi.org/10.1101/2025.10.13.678797)
+
+^Co-primary authors. *Corresponding author: janani.ravi@cuanschutz.edu
 
 ## Abstract
-Prochlorococcus is a cyanobacterial genus that exhibits photosynthetic capacity and remarkable genetic diversity. We analyze how Prochlorococcus genomics relate to high vs. low light environment adaptations, applying traditional comparative genomics and machine learning (ML) approaches to connect genotypes to phenotypes. We downloaded nearly 1,000 Prochlorococcus genomes from NCBI with information on their light adaptation ecotype (high-light/low-light) and depth of isolation using metadata through JGI. Average nucleotide identity analysis and traditional pangenome generation tools struggle to capture the cyanobacterial core genome, but despite its scant conservation, we clearly observe a sharp separation of the taxon by its light utilization preferences — that is, its light ecotypes. A range of classical ML models trained to predict ecotype achieve exceptional binary classification accuracy even when predicting on partial genomes (Matthews Correlation Coefficient = 0.81 – 0.98), while regression models trained to predict the depth of isolation performed poorly, with relatively high root mean square error values (40.8 – 45.3m). For ecotype prediction, top features for the best-performing models included photosynthesis-associated genes and pathways, as well as some novel markers of unknown function. Our research findings recapitulate the extreme genetic versatility in Prochlorococcus and find that variable genetic markers allow excellent classification accuracy, and therefore, ecotype prediction, even for incomplete metagenomic assemblies, emphasizing the specialization and separation among these cyanobacterial ecotypes.
+_Prochlorococcus_ species are the most abundant marine photosynthetic bacteria. Despite broadly shared phenotypic traits and marine habitats, they exhibit remarkable genomic diversity. We ask what genomic signatures underlie its ecotypic divergence into high- and low-light adapted lineages, and whether these signatures can still be recovered from incomplete assemblies. From ~1,000 publicly available _Prochlorococcus_ genomes, we focused on those with information on their light adaptation ecotype (high-light/low-light), phylogenetic clades, and depth of isolation. Across these divisions, we calculated average nucleotide identity and constructed pangenomes to assess cyanobacterial core genes vs. those that separate ecotypes. Despite scant conservation, we observe a sharp taxon separation by light ecotypes. Classical machine learning models trained to predict ecotype achieve near-perfect binary classification accuracy even when predicting on partial genomes (Matthews Correlation Coefficient = 0.86 – 1.00), while regression models trained to predict the depth of isolation performed poorly, with high root mean square error values (37.6 – 42.0m). For ecotype prediction, we analyzed top gene features across model runs and classes; these features included photosynthesis-associated genes and pathways, as well as many novel markers of unknown function. When separating ecotypes further by previously described phylogenetic clades, genomic content and composition show even clearer separation among clades, supporting the taxonomic breadth of the _Prochlorococcus_ collective. These results emphasize the genomic specialization underlying ecotypic divergence and support the utility of ML approaches for cyanobacterial ecotype prediction from metagenomic data. Expanded sampling will yield novel clade-specific biology. All data, models, and results are available on GitHub: https://github.com/JRaviLab/cyano_adaptation. 
 
 ## **Machine learning to predict cyanobacterial ecotype (light) and depth of isolation**
 
 ### Summary
 
-This project uses public data from the cyanobacterial genus Prochlorococcus to
-build classical machine learning models that use Prochlorococcus gene content to
+This project uses public data from the cyanobacterial genus _Prochlorococcus_ to
+build classical machine learning models that use _Prochlorococcus_ gene content to
 predict the isolate-level light adaptation ecotype (high-light, HL; low-light,
 LL) or the depth of isolation in meters. The scripts in this directory process
 data from NCBI's GenBank and metadata from NCBI and the DOE Joint Genome
@@ -19,8 +21,8 @@ summary, and plot generation in R.
 ### Scripts
 
 Each script in this workflow is numbered to run sequentially and reproduce the
-analysis reported in our manuscript. Scripts all contain header description blocks
-that describe the purpose, function, inputs and outputs. Sbatch files (e.g., 03b) 
+analysis reported in our manuscript. Each script contains a header description block
+that describes its purpose, function, inputs, and outputs. Sbatch files (e.g., 03b) 
 are provided as examples for running these more intensive compute tasks on SLURM-based
 HPC clusters.
 
